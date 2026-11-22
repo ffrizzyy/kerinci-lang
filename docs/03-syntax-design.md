@@ -13,9 +13,11 @@ File extension: `.krc`. Encoding: UTF-8.
 
 ## Keywords
 
-The words below are the **Siulak** list, frozen at v0.5 for compatibility.
-Another dialect may spell them differently; the grammar and meaning are the
-same. Do not read this list as a standard that another dialect must copy.
+The words below are the **headerless default**: the frozen Siulak v0.5 list,
+kept for compatibility with existing programs and the tutorial. The examples in
+this reference omit the header and use these words. Another dialect may spell
+them differently; the grammar and meaning are the same. Do not read this list
+as a standard that another dialect must copy.
 
 `barang` `tetap` `guno` `balik` `kalu` `lain` `selamo` `untuk` `alem` `pilih` `ambik` `cubo` `tangkap` `ngangkat` `putuh` `lanjut` `nyetak` `tanyo` `betul` `salah` `kosong` `ngan` `apo` `idak` `mulai` `habih`
 
@@ -25,28 +27,38 @@ Reserved for later: `kelihu` (error)
 
 Built-in functions: `daftar` `peta` `panjang` `bilangan` `pecahan` `kato` `mecem` `jarak` `nambahkah` `isi` `milih` `pulang` `pisah` `disatu` `bukak` `baco` `tulis` `tutup` `hapus` `nantik` `tambah` `kurang` `kali` `bagi`
 
+An explicit `# dialek: siulak` selects **revision 2**, the 2026-11-21 speaker
+draft, which respells many of these words (`artikah` for `guno`, `balikkah` for
+`balik`, `lebih_gedang_dari_pado` for `lebih_daripado`). The full table, its
+status, and the known gaps are in [`dialects/siulak.md`](../dialects/siulak.md).
 
 ## Choosing a dialect
 
-Siulak is the default. A file may choose another dialect on line 1:
+A file without a header uses the frozen Siulak v0.5 vocabulary. A file may
+choose any dialect on line 1:
 
 ```
 # dialek: koto-payang
 nytak "halo"
 ```
 
+`# dialek: siulak` is not the v0.5 default: it selects Siulak revision 2, the
+2026-11-21 speaker draft. That is an intentional break for a v0.5 program run
+under that header; see **Migrating old programs** below.
+
 - The header must be the first line; a `# dialek:` line anywhere else is an
   ordinary comment.
 - A malformed header on line 1 is an error, not a silent comment.
 - `krc --dialek CODE file.krc` sets the default for files without a header.
-  The header wins over `--dialek`, and Siulak is used when neither is present.
+  The header wins over `--dialek`, and the frozen v0.5 Siulak is used when
+  neither is present.
 - `krc --ketat` fails (exit 2) when an approved dialect still borrows Tier 1
   words from the base.
 - A function keeps the dialect it was written in; an imported file uses its own
   header, or the run default when it has none.
 
-The lessons in `tutorial/` are written in Siulak. The same course is generated
-with Koto Payang code in `tutorial/en/koto-payang/` and
+The lessons in `tutorial/` are written in the frozen v0.5 Siulak vocabulary. The
+same course is generated with Koto Payang code in `tutorial/en/koto-payang/` and
 `tutorial/id/koto-payang/`. Koto Payang is `approved` and owns every ID, so the
 generated indexes use its own words (`meriksu`, `betiu_salah`) with no English
 fallback.
@@ -57,17 +69,26 @@ dialect's words to fill a gap.
 
 ## Migrating old programs
 
-A v0.5 program may have no dialect header. Add one, together with headers for
-its literal imports:
+`migrasi` adds a dialect header, together with headers for literal imports. It
+does not translate words:
 
 ```bash
-krc migrasi examples/contoh.krc
-krc migrasi examples --semua
+krc migrasi program.krc
+krc migrasi programs --semua
 krc migrasi program.krc --dialek koto-payang
 krc migrasi program.krc --kering
 ```
 
-- The default header is `# dialek: siulak`; `--dialek` chooses another code.
+- The default header is `# dialek: siulak`, which is Siulak revision 2.
+- The file must already use the target dialect's words: `migrasi` validates it
+  with that vocabulary before adding the header.
+- A v0.5-only program (for example one with `guno`) therefore fails under the
+  default header and is left unchanged. This is deliberate: it prevents a v0.5
+  body from being labelled as revision 2.
+- To move a v0.5 program to revision 2, use `krc terjemah program.krc --ke
+  siulak --out new.krc`; a headerless input is read as the frozen v0.5
+  vocabulary. `migrasi` remains the right tool when the words already match the
+  target dialect.
 - `migrasi` follows literal `ambik "path"` imports recursively and never runs
   the program.
 - A file that already has a valid header is never rewritten, so a second run is
@@ -88,8 +109,10 @@ krc terjemah old.krc --dari siulak --ke koto-payang    # headerless input
 krc terjemah program.krc --ke koto-payang --out out.krc --kering
 ```
 
-- The source is the file's line-1 header, then `--dari`, then Siulak. `--ke`
-  is always required and must name a valid dialect.
+- The source is the file's line-1 header, then `--dari`, then the frozen v0.5
+  Siulak vocabulary. `--ke` is always required and must name a valid dialect.
+  A headerless v0.5 program translated `--ke siulak` is rewritten to revision 2
+  and gains the header.
 - Only keywords, word operators, built-in names, the header, and the direct
   second argument of `bukak` change. User names, comments, strings, numbers,
   spacing, and line endings are preserved byte for byte.
@@ -97,8 +120,10 @@ krc terjemah program.krc --ke koto-payang --out out.krc --kering
   a user name that collides with a target keyword/operator/built-in/reserved
   word, a user name that shadows a source built-in, or a mode/type string that
   cannot be translated losslessly. A refusal writes nothing.
-- Same-dialect translation is a validated copy. A headerless file gains one
-  header; a file translated A -> B -> A keeps its original bytes.
+- Same-dialect translation is a validated copy only when the two word tables
+  are identical. A headerless file gains one header; a file translated
+  A -> B -> A keeps its original bytes. Legacy Siulak and revision 2 share the
+  code `siulak` but not their words, so that pair is translated, not copied.
 - Imports are not followed. Each imported file keeps its own header, so a
   translated main file can still import a module in another dialect.
 - `--out` is atomic and may not equal the input; `--kering` previews without

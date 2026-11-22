@@ -4,13 +4,13 @@
 tetap nama_berkas = "catatan.txt"
 
 # menulis (mengganti seluruh isi berkas)
-tulis(nama_berkas, "Belajar KerinciLang\n")
+tulih(nama_berkas, "Belajar KerinciLang\n")
 
 # menambah di akhir berkas
 barang f = bukak(nama_berkas, "nambahkah")
-tulis(f, "Hari ini membuat program pertama\n")
-tulis(f, "Besok belajar lagi\n")
-tutup(f)
+tulih(f, "Hari ini membuat program pertama\n")
+tulih(f, "Besok belajar lagi\n")
+tutut(f)
 
 # membaca seluruh isi
 nyetak baco(nama_berkas)
@@ -23,13 +23,13 @@ untuk baris alem bukak(nama_berkas) {
 }
 
 # berkas yang tidak ada
-cubo {
+nyubo {
     nyetak baco("tidak-ada.txt")
-} tangkap pesan {
+} nangkap pesan {
     nyetak "Tidak bisa membaca: " + pesan
 }
 
 # menunggu sebentar, lalu menghapus berkas
 nantik(0.5)
-hapus(nama_berkas)
+apus(nama_berkas)
 nyetak "Selesai"

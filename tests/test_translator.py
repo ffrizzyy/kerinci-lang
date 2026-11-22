@@ -90,7 +90,6 @@ def gap_root(tmp):
 def test_basic():
     with tempfile.TemporaryDirectory() as tmp:
         source = (
-            "# dialek: siulak\n"
             "# barang tetap guno: komentar\n"
             "barang  nilai = 1   # dua spasi\n"
             "tetap tetap_nilai = 2\n"
@@ -126,7 +125,6 @@ def test_basic():
 def test_user_names():
     with tempfile.TemporaryDirectory() as tmp:
         source = (
-            "# dialek: siulak\n"
             "barang berkas = 1\n"
             "tetap boolean = 2\n"
             "guno hitung(a, b) {\n"
@@ -159,7 +157,6 @@ def test_user_names():
 def test_strings_and_comments():
     with tempfile.TemporaryDirectory() as tmp:
         source = (
-            "# dialek: siulak\n"
             "# barang nyetak samo tulis kato\n"
             "nyetak \"barang nyetak samo tulis kato\"\n"
             "nyetak 1 + 2 * 3\n"
@@ -179,7 +176,6 @@ def test_strings_and_comments():
 def test_operators():
     with tempfile.TemporaryDirectory() as tmp:
         source = (
-            "# dialek: siulak\n"
             "kalu 1 samo 1 { nyetak \"sama\" }\n"
             "kalu 1 dak_samo 2 { nyetak \"beda\" }\n"
             "kalu 2 lebih_daripado 1 { nyetak \"gt\" }\n"
@@ -256,12 +252,41 @@ def test_same_dialect():
 
         shadow = write_text(
             os.path.join(tmp, "shadow.krc"),
-            headered("guno panjang(x) { balik x }\nnyetak panjang(5)\n"))
+            headered("artikah panjang(x) { balikkah x }\nnyetak panjang(5)\n"))
         code, out, err = translate(shadow, target="siulak")
         check(code == 0, "same-dialect built-in shadowing is allowed",
               (code, err))
         check(out == read_text(shadow),
               "the same-dialect shadow copy is unchanged", repr(out))
+
+
+# ---- 6b. legacy default to revision 2 -------------------------------------
+def test_legacy_to_revision2():
+    with tempfile.TemporaryDirectory() as tmp:
+        # A file with no header uses `LegacySiulak`. Its code is also
+        # `siulak`, but its words are v0.5, so a naive same-code copy would
+        # produce a revision 2 header over v0.5 words.
+        legacy = write_text(
+            os.path.join(tmp, "legacy.krc"),
+            "guno dua(x) { balik x * 2 }\n"
+            "nyetak dua(21)\n"
+            "nyetak 5 lebih_daripado 3\n")
+        out_path = os.path.join(tmp, "rev2.krc")
+        code, out, err = translate_out(legacy, out_path, target="siulak")
+        check(code == 0, "a headerless legacy file translates to revision 2",
+              (code, err))
+        text = read_text(out_path)
+        check(text.startswith("# dialek: siulak\n"),
+              "the translated file gains the siulak header", text[:40])
+        check("artikah dua(x) { balikkah x * 2 }" in text,
+              "legacy function words become revision 2 words", text)
+        check("lebih_gedang_dari_pado" in text,
+              "legacy comparison words become revision 2 words", text)
+        check("guno" not in text and "balik x" not in text,
+              "no legacy code word survives", text)
+        code, out, err = capture(main, [out_path])
+        check(code == 0 and out == "42\nbetul\n",
+              "the translated file runs as revision 2", (code, out, err))
 
 
 # ---- 7. target gaps -------------------------------------------------------
@@ -322,7 +347,7 @@ def test_collisions():
 
         shadow = write_text(
             os.path.join(tmp, "shadow.krc"),
-            headered("guno panjang(x) { balik x }\nnyetak panjang(1)\n"))
+            headered("artikah panjang(x) { balikkah x }\nnyetak panjang(1)\n"))
         code, out, err = translate(shadow)
         check(code == 1, "source built-in shadowing exits 1", (code, err))
         check("panjang" in err and "fn.length" in err,
@@ -632,6 +657,7 @@ def main_test():
     test_operators()
     test_round_trip()
     test_same_dialect()
+    test_legacy_to_revision2()
     test_target_gaps()
     test_collisions()
     test_mode_and_type_strings()

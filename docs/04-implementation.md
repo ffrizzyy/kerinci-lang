@@ -59,10 +59,12 @@ Rules:
 
 - `core/ids.json` owns identity. Add the ID there before using it anywhere.
 - `LegacySiulak` is the frozen Siulak 0.5 vocabulary; its output must match v0.5
-  byte for byte. Since 0.6, `dialects/siulak.json` carries the same data for
-  explicit selection, and `LegacySiulak` stays as the default and missing-file
-  shim. `tests/test_kerincilang.py` and `tests/test_tutorial.py` are the oracle
-  and are not edited to fit a refactor.
+  byte for byte. It stays the default for a headerless program, the missing-file
+  shim, and the committed tutorial. Since revision 2, `dialects/siulak.json` is
+  the 2026-11-21 speaker draft selected by `# dialek: siulak` or
+  `--dialek siulak`, not a copy of `LegacySiulak`. `tests/test_kerincilang.py`
+  and `tests/test_tutorial.py` are the legacy oracle and are not edited to fit a
+  refactor.
 - Messages are catalogue entries. `id_gloss` is the Indonesian template, so
   `LangError.text` is exactly the v0.5 string; `en` is the neutral English base.
   Placeholders stay neutral (`{name}`, `{message}`) and are never translated.
@@ -143,17 +145,22 @@ uses `importlib.resources.files("dialects")` instead of a source path.
 `tests/test_dialects.py` builds a zipapp containing a dialect and loads it from a
 directory with no checkout.
 
-### The Siulak freeze
+### Siulak: legacy v0.5 and revision 2
 
-`dialects/siulak.json` is the first committed dialect. It is the complete v0.5
-vocabulary: 69 words and 68 messages, all 137 IDs owned by the file, so no
-English fallback is used. It stays `draft`, revision 1, reviewer null: a freeze,
-not a 0.6 re-review. `dialects/siulak.md` records provenance and the word table,
-while `docs/02-vocabulary-worksheet.md` remains the decision log.
-`tests/test_siulak_legacy.py` locks every word and message to `LEGACY_WORDS`,
-`LEGACY_OPERATORS`, and `id_gloss`, and proves `DialectVocabulary` and
-`LegacySiulak` format every message identically. A bare `run_source()` still
-defaults to `LegacySiulak`, and a missing `siulak.json` still resolves to it.
+`LegacySiulak` (with `LEGACY_WORDS` and `LEGACY_OPERATORS`) is the frozen v0.5
+vocabulary. It is the default for a headerless program, the missing-file shim,
+and the source vocabulary for the committed tutorial.
+
+`dialects/siulak.json` is revision 2, mapped by hand from the 2026-11-21 speaker
+worksheet (speaker: Daynafasa Mahasti). It owns all 137 IDs (69 words, 68
+messages) and uses no English fallback, but every CSV row is `draft` and
+`reviewer` is null. `dialects/src/siulak.csv` is the canonical answer file;
+`dialects/siulak.md` records provenance and the mapping decisions, while
+`docs/02-vocabulary-worksheet.md` remains the decision log.
+
+`tests/test_siulak.py` locks the revision 2 data to the CSV, proves the legacy
+default and its messages are unchanged, exercises header and `--dialek`
+selection, checks the missing-file fallback, and runs the `cek_dialek` gate.
 
 ### The Koto Payang review
 
@@ -401,7 +408,7 @@ the wheel smoke. To publish on PyPI later, run `python3 -m build` and
 
 ## Test suite
 
-`tests/test_kerincilang.py` has 151 valid-program tests, 84 error tests, 9 import tests that build temporary multi-file projects, and 27 file tests that work in a temporary folder. `tests/test_tutorial.py` runs all 550 code blocks in `tutorial/` (English and Indonesian) (comparing real output with the output printed in the lesson) and checks that the glossary mentions every keyword and built-in (precedence, string joining, logic operators, `lain kalu` chains, comparison words, `mulai/habih`, loops, break/continue, recursion, closures, constants, Unicode names, and every error message). `tests/test_ids.py` checks the catalogue, the namespace clash matrix, message placeholders, two synthetic dialects that prove the engine is neutral, that every internal error comes from a catalogue message, and that a zipapp built without a checkout still loads its data. `tests/test_dialects.py` checks the synthesized base, parent chains, every validation code, the clash matrix (including the full Siulak word table), the `--ketat` exit codes, and loading a dialect from a zipapp. `tests/test_runtime_selection.py` covers the line-1 header, the header > `--dialek` > Siulak precedence, per-module and per-call vocabulary, imports, fallback warnings, and the `--ketat` exit codes. `tests/test_worksheet.py` covers the CSV contract, `buat`/`perbarui`, every worksheet code, normalization, the synthetic validator, DOCX determinism and round trips, export, readiness, and usage errors. `tests/test_siulak_legacy.py` checks the frozen file, every word and message mapping, `DialectVocabulary` against `LegacySiulak`, header and `--dialek` selection, the missing-file shim, and the `cek_dialek` gate. `tests/test_migration.py` covers single-file and recursive import migration, idempotence, `--semua`, `--dialek`, `--kering`, BOM/malformed-header/parse/dynamic-import refusals, CRLF and byte preservation, usage exits, the zipapp, the examples, and the CLI precedence table. `tests/test_translator.py` has 173 checks covering word/operator/built-in rewriting, user-name preservation, comments and strings, the five round-tripping examples, same-dialect copies, target-owned-ID and symbol refusals, mode/type strings, headers, CRLF and byte preservation, the CLI exit table, mixed-dialect imports, and the zipapp. `tests/test_docs_release.py` is the offline docs/release gate: it walks the contributor guide in a temporary repo, checks links and stale strings, compares the committed union and per-dialect grammars and the extension catalogue with a fresh generation, checks every dialect word is highlighted in its own grammar with no other dialect's word leaking in, checks the picker metadata and header rule, and checks the version, changelog, packaging configuration, and release document. `tests/test_release.py` is the separate network-dependent wheel smoke; `build.py` skips it and prints one line pointing at it.
+`tests/test_kerincilang.py` has 151 valid-program tests, 84 error tests, 9 import tests that build temporary multi-file projects, and 27 file tests that work in a temporary folder. `tests/test_tutorial.py` runs all 550 code blocks in `tutorial/` (English and Indonesian) (comparing real output with the output printed in the lesson) and checks that the glossary mentions every keyword and built-in (precedence, string joining, logic operators, `lain kalu` chains, comparison words, `mulai/habih`, loops, break/continue, recursion, closures, constants, Unicode names, and every error message). `tests/test_ids.py` checks the catalogue, the namespace clash matrix, message placeholders, two synthetic dialects that prove the engine is neutral, that every internal error comes from a catalogue message, and that a zipapp built without a checkout still loads its data. `tests/test_dialects.py` checks the synthesized base, parent chains, every validation code, the clash matrix (including the full Siulak word table), the `--ketat` exit codes, and loading a dialect from a zipapp. `tests/test_runtime_selection.py` covers the line-1 header, the header > `--dialek` > Siulak precedence, per-module and per-call vocabulary, imports, fallback warnings, and the `--ketat` exit codes. `tests/test_worksheet.py` covers the CSV contract, `buat`/`perbarui`, every worksheet code, normalization, the synthetic validator, DOCX determinism and round trips, export, readiness, and usage errors. `tests/test_siulak.py` checks the revision 2 file and its CSV mapping, the unchanged `LegacySiulak` default, header and `--dialek` selection, the missing-file shim, and the `cek_dialek` gate. `tests/test_migration.py` covers single-file and recursive import migration, idempotence, `--semua`, `--dialek`, `--kering`, BOM/malformed-header/parse/dynamic-import refusals, CRLF and byte preservation, usage exits, the zipapp, the examples, and the CLI precedence table. `tests/test_translator.py` has 173 checks covering word/operator/built-in rewriting, user-name preservation, comments and strings, the five round-tripping examples, same-dialect copies, target-owned-ID and symbol refusals, mode/type strings, headers, CRLF and byte preservation, the CLI exit table, mixed-dialect imports, and the zipapp. `tests/test_docs_release.py` is the offline docs/release gate: it walks the contributor guide in a temporary repo, checks links and stale strings, compares the committed union and per-dialect grammars and the extension catalogue with a fresh generation, checks every dialect word is highlighted in its own grammar with no other dialect's word leaking in, checks the picker metadata and header rule, and checks the version, changelog, packaging configuration, and release document. `tests/test_release.py` is the separate network-dependent wheel smoke; `build.py` skips it and prints one line pointing at it.
 
 Fixtures for the dialect tests are written into `tempfile.TemporaryDirectory()` roots. The committed `dialects/` holds `__init__.py`, `loader.py`, the frozen `siulak.json`, and the approved `koto-payang.json`; every other test dialect is temporary.
 

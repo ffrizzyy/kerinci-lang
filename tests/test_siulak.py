@@ -1,12 +1,14 @@
-"""Tests for the frozen Siulak 0.5 dialect.
+"""Tests for the Siulak revision 2 dialect.
 
-The committed `dialects/siulak.json` must match the v0.5 tables in
-`kerincilang.py` exactly, and `DialectVocabulary` must behave like
-`LegacySiulak` for every word and message.
+`dialects/siulak.json` is the 2026-11-21 speaker draft, not the frozen v0.5
+table. `LegacySiulak` stays the default for a headerless program and for the
+committed tutorial; an explicit `# dialek: siulak` or `--dialek siulak`
+selects the revised data.
 
-Run with: python3 tests/test_siulak_legacy.py
+Run with: python3 tests/test_siulak.py
 """
 import contextlib
+import csv
 import io
 import json
 import os
@@ -18,8 +20,10 @@ import tempfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 import kerincilang  # noqa: E402
+import lembar_kerja  # noqa: E402
 from kerincilang import main, resolve_dialect, run_source  # noqa: E402
 from dialects import loader  # noqa: E402
 
@@ -28,17 +32,56 @@ IDS = kerincilang.CATALOG["ids"]
 DIALECTS = os.path.join(ROOT, "dialects")
 SIULAK_FILE = os.path.join(DIALECTS, "siulak.json")
 SIULAK_MD = os.path.join(DIALECTS, "siulak.md")
+SIULAK_CSV = os.path.join(DIALECTS, "src", "siulak.csv")
 
-EXPECTED_NAME = "Siulak (legacy 0.5)"
-EXPECTED_NOTES = ("Frozen legacy vocabulary; do not edit. A completed Siulak "
-                  "re-review is a separate revision.")
-EXPECTED_ORTHOGRAPHY = ("Frozen Siulak v0.5 spelling. Comparison words use "
-                        "underscores (lebih_daripado); lain kalu is two words; "
-                        "type.bool remains the English placeholder boolean.")
+EXPECTED_NAME = "Siulak"
+EXPECTED_NOTES = ("Speaker draft from the 2026-11-21 Siulak worksheet "
+                  "(speaker: Daynafasa Mahasti). Not speaker-reviewed.")
+EXPECTED_ORTHOGRAPHY = (
+    "2026-11-21 Siulak worksheet spelling. Final -u is kept (kalu, selamo); "
+    "multi-word concepts use underscores (lebih_gedang_dari_pado, "
+    "kato_kato); lain kalu is two words; keywords and function names are "
+    "lowercase and a trailing () is removed.")
 EXPECTED_SOURCES = [
+    "Translation Worksheet (Siulak).docx, speaker Daynafasa Mahasti, 2026-11-21",
     "docs/02-vocabulary-worksheet.md",
     "kerincilang.py v0.5 LEGACY_WORDS and LEGACY_OPERATORS",
 ]
+ADOPTED_MESSAGES = {
+    "msg.call.not_function": "Ngan diimbau idak guno",
+    "msg.value.index_type": "Indeks harus bilangan bulat",
+    "msg.value.key_type": "Kunci peta harus teks apo bilangan bulat",
+    "msg.value.text_immutable": "Teks idak bisa diubah per huruf",
+}
+CHANGED_WORDS = {
+    "fn.close": "tutut",
+    "fn.delete": "apus",
+    "fn.reverse": "tibalik",
+    "fn.sort": "terurut",
+    "fn.split": "pecah",
+    "fn.text": "kato_kato",
+    "fn.write": "tulih",
+    "kw.break": "menti",
+    "kw.catch": "nangkap",
+    "kw.continue": "teruskah",
+    "kw.end": "abih",
+    "kw.func": "artikah",
+    "kw.return": "balikkah",
+    "kw.switch": "cocokkah",
+    "kw.try": "nyubo",
+    "op.gt": "lebih_gedang_dari_pado",
+    "op.lt": "lebih_kecik_dari_pado",
+}
+LEGACY_BODY = """barang x = 6
+nyetak x * 7
+kalu x lebih_daripado 5 { nyetak "gedang" } lain { nyetak "ketek" }
+cubo { nyetak 1 / 0 } tangkap e { nyetak e }
+"""
+LEGACY_OUTPUT = "42\ngedang\nPembagian dengan nol\n"
+NEW_BODY = """artikah dua(x) { balikkah x * 2 }
+kalu 3 lebih_gedang_dari_pado 2 { nyetak dua(5) }
+"""
+NEW_OUTPUT = "10\n"
 PLACEHOLDER_RE = re.compile(r"\{([a-z][a-z0-9_]*)\}")
 
 
@@ -60,21 +103,22 @@ def read_data():
         return json.load(handle)
 
 
-def expected_words():
-    words = dict(kerincilang.LEGACY_WORDS)
-    words.update({id: word for id, (word, _symbol)
-                  in kerincilang.LEGACY_OPERATORS.items()})
-    return words
-
-
 def message_ids():
     return sorted(id for id in IDS if id.startswith("msg."))
+
+
+def csv_words():
+    with open(SIULAK_CSV, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    return {row["id"]: lembar_kerja.normalize_word(row["answer"])
+            for row in rows if row["namespace"] != "msg"}
 
 
 # ---- 1. file and load -----------------------------------------------------
 def test_file_and_load():
     check(os.path.isfile(SIULAK_FILE), "dialects/siulak.json exists", SIULAK_FILE)
     check(os.path.isfile(SIULAK_MD), "dialects/siulak.md exists", SIULAK_MD)
+    check(os.path.isfile(SIULAK_CSV), "dialects/src/siulak.csv exists", SIULAK_CSV)
 
     raw = pathlib.Path(SIULAK_FILE).read_bytes()
     check(not raw.startswith(b"\xef\xbb\xbf"), "the file has no UTF-8 BOM", raw[:3])
@@ -95,7 +139,7 @@ def test_file_and_load():
     check(dialect.name == EXPECTED_NAME, "the display name is exact", dialect.name)
     check(dialect.status == "draft", "the status is draft", dialect.status)
     check(dialect.core == "0.6", "core is 0.6", dialect.core)
-    check(dialect.revision == 1, "revision is 1", dialect.revision)
+    check(dialect.revision == 2, "revision is 2", dialect.revision)
 
     check(data.get("parent") is None, "parent is null", data.get("parent"))
     check(data.get("reviewer") is None, "reviewer is null", data.get("reviewer"))
@@ -142,9 +186,9 @@ def test_completeness():
 def test_word_mapping():
     data = read_data()
     words = data.get("words", {})
-    expected = expected_words()
-    check(words == expected, "every word matches LEGACY_WORDS and LEGACY_OPERATORS",
-          sorted(set(words.items()) ^ set(expected.items())))
+    check(words == csv_words(),
+          "every word matches the canonical CSV answer",
+          sorted(set(words.items()) ^ set(csv_words().items())))
 
     groups = {"kw": 26, "op": 6, "fn": 24, "type": 9, "mode": 3, "reserved": 1}
     for namespace, count in groups.items():
@@ -152,13 +196,15 @@ def test_word_mapping():
         check(len(found) == count, "the %s group has %d IDs" % (namespace, count),
               len(found))
 
+    for id, word in CHANGED_WORDS.items():
+        check(words.get(id) == word, "%s is %s" % (id, word), words.get(id))
+
     check(words.get("type.bool") == "boolean",
           "type.bool keeps the v0.5 placeholder boolean", words.get("type.bool"))
     check(words.get("reserved.error") == "kelihu",
           "the reserved word is kelihu", words.get("reserved.error"))
-    check(words.get("kw.begin") == "mulai" and words.get("kw.end") == "habih",
-          "kw.begin and kw.end are unchanged",
-          (words.get("kw.begin"), words.get("kw.end")))
+    check(words.get("kw.in") == "alem",
+          "kw.in chose alem from Alem/lalem", words.get("kw.in"))
 
 
 # ---- 4. message mapping ---------------------------------------------------
@@ -169,96 +215,64 @@ def test_message_mapping():
 
     mismatched, placeholder_gaps = [], []
     for id in message_ids():
-        expected = IDS[id]["id_gloss"]
+        expected = ADOPTED_MESSAGES.get(id, IDS[id]["id_gloss"])
         if messages.get(id) != expected:
             mismatched.append(id)
         used = set(PLACEHOLDER_RE.findall(messages.get(id, "")))
         if used != set(IDS[id]["placeholders"]):
             placeholder_gaps.append((id, sorted(used),
                                      sorted(IDS[id]["placeholders"])))
-    check(mismatched == [], "every message equals its id_gloss", mismatched)
+    check(mismatched == [],
+          "every message is either the adopted answer or the v0.5 wording",
+          mismatched)
     check(placeholder_gaps == [], "every placeholder set matches the catalogue",
           placeholder_gaps)
 
 
-# ---- 5. vocabulary equivalence -------------------------------------------
-def test_vocabulary_equivalence():
-    dialect = loader.load_dialect("siulak", root=DIALECTS)
-    file_vocab, legacy = dialect.vocab, kerincilang.LEGACY
-    words = expected_words()
+# ---- 5. the legacy default is untouched ----------------------------------
+def test_legacy_default():
+    legacy = kerincilang.LegacySiulak()
+    for id, word in CHANGED_WORDS.items():
+        check(legacy.word(id) == kerincilang.LEGACY_WORDS.get(id)
+              or legacy.word(id) == kerincilang.LEGACY_OPERATORS[id][0],
+              "LegacySiulak keeps %s" % id, legacy.word(id))
+    check(legacy.word("kw.func") == "guno" and legacy.word("kw.return") == "balik",
+          "the legacy keyword table is still guno/balik",
+          (legacy.word("kw.func"), legacy.word("kw.return")))
 
-    check(file_vocab.code == legacy.code == "siulak", "both vocabularies say siulak",
-          (file_vocab.code, legacy.code))
-    check(file_vocab.surface() == legacy.surface(), "surface() agrees",
-          (file_vocab.surface(), legacy.surface()))
-    check(file_vocab.operators() == legacy.operators(), "operators() agrees",
-          (file_vocab.operators(), legacy.operators()))
-    check(file_vocab.reserved() == legacy.reserved(), "reserved() agrees",
-          (file_vocab.reserved(), legacy.reserved()))
-
-    word_gaps, mode_gaps = [], []
-    for id, word in sorted(words.items()):
-        if file_vocab.word(id) != legacy.word(id):
-            word_gaps.append((id, file_vocab.word(id), legacy.word(id)))
-        if file_vocab.mode_id(word) != legacy.mode_id(word):
-            mode_gaps.append((word, file_vocab.mode_id(word), legacy.mode_id(word)))
-    check(word_gaps == [], "word(id) agrees for all 69 IDs", word_gaps)
-    check(mode_gaps == [], "mode_id(word) agrees for all 69 words", mode_gaps)
-
-    names = sorted(file_vocab.surface())
-    check(all(file_vocab.surface()[name] == legacy.surface()[name]
-              for name in names), "surface entries agree one by one", names)
-
-    message_gaps = []
-    for id in message_ids():
-        args = {name: "<%s>" % name for name in IDS[id]["placeholders"]}
-        got = file_vocab.message(id, args)
-        want = legacy.message(id, args)
-        if got != want:
-            message_gaps.append((id, got, want))
-    check(message_gaps == [], "message(id, args) agrees for all 68 IDs",
-          message_gaps)
+    env, out, err = capture(run_source, LEGACY_BODY)
+    check(out == LEGACY_OUTPUT and err == "",
+          "a headerless program still runs the v0.5 vocabulary", (out, err))
+    check(env.vocab is kerincilang.LEGACY,
+          "the headerless run uses LegacySiulak", type(env.vocab).__name__)
 
 
 # ---- 6. selection ---------------------------------------------------------
-BODY = """barang x = 6
-nyetak x * 7
-nyetak "kato"
-kalu x lebih_daripado 5 { nyetak "gedang" } lain { nyetak "ketek" }
-cubo { nyetak 1 / 0 } tangkap e { nyetak e }
-untuk i alem [1, 2] { nyetak i }
-"""
-EXPECTED_OUTPUT = "42\nkato\ngedang\nPembagian dengan nol\n1\n2\n"
-
-
 def test_selection():
-    _, legacy_out, _ = capture(run_source, BODY)
-
-    env, out, err = capture(run_source, "# dialek: siulak\n" + BODY,
+    env, out, err = capture(run_source, "# dialek: siulak\n" + NEW_BODY,
                             dialect_root=DIALECTS)
-    check(out == EXPECTED_OUTPUT, "a header runs the v0.5 program", repr(out))
-    check(err == "", "a header run prints no fallback warning", repr(err))
+    check(out == NEW_OUTPUT and err == "",
+          "a header runs the revision 2 vocabulary", (out, err))
     check(type(env.vocab) is loader.DialectVocabulary,
           "the header uses the file, not LegacySiulak", type(env.vocab).__name__)
     check(env.vocab.code == "siulak", "the header run is Siulak", env.vocab.code)
-    check(out == legacy_out, "header output equals the LEGACY output",
-          (out, legacy_out))
 
     with tempfile.TemporaryDirectory() as tmp:
         program = pathlib.Path(tmp) / "prog.krc"
-        program.write_text(BODY, encoding="utf-8")
+        program.write_text(NEW_BODY, encoding="utf-8")
         code, out, err = capture(main, ["--dialek", "siulak", str(program)],
                                  dialect_root=DIALECTS)
-        check(code == 0, "--dialek siulak exits 0", (code, err))
-        check(out == EXPECTED_OUTPUT, "--dialek siulak runs the v0.5 program",
-              repr(out))
+        check(code == 0 and out == NEW_OUTPUT,
+              "--dialek siulak runs the revision 2 program", (code, out, err))
         check(err == "", "--dialek siulak prints no fallback warning", repr(err))
 
-        code, out, err = capture(main, ["--dialek", "siulak", "-c", BODY],
+        legacy_program = pathlib.Path(tmp) / "legacy.krc"
+        legacy_program.write_text("guno f(x) { balik x }\nnyetak f(1)\n",
+                                  encoding="utf-8")
+        code, out, err = capture(main, ["--dialek", "siulak", str(legacy_program)],
                                  dialect_root=DIALECTS)
-        check(code == 0 and out == EXPECTED_OUTPUT,
-              "--dialek siulak applies to -c", (code, out, err))
-        check(err == "", "-c prints no fallback warning", repr(err))
+        check(code == 1,
+              "the v0.5 word guno is not a revision 2 keyword", (code, out, err))
 
 
 def test_missing_file_falls_back():
@@ -298,7 +312,7 @@ def main_test():
     test_completeness()
     test_word_mapping()
     test_message_mapping()
-    test_vocabulary_equivalence()
+    test_legacy_default()
     test_selection()
     test_missing_file_falls_back()
     test_gate()

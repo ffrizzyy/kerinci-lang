@@ -1,12 +1,12 @@
 # dialek: siulak
-# contoh-kesalahan.krc: menangani kesalahan dengan cubo, tangkap, dan ngangkat
+# contoh-kesalahan.krc: menangani kesalahan dengan nyubo, nangkap, dan ngangkat
 
-guno bagi_aman(a, b) {
-    cubo {
-        balik bagi(a, b)
-    } tangkap pesan {
+artikah bagi_aman(a, b) {
+    nyubo {
+        balikkah bagi(a, b)
+    } nangkap pesan {
         nyetak "Kesalahan: " + pesan
-        balik kosong
+        balikkah kosong
     }
 }
 
@@ -15,10 +15,10 @@ nyetak bagi_aman(1, 0)
 
 # memeriksa masukan pengguna
 nyetak "Berapa umurmu?"
-cubo {
+nyubo {
     barang umur = bilangan(tanyo())
     nyetak "Tahun depan kamu " + (umur + 1) + " tahun"
-} tangkap pesan {
+} nangkap pesan {
     nyetak "Masukan harus bilangan bulat. (" + pesan + ")"
 }
 
@@ -26,25 +26,25 @@ cubo {
 barang data = ["10", "abc", "30", "4.5", "50"]
 barang jumlah = 0
 untuk teks alem data {
-    cubo {
+    nyubo {
         jumlah = jumlah + bilangan(teks)
-    } tangkap {
+    } nangkap {
         nyetak "Dilewati: " + teks
     }
 }
 nyetak "Jumlah: " + jumlah
 
 # membuat kesalahan sendiri dengan ngangkat
-guno periksa_umur(umur) {
-    kalu umur kurang_daripado 0 { ngangkat "umur tidak boleh negatif" }
-    kalu umur lebih_daripado 150 { ngangkat "umur terlalu besar" }
-    balik umur
+artikah periksa_umur(umur) {
+    kalu umur lebih_kecik_dari_pado 0 { ngangkat "umur tidak boleh negatif" }
+    kalu umur lebih_gedang_dari_pado 150 { ngangkat "umur terlalu besar" }
+    balikkah umur
 }
 
 untuk u alem [25, 0 - 5, 200] {
-    cubo {
+    nyubo {
         nyetak "Umur sah: " + periksa_umur(u)
-    } tangkap pesan {
+    } nangkap pesan {
         nyetak "Ditolak (" + u + "): " + pesan
     }
 }

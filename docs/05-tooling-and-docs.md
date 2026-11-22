@@ -103,18 +103,22 @@ permitted word still gets one warning per ID on stderr and exit 0. A `.krc`
 helper gets a dialect header; raw-data helpers such as `nilai.txt` keep their
 bytes.
 
-## The Siulak freeze
+## Siulak: legacy v0.5 and revision 2
 
-Siulak v0.5 is committed as `dialects/siulak.json`, not as a CSV worksheet. It
-is the complete legacy snapshot (69 words, 68 messages, 137 IDs), marked
-`draft` so it is not mistaken for a 0.6 speaker review. `dialects/siulak.md`
-holds the provenance, the grouped word table, and the change policy; `docs/02`
-stays the decision history.
+`LegacySiulak` in `kerincilang.py` is the frozen v0.5 vocabulary: it is the
+headerless default, the tutorial baseline, and the missing-file shim. It is not
+edited to "fix" a v0.5 quirk.
 
-Do not edit the file to "fix" a v0.5 quirk. `type.bool` is the known English
-placeholder `boolean`, and `tests/test_siulak_legacy.py` locks every word and
-message to `LEGACY_WORDS`, `LEGACY_OPERATORS`, and `id_gloss`. A real change
-needs a Siulak speaker review and a new revision.
+`dialects/siulak.json` is now revision 2, mapped by hand from the 2026-11-21
+speaker worksheet. `dialects/src/siulak.csv` is the canonical 137-row answer
+file and `dialects/siulak.md` holds the provenance, the grouped word table, the
+mapping decisions, and the change policy. Every row is `draft`; `reviewer` is
+null. `type.bool` remains the English placeholder `boolean` because the
+worksheet left it open.
+
+`tests/test_siulak.py` locks the JSON to the CSV, proves `LegacySiulak` still
+matches `LEGACY_WORDS`, `LEGACY_OPERATORS`, and `id_gloss`, and covers explicit
+selection. A real change needs a Siulak speaker review and a new revision.
 
 ## The Koto Payang review
 

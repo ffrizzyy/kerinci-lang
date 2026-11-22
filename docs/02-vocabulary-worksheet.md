@@ -1,10 +1,11 @@
 # 02. Vocabulary
 
-Status (2026-11-02): this page is the **frozen provenance and speaker checklist
-for the Siulak v0.5 vocabulary**. Siulak is the first dialect and ships at
-`status: draft`; its words are kept byte for byte for compatibility. To add a
-new dialect, start at [`09-adding-a-dialect.md`](09-adding-a-dialect.md), not
-here. A dialect never borrows these words to fill a gap.
+Status (2026-11-21): this page records the **v0.5 decision history** and the
+mapping decisions for **Siulak revision 2**. The v0.5 words remain the frozen
+`LegacySiulak` default and the tutorial baseline; revision 2 is the current
+`dialects/siulak.json`, still `draft`. To add a new dialect, start at
+[`09-adding-a-dialect.md`](09-adding-a-dialect.md), not here. A dialect never
+borrows these words to fill a gap.
 
 Source: `tabel_kata_bahasa_pemrograman_kerinci.md` (Siulak dialect), plus decisions made while building.
 
@@ -218,19 +219,44 @@ Words and design choices that were put to Kerinci speakers, grouped by when they
 - [ ] A Kerinci word for "boolean". `mecem(betul)` still returns the temporary English word `boolean`; the Siulak word is still open.
 - [ ] What should `kelihu` ("error") be used for, now that it is reserved? (For example, error values that carry more than a message.)
 
+## Revision 2 (2026-11-21 worksheet)
+
+`Translation Worksheet (Siulak).docx` (speaker: Daynafasa Mahasti, 2026-11-21)
+has 287 rows and no ID column. It was mapped by hand onto the 137 catalogue IDs;
+`dialects/src/siulak.csv` holds the canonical answers and a note recording every
+decision. Every row is `draft`; no reviewer is named.
+
+- A blank worksheet row, or no matching row, keeps the v0.5 word.
+- `type.bool` stays `boolean`: row 37 was an open question, not an answer.
+- `reserved.error` stays `kelihu`: row 210 offers `salah`, which is already
+  `kw.false`.
+- Alternatives were resolved explicitly: `kw.break` = `menti` (row 7,
+  `Menti/lah sudah`) and `kw.in` = `alem` (row 6, `Alem/lalem`).
+- `fn.range` keeps v0.5 `jarak`: row 48 supplied only `()`.
+- A trailing `()` is removed; multi-word answers use underscores
+  (`lebih_gedang_dari_pado`, `kato_kato`); final `-u` is kept (`kalu`,
+  `selamo`); `lain kalu` stays two words.
+- Messages adopt the worksheet only when the placeholder set matches the
+  catalogue exactly. Four do (`msg.call.not_function`, `msg.value.index_type`,
+  `msg.value.key_type`, `msg.value.text_immutable`); the other 64 keep the v0.5
+  wording.
+
+The eight `examples/*.krc` files were translated to revision 2 so their headers
+and words agree. The tutorial was not: it remains the v0.5 baseline.
+
 ## Changing a word
 
-This page records the **frozen Siulak v0.5 vocabulary**. Do not edit it, or
-`dialects/siulak.json`, to make a new dialect pass.
+This page records the v0.5 decision history and the revision 2 mapping
+decisions. Do not edit a word to make a new dialect pass.
 
 A new dialect starts from its own worksheet, not from Siulak. Follow
 [`09-adding-a-dialect.md`](09-adding-a-dialect.md); that guide covers the
 worksheet, the JSON file, the notes, the status ladder, and the tests.
 
 A correction to Siulak itself is a product decision. Open an issue with the
-dictionary or speaker source, update this page and `dialects/siulak.json`
-together, regenerate the grammar, glossary, and tutorial, and run the full
-suite. No Siulak word changes silently.
+dictionary or speaker source, update this page, `dialects/src/siulak.csv`, and
+`dialects/siulak.json` together, regenerate the grammar, glossary, and tutorial,
+and run the full suite. No Siulak word changes silently.
 
 ## Dictionary bibliography
 

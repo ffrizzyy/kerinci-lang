@@ -596,9 +596,11 @@ def build(code, prose="semua", out_root=None, source_root=None):
     """
     source_root = pathlib.Path(source_root) if source_root is not None else ROOT / "tutorial"
     out_root = pathlib.Path(out_root) if out_root is not None else ROOT / "tutorial"
-    source_dialect = _load("siulak")
+    # The committed tutorial is written in the frozen v0.5 vocabulary.
+    # `dialects/siulak.json` is the explicit revision 2 speaker draft and is a
+    # build target, not the prose source.
+    source_vocab = kerincilang.LegacySiulak()
     target_dialect = _load(code)
-    source_vocab = source_dialect.vocab
     target_vocab = target_dialect.vocab
     source_words = _words(source_vocab)
     target_words = _words(target_vocab)

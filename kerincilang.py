@@ -1985,7 +1985,10 @@ def _terjemah_translate(text, program, source_vocab, target_vocab,
     source_words = _terjemah_words(source_vocab)
     target_words = _terjemah_words(target_vocab)
 
-    if source_vocab.code == target_vocab.code:
+    # A code alone is not enough: the headerless default is the legacy v0.5
+    # vocabulary, which shares the code `siulak` with revision 2 but not its
+    # words. Only a truly identical word table is a lossless copy.
+    if source_words == target_words:
         return _terjemah_header_text(text, header_match, target_vocab.code), []
 
     edits, used, problems, lines = _terjemah_scan(text, source_words, target_words)

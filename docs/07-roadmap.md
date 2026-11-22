@@ -99,6 +99,17 @@
 - [x] Generated English and Indonesian tutorial trees use the dialect's own words
 - [x] Tag and publish `v0.6.1`
 
+## Milestone 10: Siulak revision 2 (unreleased)
+
+- [x] Map the 2026-11-21 worksheet (287 rows, no ID column) onto all 137 IDs
+- [x] `dialects/src/siulak.csv` holds the canonical answers; every row is `draft`
+- [x] `dialects/siulak.json` is revision 2 with 69 words and 68 messages
+- [x] `LegacySiulak` stays the headerless default, missing-file shim, and tutorial baseline
+- [x] Regenerate the union and per-dialect grammars and the extension catalogue
+- [x] Translate `examples/*.krc` to revision 2
+- [ ] Siulak speaker review: confirm the draft rows and name a reviewer
+- [ ] Settle `type.bool` and the reserved error word
+
 ## Weekly rhythm
 
 | Day | Focus |

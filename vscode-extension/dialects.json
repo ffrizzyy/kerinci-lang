@@ -12,7 +12,7 @@
       "code": "siulak",
       "grammar": "syntaxes/krc-siulak.tmLanguage.json",
       "language": "kerincilang-siulak",
-      "name": "Siulak (legacy 0.5)",
+      "name": "Siulak",
       "scopeName": "source.krc.siulak",
       "status": "draft"
     }

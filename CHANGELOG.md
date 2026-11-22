@@ -2,6 +2,45 @@
 
 All notable changes to KerinciLang. Versions below 1.0 may still change vocabulary after review by speakers.
 
+## Unreleased
+
+Siulak revision 2 maps the 2026-11-21 speaker worksheet (speaker: Daynafasa
+Mahasti) onto the fixed 137-ID catalogue. Every row is answered, but every row
+is `draft`: this is a new speaker draft, not a review. The frozen v0.5
+vocabulary remains the headerless default and the tutorial baseline; an explicit
+`# dialek: siulak` or `--dialek siulak` now selects revision 2.
+
+| Dialect | Code | Status | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---|---|---|---|
+| Siulak | `siulak` | `draft` (revision 2) | 32/32 | 104/104 | 1/1 |
+| Koto Payang | `koto-payang` | `approved` | 32/32 | 104/104 | 1/1 |
+
+**Changed**
+- `dialects/siulak.json` is revision 2, status `draft`, reviewer null. It has
+  69 words and 68 messages. `dialects/src/siulak.csv` is the canonical 137-row
+  answer file; the worksheet has no ID column, so every row was mapped by hand
+  and the note column records the decision.
+- `LegacySiulak`, `LEGACY_WORDS`, and `LEGACY_OPERATORS` keep the v0.5 words and
+  messages. The committed tutorial still uses them; its generator now takes the
+  prose vocabulary from `LegacySiulak`, not from `dialects/siulak.json`.
+- Explicit Siulak selection (`# dialek: siulak`, `--dialek siulak`) is an
+  intentional compatibility break: old v0.5 programs under that header must be
+  migrated or run without the header.
+- The eight `examples/*.krc` files and their comments now use revision 2 words.
+- The union and per-dialect VS Code grammars and the extension catalogue were
+  regenerated.
+- Four message templates take the worksheet wording because their placeholders
+  match the catalogue exactly: `msg.call.not_function`, `msg.value.index_type`,
+  `msg.value.key_type`, and `msg.value.text_immutable`. The other 64 keep the
+  v0.5 Indonesian wording, because the sheet answer would drop or rename a
+  placeholder.
+
+**Known gaps**
+- `type.bool` remains `boolean`: worksheet row 37 was an open question.
+- `reserved.error` remains `kelihu`: worksheet row 210 offers `salah`, which is
+  already `kw.false`.
+- No Siulak row is `reviewed`; no reviewer is named.
+
 ## 0.6.1 (2026-11-19)
 
 Koto Payang is now `approved`. The speaker reviewed every open row, the JSON

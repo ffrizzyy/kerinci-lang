@@ -94,13 +94,16 @@ speaker-gated axis.
 
 | Dialect | Code | Status | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|---|---|
-| Siulak | `siulak` | `draft` (frozen v0.5) | 32/32 | 104/104 | 1/1 |
+| Siulak | `siulak` | `draft` (revision 2) | 32/32 | 104/104 | 1/1 |
 | Koto Payang | `koto-payang` | `approved` | 32/32 | 104/104 | 1/1 |
 
-Siulak owns every ID but stays `draft` because 0.6 freezes the approved v0.5
-vocabulary instead of running a new approval pass. Its 271 language tests and
-550 tutorial blocks are the compatibility oracle; no Siulak word or tutorial
-output changed in 0.6.
+Siulak owns every ID and is now revision 2, mapped by hand from the 2026-11-21
+speaker worksheet (speaker: Daynafasa Mahasti). All 137 answers are `draft`, not
+speaker-reviewed, and `reviewer` is null. The frozen v0.5 vocabulary remains the
+headerless default and the compatibility oracle: its 271 language tests and 550
+tutorial blocks still use it. An explicit `# dialek: siulak` or
+`--dialek siulak` selects revision 2, so a v0.5 program under that header is an
+intentional compatibility break.
 
 Koto Payang owns all 137 neutral IDs and names Rizka Hanifa Khairany as its
 reviewer. Every Tier 1, Tier 2, and Tier 3 row is `reviewed`, so the dialect is
@@ -114,10 +117,12 @@ Semurup, Sungai Liuk, and Rawang are **not in this release**. No
 speaker-approved file exists for them. The guide for adding one is
 [`docs/09-adding-a-dialect.md`](docs/09-adding-a-dialect.md).
 
-The Siulak messages (for example `Kesalahan: Pembagian dengan nol`) are written
-in Indonesian for now. The [glossary](tutorial/glossary.md#error-messages)
-explains the common ones, and translating them into Kerinci is a good task for
-speakers.
+Most Siulak messages (for example `Kesalahan: Pembagian dengan nol`) are still
+written in Indonesian. Revision 2 adopts four Kerinci templates whose
+placeholders match the catalogue; the rest keep the v0.5 wording until a speaker
+supplies a sentence that preserves every placeholder. The
+[glossary](tutorial/glossary.md#error-messages) explains the common messages,
+and translating them into Kerinci is a good task for speakers.
 
 ## Help
 

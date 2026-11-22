@@ -3,8 +3,8 @@
 barang umur = 20
 tetap sapaan = "Halo, "
 
-guno sapa(nama) {
-    kalu umur lebih_daripado 17 {
+artikah sapa(nama) {
+    kalu umur lebih_gedang_dari_pado 17 {
         nyetak sapaan + nama
     } lain {
         nyetak "Hai"
@@ -12,18 +12,18 @@ guno sapa(nama) {
 }
 sapa("Budi")
 
-guno fakt(n) {
-    kalu n kurang_samo 1 { balik 1 }
-    balik n * fakt(n - 1)
+artikah fakt(n) {
+    kalu n kurang_samo 1 { balikkah 1 }
+    balikkah n * fakt(n - 1)
 }
 nyetak fakt(5)
 
-# perulangan dengan lanjut dan putuh
+# perulangan dengan teruskah dan menti
 barang i = 0
-selamo i kurang_daripado 10 {
+selamo i lebih_kecik_dari_pado 10 {
     i = i + 1
-    kalu i == 3 { lanjut }
-    kalu i == 6 { putuh }
+    kalu i == 3 { teruskah }
+    kalu i == 6 { menti }
     nyetak i
 }
 

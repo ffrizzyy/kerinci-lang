@@ -185,44 +185,39 @@ def test_baseline_untouched():
           (result.returncode, text[-500:]))
 
 
-# ---- 4. building Siulak reproduces the baseline blocks --------------------
-def test_siulak_self_build():
+# ---- 4. building the revision 2 Siulak tree -------------------------------
+def test_siulak_build():
     with tempdir() as tmp:
         repo = copy_baseline(pathlib.Path(tmp) / "repo")
         out = pathlib.Path(tmp) / "out"
-        sinkron_tutorial.build("siulak", out_root=out,
-                               source_root=repo / "tutorial")
+        result = sinkron_tutorial.build("siulak", out_root=out,
+                                        source_root=repo / "tutorial")
         problems, checked = [], 0
+        text = []
         for axis in ("en", "id"):
-            source_dir = repo / "tutorial" if axis == "en" else repo / "tutorial" / "id"
-            for source in sorted(source_dir.glob("*.md")):
-                if source.name in ("glossary.md", "glosarium.md"):
+            root = out / axis / "siulak"
+            for generated in sorted(root.glob("*.md")):
+                if generated.name in ("glossary.md", "glosarium.md"):
                     continue
-                generated = out / axis / "siulak" / source.name
-                old = sinkron_tutorial.parse_blocks(
-                    read_text(source).split("\n"))
-                new = sinkron_tutorial.parse_blocks(
-                    read_text(generated).split("\n"))
-                if len(old) != len(new):
-                    problems.append("%s: block count %d != %d"
-                                    % (source.name, len(old), len(new)))
-                    continue
-                for before, after in zip(old, new):
-                    if (before["lang"], before["info"]) != (after["lang"], after["info"]):
-                        problems.append("%s:%d: block kind or info changed"
-                                        % (source.name, before["start"] + 1))
-                        continue
-                    if before["lang"] not in FENCE_LANGS:
-                        continue
-                    checked += 1
-                    lines = after["code"].split("\n")
-                    body = "\n".join(lines[1:]) if lines and lines[0] == "# dialek: siulak" else after["code"]
-                    if body.replace("\r", "") != before["code"].replace("\r", ""):
-                        problems.append("%s:%d: code changed"
-                                        % (source.name, before["start"] + 1))
-        check(not problems and checked > 0,
-              "Siulak self-build keeps every block's kind, info, and code",
-              {"checked": checked, "problems": problems[:5]})
+                text.append(read_text(generated))
+                found, count = sinkron_tutorial.process(generated, write=False)
+                problems += found
+                checked += count
+        body = "\n".join(text)
+        wanted = (
+            "artikah", "balikkah", "cocokkah", "nyubo", "nangkap",
+            "menti", "teruskah", "lebih_gedang_dari_pado",
+            "lebih_kecik_dari_pado", "kato_kato", "terurut", "tibalik",
+            "tulih", "tutut", "apus",
+        )
+        missing = [word for word in wanted
+                   if not re.search(r"(?<![A-Za-z0-9_])" + word
+                                    + r"(?![A-Za-z0-9_])", body)]
+        check(result["blocks"] == 268 and checked == 550 and not problems
+              and not missing,
+              "the revision 2 Siulak build runs every block with its new words",
+              {"blocks": result["blocks"], "checked": checked,
+               "problems": problems[:5], "missing": missing})
 
 
 # ---- 5. every generated block really runs --------------------------------
@@ -277,7 +272,8 @@ def neutral_maps():
     if NEUTRAL is not None:
         return NEUTRAL
     ids = [id for id in kerincilang.CATALOG["ids"] if not id.startswith("msg.")]
-    vocabs = [load_dialect("siulak").vocab, load_dialect("koto-payang").vocab]
+    # The baseline prose is legacy Siulak; `dialects/siulak.json` is revision 2.
+    vocabs = [kerincilang.LegacySiulak(), load_dialect("koto-payang").vocab]
     literals = []
     for vocab in vocabs:
         for id in ("kw.true", "kw.false", "kw.null"):
@@ -388,7 +384,10 @@ def test_normalized_equivalence():
                 if before["lang"] not in CODE_LANGS:
                     continue
                 checked += 1
-                old_out, old_err = run_source("# dialek: siulak\n" + before["code"],
+                # The generated block uses line 1 for its dialect header; a
+                # neutral comment keeps the baseline's reported line numbers
+                # aligned without changing the legacy vocabulary.
+                old_out, old_err = run_source("# baseline\n" + before["code"],
                                               before["info"], dict(old_files))
                 new_out, new_err = run_source(after["code"], after["info"],
                                               dict(new_files))
@@ -675,7 +674,7 @@ def main_test():
     test_determinism()
     test_committed_tree()
     test_baseline_untouched()
-    test_siulak_self_build()
+    test_siulak_build()
     test_generated_blocks_run()
     test_helper_files()
     test_normalized_equivalence()
