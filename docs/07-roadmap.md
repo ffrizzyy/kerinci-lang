@@ -110,7 +110,7 @@
 - [ ] Siulak speaker review: confirm the draft rows; the worksheet speaker is
       named, but no review pass has happened
 - [ ] Settle `type.bool` and the reserved error word
-- [ ] Tag and publish `v0.6.2`
+- [x] Tag and publish `v0.6.2`
 
 ## Weekly rhythm
 
