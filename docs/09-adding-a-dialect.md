@@ -49,8 +49,9 @@ Decide and write down:
   a real speaker, not the contributor's guess.
 - **Maintainer.** The person who keeps the files current. It may be a role
   (`KerinciLang core`), not necessarily a person.
-- **Reviewer.** Required only for `approved`. Leave it empty until a named
-  reviewer has completed the review.
+- **Reviewer.** Required only for `approved`. It may name the speaker whose
+  worksheet supplied the rows while the status is still `draft`; that is a
+  credit, not a completed review. Leave it empty rather than invent a reviewer.
 - **Source(s).** The dictionary, worksheet, recording, or named speaker
   consultation behind the answers. At least one source is required for
   `review` and `approved`.

@@ -224,7 +224,8 @@ Words and design choices that were put to Kerinci speakers, grouped by when they
 `Translation Worksheet (Siulak).docx` (speaker: Daynafasa Mahasti, 2026-11-21)
 has 287 rows and no ID column. It was mapped by hand onto the 137 catalogue IDs;
 `dialects/src/siulak.csv` holds the canonical answers and a note recording every
-decision. Every row is `draft`; no reviewer is named.
+decision. Every row is `draft`; `reviewer` names the worksheet speaker,
+Daynafasa Mahasti, but no review pass has happened.
 
 - A blank worksheet row, or no matching row, keeps the v0.5 word.
 - `type.bool` stays `boolean`: row 37 was an open question, not an answer.

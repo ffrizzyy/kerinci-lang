@@ -107,7 +107,8 @@
 - [x] `LegacySiulak` stays the headerless default, missing-file shim, and tutorial baseline
 - [x] Regenerate the union and per-dialect grammars and the extension catalogue
 - [x] Translate `examples/*.krc` to revision 2
-- [ ] Siulak speaker review: confirm the draft rows and name a reviewer
+- [ ] Siulak speaker review: confirm the draft rows; the worksheet speaker is
+      named, but no review pass has happened
 - [ ] Settle `type.bool` and the reserved error word
 
 ## Weekly rhythm

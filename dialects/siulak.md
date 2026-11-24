@@ -1,7 +1,8 @@
 # Siulak
 
 Status: **draft, revision 2.** The 2026-11-21 speaker worksheet is mapped onto
-all 137 catalogue IDs. Every row is `draft`; no reviewer is named, and the file
+all 137 catalogue IDs. Every row is `draft`. `reviewer` names the worksheet
+speaker, Daynafasa Mahasti; it is a credit, not a completed review. The file
 takes no English fallback.
 
 The v0.5 vocabulary is still present. `LegacySiulak` in `kerincilang.py` remains
@@ -74,7 +75,7 @@ rename, or add a placeholder; adopting them would break the message contract.
 |---|---|---|
 | 2026-11-21 | Worksheet received | 287 rows, speaker Daynafasa Mahasti; no ID column |
 | 2026-11-21 | Hand mapping | 137/137 answered; 69 words, 68 messages; every row `draft` |
-| 2026-11-21 | Revision 2 committed | `draft`, reviewer null; no English fallback |
+| 2026-11-21 | Revision 2 committed | `draft`, reviewer Daynafasa Mahasti (worksheet speaker); no English fallback |
 
 ## Coverage
 
@@ -84,7 +85,8 @@ not ready for `review` or `approved`: all 137 rows still need a Siulak speaker.
 
 ## Known gaps
 
-- No row is `reviewed`, and no reviewer is named.
+- No row is `reviewed`; the reviewer field records the worksheet speaker, not a
+  completed review.
 - `type.bool` is the English placeholder `boolean`.
 - `reserved.error` is `kelihu`; the worksheet's `salah` clashes with `kw.false`.
 - 64 message templates keep the v0.5 Indonesian wording.
@@ -198,7 +200,8 @@ grouped for review.
 
 - A `draft` row is provisional; only a Siulak speaker can confirm or replace it.
 - Promotion to `review` or `approved` requires every Tier 1 and Tier 2 row
-  reviewed and a named reviewer. That review has not happened.
+  reviewed. Naming the worksheet speaker in `reviewer` does not satisfy that:
+  the rows are still `draft`, and no review pass has happened.
 - No Siulak word changes silently. Update `dialects/src/siulak.csv` and
   `dialects/siulak.json` together, refresh this note, regenerate the grammar and
   affected examples, and run the suite.

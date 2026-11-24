@@ -152,10 +152,11 @@ vocabulary. It is the default for a headerless program, the missing-file shim,
 and the source vocabulary for the committed tutorial.
 
 `dialects/siulak.json` is revision 2, mapped by hand from the 2026-11-21 speaker
-worksheet (speaker: Daynafasa Mahasti). It owns all 137 IDs (69 words, 68
-messages) and uses no English fallback, but every CSV row is `draft` and
-`reviewer` is null. `dialects/src/siulak.csv` is the canonical answer file;
-`dialects/siulak.md` records provenance and the mapping decisions, while
+worksheet. It owns all 137 IDs (69 words, 68 messages) and uses no English
+fallback, but every CSV row is `draft`. `reviewer` names the worksheet speaker,
+Daynafasa Mahasti; it does not claim a completed review.
+`dialects/src/siulak.csv` is the canonical answer file; `dialects/siulak.md`
+records provenance and the mapping decisions, while
 `docs/02-vocabulary-worksheet.md` remains the decision log.
 
 `tests/test_siulak.py` locks the revision 2 data to the CSV, proves the legacy

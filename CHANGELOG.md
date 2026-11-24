@@ -16,10 +16,11 @@ vocabulary remains the headerless default and the tutorial baseline; an explicit
 | Koto Payang | `koto-payang` | `approved` | 32/32 | 104/104 | 1/1 |
 
 **Changed**
-- `dialects/siulak.json` is revision 2, status `draft`, reviewer null. It has
-  69 words and 68 messages. `dialects/src/siulak.csv` is the canonical 137-row
-  answer file; the worksheet has no ID column, so every row was mapped by hand
-  and the note column records the decision.
+- `dialects/siulak.json` is revision 2, status `draft`, reviewer Daynafasa
+  Mahasti (the worksheet speaker; the field does not claim a completed review).
+  It has 69 words and 68 messages. `dialects/src/siulak.csv` is the canonical
+  137-row answer file; the worksheet has no ID column, so every row was mapped
+  by hand and the note column records the decision.
 - `LegacySiulak`, `LEGACY_WORDS`, and `LEGACY_OPERATORS` keep the v0.5 words and
   messages. The committed tutorial still uses them; its generator now takes the
   prose vocabulary from `LegacySiulak`, not from `dialects/siulak.json`.
@@ -39,7 +40,8 @@ vocabulary remains the headerless default and the tutorial baseline; an explicit
 - `type.bool` remains `boolean`: worksheet row 37 was an open question.
 - `reserved.error` remains `kelihu`: worksheet row 210 offers `salah`, which is
   already `kw.false`.
-- No Siulak row is `reviewed`; no reviewer is named.
+- No Siulak row is `reviewed`; the named reviewer records the worksheet speaker,
+  not a completed review.
 
 ## 0.6.1 (2026-11-19)
 

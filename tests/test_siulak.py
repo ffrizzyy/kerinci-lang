@@ -35,8 +35,10 @@ SIULAK_MD = os.path.join(DIALECTS, "siulak.md")
 SIULAK_CSV = os.path.join(DIALECTS, "src", "siulak.csv")
 
 EXPECTED_NAME = "Siulak"
-EXPECTED_NOTES = ("Speaker draft from the 2026-11-21 Siulak worksheet "
-                  "(speaker: Daynafasa Mahasti). Not speaker-reviewed.")
+EXPECTED_NOTES = ("Revision 2 answers from the 2026-11-21 Siulak worksheet, "
+                  "completed by speaker Daynafasa Mahasti. Every row is draft; "
+                  "the reviewer field names the worksheet speaker, not a "
+                  "completed review.")
 EXPECTED_ORTHOGRAPHY = (
     "2026-11-21 Siulak worksheet spelling. Final -u is kept (kalu, selamo); "
     "multi-word concepts use underscores (lebih_gedang_dari_pado, "
@@ -142,7 +144,8 @@ def test_file_and_load():
     check(dialect.revision == 2, "revision is 2", dialect.revision)
 
     check(data.get("parent") is None, "parent is null", data.get("parent"))
-    check(data.get("reviewer") is None, "reviewer is null", data.get("reviewer"))
+    check(data.get("reviewer") == "Daynafasa Mahasti",
+          "the reviewer is the worksheet speaker", data.get("reviewer"))
     check(data.get("license") == "CC BY-SA 4.0", "the license is CC BY-SA 4.0",
           data.get("license"))
     check(data.get("maintainer") == "KerinciLang core",
