@@ -95,3 +95,4 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
 - [x] Siulak revision 2 mapped from the 2026-11-21 worksheet
       (`dialects/src/siulak.csv`, `dialects/siulak.json`, `tests/test_siulak.py`);
       all rows `draft`, legacy v0.5 remains the default.
+- [x] Prepared `v0.6.2` with Siulak revision 2 as a draft; tag and publish pending.

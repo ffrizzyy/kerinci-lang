@@ -99,7 +99,7 @@
 - [x] Generated English and Indonesian tutorial trees use the dialect's own words
 - [x] Tag and publish `v0.6.1`
 
-## Milestone 10: Siulak revision 2 (unreleased)
+## Milestone 10: v0.6.2, Siulak revision 2 (2026-11-24)
 
 - [x] Map the 2026-11-21 worksheet (287 rows, no ID column) onto all 137 IDs
 - [x] `dialects/src/siulak.csv` holds the canonical answers; every row is `draft`
@@ -110,6 +110,7 @@
 - [ ] Siulak speaker review: confirm the draft rows; the worksheet speaker is
       named, but no review pass has happened
 - [ ] Settle `type.bool` and the reserved error word
+- [ ] Tag and publish `v0.6.2`
 
 ## Weekly rhythm
 

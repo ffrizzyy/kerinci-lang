@@ -2,7 +2,7 @@
   "name": "kerincilang",
   "displayName": "KerinciLang",
   "description": "Syntax highlighting and a per-file dialect picker for KerinciLang (.krc): Siulak and Koto Payang",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "engines": {
     "vscode": "^1.70.0"
   },

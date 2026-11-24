@@ -2,7 +2,7 @@
 
 All notable changes to KerinciLang. Versions below 1.0 may still change vocabulary after review by speakers.
 
-## Unreleased
+## 0.6.2 (2026-11-24)
 
 Siulak revision 2 maps the 2026-11-21 speaker worksheet (speaker: Daynafasa
 Mahasti) onto the fixed 137-ID catalogue. Every row is answered, but every row
