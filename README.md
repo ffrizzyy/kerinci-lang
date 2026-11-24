@@ -94,16 +94,17 @@ speaker-gated axis.
 
 | Dialect | Code | Status | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|---|---|
-| Siulak | `siulak` | `draft` (revision 2) | 32/32 | 104/104 | 1/1 |
+| Siulak | `siulak` | `review` (revision 2) | 32/32 | 104/104 | 1/1 |
 | Koto Payang | `koto-payang` | `approved` | 32/32 | 104/104 | 1/1 |
 
 Siulak owns every ID and is now revision 2, mapped by hand from the 2026-11-21
-speaker worksheet. All 137 answers are `draft`. `reviewer` names the worksheet
-speaker, Daynafasa Mahasti; it does not claim a completed review. The frozen
-v0.5 vocabulary remains the headerless default and the compatibility oracle: its
-271 language tests and 550 tutorial blocks still use it. An explicit
-`# dialek: siulak` or `--dialek siulak` selects revision 2, so a v0.5 program
-under that header is an intentional compatibility break.
+speaker worksheet and confirmed by speaker Daynafasa Mahasti on 2026-11-24.
+134 of the 137 answers are `reviewed`; `type.bool`, `fn.range`, and
+`reserved.error` stay `draft` placeholders, so the dialect is `review`, not
+`approved`. The frozen v0.5 vocabulary remains the headerless default and the
+compatibility oracle: its 271 language tests and 550 tutorial blocks still use
+it. An explicit `# dialek: siulak` or `--dialek siulak` selects revision 2, so a
+v0.5 program under that header is an intentional compatibility break.
 
 Koto Payang owns all 137 neutral IDs and names Rizka Hanifa Khairany as its
 reviewer. Every Tier 1, Tier 2, and Tier 3 row is `reviewed`, so the dialect is

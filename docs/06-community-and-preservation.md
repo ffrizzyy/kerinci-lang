@@ -35,7 +35,7 @@ fill a gap. Adding one needs its own speakers and its own review record; see
 2. Ask for each word: "Does this sound natural for this meaning? Is there a better one?"
 3. Record disagreements; don't hide them. Note the dialect variation.
 4. Keep a changelog of vocabulary decisions with the reason and reviewer (with permission).
-5. Re-review a dialect before promoting it. Siulak is revision 2 but every row is still `draft`; its v0.5 vocabulary stays frozen as the compatibility default.
+5. Re-review a dialect before promoting it. Siulak is revision 2 at `review`: 134 of 137 rows are speaker-confirmed, and three placeholders still block `approved`. Its v0.5 vocabulary stays frozen as the compatibility default.
 
 ## Crediting and respecting contributors
 

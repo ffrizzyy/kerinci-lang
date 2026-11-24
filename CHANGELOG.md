@@ -2,6 +2,21 @@
 
 All notable changes to KerinciLang. Versions below 1.0 may still change vocabulary after review by speakers.
 
+## Unreleased
+
+Siulak revision 2 is now `review`: the worksheet speaker confirmed 134 of the
+137 rows. Three rows stay `draft` as placeholders: `type.bool` (`boolean`),
+`fn.range` (`jarak`), and `reserved.error` (`kelihu`). `approved` still needs
+the two Tier 2 placeholders settled.
+
+**Changed**
+- `dialects/src/siulak.csv` has 134 `reviewed` rows and 3 `draft` placeholder
+  rows, each with the reason in its note.
+- `dialects/siulak.json` is `status: review`, revision 2, with the same 69 words
+  and 68 messages. `approved` is not claimed.
+- The README, dialect notes, and roadmap record the speaker confirmation and the
+  three open placeholders.
+
 ## 0.6.2 (2026-11-24)
 
 Siulak revision 2 maps the 2026-11-21 speaker worksheet (speaker: Daynafasa

@@ -112,9 +112,11 @@ edited to "fix" a v0.5 quirk.
 `dialects/siulak.json` is now revision 2, mapped by hand from the 2026-11-21
 speaker worksheet. `dialects/src/siulak.csv` is the canonical 137-row answer
 file and `dialects/siulak.md` holds the provenance, the grouped word table, the
-mapping decisions, and the change policy. Every row is `draft`; `reviewer` names
-the worksheet speaker, Daynafasa Mahasti, not a completed review. `type.bool`
-remains the English placeholder `boolean` because the worksheet left it open.
+mapping decisions, and the change policy. The worksheet speaker, Daynafasa
+Mahasti, confirmed 134 rows on 2026-11-24, so the dialect is `review`.
+`type.bool`, `fn.range`, and `reserved.error` stay `draft` placeholders: the
+English `boolean`, the retained `jarak`, and the retained `kelihu` are not
+speaker-confirmed, and the two Tier 2 rows block `approved`.
 
 `tests/test_siulak.py` locks the JSON to the CSV, proves `LegacySiulak` still
 matches `LEGACY_WORDS`, `LEGACY_OPERATORS`, and `id_gloss`, and covers explicit

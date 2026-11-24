@@ -14,7 +14,7 @@ This is the index of the initiative. Each module gets its own spec, named by mod
 | `cli-migration` | `krc migrasi` (including imports), header/precedence errors, REPL and `-c` behavior, exit codes, `--help`. | `runtime-selection` |
 | `worksheet-pipeline` | Canonical CSV schema, DOCX view, generator, reader/normalizer, placeholder validation, tier/completeness reports. | `core-ids` |
 | `dialect-koto-payang` | Normalized Koto Payang data (`dialects/koto-payang.json`), orthography notes, provenance, Tier 1 and 2 review record. | `worksheet-pipeline`, `runtime-selection` |
-| `dialect-siulak-legacy` | Freeze the v0.5 Siulak vocabulary as `dialects/siulak.json` (draft), preserve `docs/02` as provenance, and define the legacy word mapping. | `core-ids` |
+| `dialect-siulak-legacy` | Freeze the v0.5 Siulak vocabulary as `LegacySiulak` (the headerless default), preserve `docs/02` as provenance, and define the legacy word mapping. | `core-ids` |
 | `translator` | `krc terjemah`, lossless policy (refuse when impossible), user-symbol handling, mixed-dialect imports. | `runtime-selection`, `dialect-koto-payang`, `dialect-siulak-legacy` |
 | `tutorial-multidialect` | Dialect-templated tutorial builds from the tested Siulak lessons: word-mapped code and inline spans, regenerated `hasil`, committed English/Indonesian trees, tutorial tests. | `runtime-selection`, at least one completed dialect |
 | `docs-release` | Contributor guide, dialect docs, VS Code grammar/README, package data, release notes, version bump. | all |
@@ -94,5 +94,9 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
 - [x] Released `v0.6.1` with Koto Payang approved.
 - [x] Siulak revision 2 mapped from the 2026-11-21 worksheet
       (`dialects/src/siulak.csv`, `dialects/siulak.json`, `tests/test_siulak.py`);
-      all rows `draft`, legacy v0.5 remains the default.
+      the release shipped all rows `draft`, legacy v0.5 remains the default.
 - [x] Released `v0.6.2` with Siulak revision 2 as a draft.
+- [x] Siulak speaker confirmation (2026-11-24): 134 rows `reviewed`;
+      `type.bool`, `fn.range`, and `reserved.error` stay `draft` placeholders,
+      so the dialect is `review`, not `approved` (unreleased).
+- [ ] Settle the three Siulak placeholders and promote the dialect to `approved`.

@@ -61,7 +61,7 @@ Rules:
 - `LegacySiulak` is the frozen Siulak 0.5 vocabulary; its output must match v0.5
   byte for byte. It stays the default for a headerless program, the missing-file
   shim, and the committed tutorial. Since revision 2, `dialects/siulak.json` is
-  the 2026-11-21 speaker draft selected by `# dialek: siulak` or
+  the speaker-confirmed revision selected by `# dialek: siulak` or
   `--dialek siulak`, not a copy of `LegacySiulak`. `tests/test_kerincilang.py`
   and `tests/test_tutorial.py` are the legacy oracle and are not edited to fit a
   refactor.
@@ -152,11 +152,12 @@ vocabulary. It is the default for a headerless program, the missing-file shim,
 and the source vocabulary for the committed tutorial.
 
 `dialects/siulak.json` is revision 2, mapped by hand from the 2026-11-21 speaker
-worksheet. It owns all 137 IDs (69 words, 68 messages) and uses no English
-fallback, but every CSV row is `draft`. `reviewer` names the worksheet speaker,
-Daynafasa Mahasti; it does not claim a completed review.
-`dialects/src/siulak.csv` is the canonical answer file; `dialects/siulak.md`
-records provenance and the mapping decisions, while
+worksheet and confirmed by the speaker on 2026-11-24. It owns all 137 IDs (69
+words, 68 messages) and uses no English fallback. 134 CSV rows are `reviewed`;
+`type.bool`, `fn.range`, and `reserved.error` stay `draft` placeholders, so the
+dialect is `status: review`, not `approved`. `reviewer` names the speaker,
+Daynafasa Mahasti. `dialects/src/siulak.csv` is the canonical answer file;
+`dialects/siulak.md` records provenance and the mapping decisions, while
 `docs/02-vocabulary-worksheet.md` remains the decision log.
 
 `tests/test_siulak.py` locks the revision 2 data to the CSV, proves the legacy

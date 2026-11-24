@@ -43,7 +43,7 @@ nytak "halo"
 ```
 
 `# dialek: siulak` is not the v0.5 default: it selects Siulak revision 2, the
-2026-11-21 speaker draft. That is an intentional break for a v0.5 program run
+speaker-confirmed revision. That is an intentional break for a v0.5 program run
 under that header; see **Migrating old programs** below.
 
 - The header must be the first line; a `# dialek:` line anywhere else is an

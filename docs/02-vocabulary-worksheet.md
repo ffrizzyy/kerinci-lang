@@ -1,9 +1,9 @@
 # 02. Vocabulary
 
-Status (2026-11-21): this page records the **v0.5 decision history** and the
+Status (2026-11-24): this page records the **v0.5 decision history** and the
 mapping decisions for **Siulak revision 2**. The v0.5 words remain the frozen
 `LegacySiulak` default and the tutorial baseline; revision 2 is the current
-`dialects/siulak.json`, still `draft`. To add a new dialect, start at
+`dialects/siulak.json`, now `review`. To add a new dialect, start at
 [`09-adding-a-dialect.md`](09-adding-a-dialect.md), not here. A dialect never
 borrows these words to fill a gap.
 
@@ -224,16 +224,19 @@ Words and design choices that were put to Kerinci speakers, grouped by when they
 `Translation Worksheet (Siulak).docx` (speaker: Daynafasa Mahasti, 2026-11-21)
 has 287 rows and no ID column. It was mapped by hand onto the 137 catalogue IDs;
 `dialects/src/siulak.csv` holds the canonical answers and a note recording every
-decision. Every row is `draft`; `reviewer` names the worksheet speaker,
-Daynafasa Mahasti, but no review pass has happened.
+decision. On 2026-11-24 the worksheet speaker confirmed 134 rows; `type.bool`,
+`fn.range`, and `reserved.error` stay `draft` placeholders. The dialect is
+`review`, not `approved`.
 
 - A blank worksheet row, or no matching row, keeps the v0.5 word.
-- `type.bool` stays `boolean`: row 37 was an open question, not an answer.
+- `type.bool` stays `boolean`: row 37 was an open question, not an answer. Its
+  row stays `draft` as a placeholder.
 - `reserved.error` stays `kelihu`: row 210 offers `salah`, which is already
-  `kw.false`.
+  `kw.false`. Its row stays `draft` as a placeholder.
 - Alternatives were resolved explicitly: `kw.break` = `menti` (row 7,
   `Menti/lah sudah`) and `kw.in` = `alem` (row 6, `Alem/lalem`).
-- `fn.range` keeps v0.5 `jarak`: row 48 supplied only `()`.
+- `fn.range` keeps v0.5 `jarak`: row 48 supplied only `()`. Its row stays
+  `draft` as a placeholder.
 - A trailing `()` is removed; multi-word answers use underscores
   (`lebih_gedang_dari_pado`, `kato_kato`); final `-u` is kept (`kalu`,
   `selamo`); `lain kalu` stays two words.

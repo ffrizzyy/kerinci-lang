@@ -85,7 +85,8 @@
 - [x] `krc migrasi` for old programs and their literal imports
 - [x] `krc terjemah` for a lossless rewrite between dialects
 - [x] Worksheet pipeline (`lembar_kerja.py buat/rangka/periksa/laporan/json`) and the canonical CSVs
-- [x] Siulak frozen at its v0.5 vocabulary as `dialects/siulak.json` (`draft`)
+- [x] Siulak's v0.5 vocabulary frozen in `LegacySiulak`; `dialects/siulak.json`
+      became the dialect file (`draft`, revision 2 since 2026-11-21)
 - [x] Generated English and Indonesian Koto Payang tutorial trees, every block tested
 - [x] One union VS Code grammar, `docs/09-adding-a-dialect.md`, and `RELEASING.md`
 - [x] Tag and publish `v0.6.0`
@@ -99,18 +100,21 @@
 - [x] Generated English and Indonesian tutorial trees use the dialect's own words
 - [x] Tag and publish `v0.6.1`
 
-## Milestone 10: v0.6.2, Siulak revision 2 (2026-11-24)
+## Milestone 10: v0.6.2, Siulak revision 2 (released 2026-11-24, now `review`)
 
 - [x] Map the 2026-11-21 worksheet (287 rows, no ID column) onto all 137 IDs
-- [x] `dialects/src/siulak.csv` holds the canonical answers; every row is `draft`
+- [x] `dialects/src/siulak.csv` holds the canonical answers; the release shipped
+      every row as `draft`
 - [x] `dialects/siulak.json` is revision 2 with 69 words and 68 messages
 - [x] `LegacySiulak` stays the headerless default, missing-file shim, and tutorial baseline
 - [x] Regenerate the union and per-dialect grammars and the extension catalogue
 - [x] Translate `examples/*.krc` to revision 2
-- [ ] Siulak speaker review: confirm the draft rows; the worksheet speaker is
-      named, but no review pass has happened
-- [ ] Settle `type.bool` and the reserved error word
-- [x] Tag and publish `v0.6.2`
+- [x] Siulak speaker review: the worksheet speaker confirmed 134 rows on
+      2026-11-24; the dialect is now `review` (unreleased)
+- [ ] Settle `type.bool`, `fn.range`, and the reserved error word; they stay
+      `draft` placeholders and block `approved`
+- [x] Tag and publish `v0.6.2` (revision 2 as a draft; the `review` promotion is
+      after the release)
 
 ## Weekly rhythm
 

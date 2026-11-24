@@ -1,9 +1,10 @@
 # Siulak
 
-Status: **draft, revision 2.** The 2026-11-21 speaker worksheet is mapped onto
-all 137 catalogue IDs. Every row is `draft`. `reviewer` names the worksheet
-speaker, Daynafasa Mahasti; it is a credit, not a completed review. The file
-takes no English fallback.
+Status: **review, revision 2.** The 2026-11-21 speaker worksheet is mapped onto
+all 137 catalogue IDs. On 2026-11-24 the worksheet speaker, Daynafasa Mahasti,
+confirmed 134 rows, which are now `reviewed`. Three rows stay `draft`
+placeholders: `type.bool`, `fn.range`, and `reserved.error`. The file takes no
+English fallback.
 
 The v0.5 vocabulary is still present. `LegacySiulak` in `kerincilang.py` remains
 the headerless default, the missing-file shim, and the tutorial baseline. An
@@ -42,12 +43,13 @@ header.
 - A blank answer, an unusable answer, or no matching row keeps the frozen v0.5
   word. Those rows say so in the CSV note.
 - `type.bool` stays `boolean`: worksheet row 37 was an open question ("no
-  Kerinci word chosen yet"), not an answer.
+  Kerinci word chosen yet"), not an answer. It stays a `draft` placeholder.
 - `reserved.error` stays `kelihu`: worksheet row 210 offers `salah` for "error",
-  but `salah` is already `kw.false`.
+  but `salah` is already `kw.false`. It stays a `draft` placeholder.
 - Two alternatives were resolved explicitly: `kw.break` = `menti` (row 7,
   `Menti/lah sudah`) and `kw.in` = `alem` (row 6, `Alem/lalem`).
-- `fn.range` keeps v0.5 `jarak`: worksheet row 48 supplied only `()`.
+- `fn.range` keeps v0.5 `jarak`: worksheet row 48 supplied only `()`. It stays a
+  `draft` placeholder.
 - `fn.list` and `fn.map` use `daftar` and `peta`, the type names on rows 38 and
   39, because the worksheet's `len()`/`range()` rows do not name a list or map
   constructor.
@@ -76,21 +78,24 @@ rename, or add a placeholder; adopting them would break the message contract.
 | 2026-11-21 | Worksheet received | 287 rows, speaker Daynafasa Mahasti; no ID column |
 | 2026-11-21 | Hand mapping | 137/137 answered; 69 words, 68 messages; every row `draft` |
 | 2026-11-21 | Revision 2 committed | `draft`, reviewer Daynafasa Mahasti (worksheet speaker); no English fallback |
+| 2026-11-24 | Speaker confirmation | 134 rows `reviewed`; `type.bool`, `fn.range`, `reserved.error` stay `draft` placeholders; status `review` |
 
 ## Coverage
 
 `python3 tools/lembar_kerja.py laporan --kode siulak` reports 137 IDs, Tier 1
-32/32, Tier 2 104/104, Tier 3 1/1, 0 errors, 0 warnings, 0 reviewed. The file is
-not ready for `review` or `approved`: all 137 rows still need a Siulak speaker.
+32/32 reviewed, Tier 2 102/104 reviewed, Tier 3 0/1 reviewed, 0 errors, 0
+warnings. The file is ready for `review`. It is not ready for `approved`: Tier 2
+still has the `type.bool` and `fn.range` placeholders.
 
 ## Known gaps
 
-- No row is `reviewed`; the reviewer field records the worksheet speaker, not a
-  completed review.
-- `type.bool` is the English placeholder `boolean`.
-- `reserved.error` is `kelihu`; the worksheet's `salah` clashes with `kw.false`.
-- 64 message templates keep the v0.5 Indonesian wording.
+- `type.bool` is the English placeholder `boolean`; no Siulak word was chosen.
+- `reserved.error` is `kelihu`; the worksheet's `salah` clashes with `kw.false`
+  and the word's use is unsettled.
 - `fn.range` keeps v0.5 `jarak`; the worksheet row was blank.
+- 64 message templates keep the v0.5 Indonesian wording.
+- Tier 3 has no reviewed row, so `approved` is out of reach until
+  `reserved.error` is settled.
 
 ## Words
 
@@ -157,7 +162,7 @@ grouped for review.
 | `fn.map` | `peta` | worksheet row 39 (dict type) |
 | `fn.mul` | `kali` |  |
 | `fn.open` | `bukak` |  |
-| `fn.range` | `jarak` | worksheet row 48 gave only `()`; kept v0.5 |
+| `fn.range` | `jarak` | placeholder: worksheet row 48 gave only `()`; kept v0.5, not speaker-confirmed |
 | `fn.read` | `baco` |  |
 | `fn.reverse` | `tibalik` |  |
 | `fn.sort` | `terurut` |  |
@@ -172,7 +177,7 @@ grouped for review.
 
 | ID | Word | Note |
 |---|---|---|
-| `type.bool` | `boolean` | worksheet row 37 was an open question; kept the v0.5 English placeholder |
+| `type.bool` | `boolean` | placeholder: worksheet row 37 was an open question; kept the v0.5 English placeholder, not speaker-confirmed |
 | `type.file` | `berkas` |  |
 | `type.float` | `pecahan` |  |
 | `type.func` | `guno` |  |
@@ -194,14 +199,15 @@ grouped for review.
 
 | ID | Word | Note |
 |---|---|---|
-| `reserved.error` | `kelihu` | row 210 `salah` clashes with `kw.false`; kept v0.5 |
+| `reserved.error` | `kelihu` | placeholder: row 210 `salah` clashes with `kw.false`; kept v0.5, not speaker-confirmed |
 
 ## Change policy
 
 - A `draft` row is provisional; only a Siulak speaker can confirm or replace it.
-- Promotion to `review` or `approved` requires every Tier 1 and Tier 2 row
-  reviewed. Naming the worksheet speaker in `reviewer` does not satisfy that:
-  the rows are still `draft`, and no review pass has happened.
+  The three placeholders in this revision are the only `draft` rows.
+- Promotion to `approved` needs every Tier 1 and Tier 2 row reviewed and a named
+  reviewer. `review` is satisfied now; the two Tier 2 placeholders block
+  `approved`, and a new revision is needed once they are settled.
 - No Siulak word changes silently. Update `dialects/src/siulak.csv` and
   `dialects/siulak.json` together, refresh this note, regenerate the grammar and
   affected examples, and run the suite.

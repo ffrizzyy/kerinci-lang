@@ -74,7 +74,7 @@
     "msg.value.text_immutable": "Teks idak bisa diubah per huruf"
   },
   "name": "Siulak",
-  "notes": "Revision 2 answers from the 2026-11-21 Siulak worksheet, completed by speaker Daynafasa Mahasti. Every row is draft; the reviewer field names the worksheet speaker, not a completed review.",
+  "notes": "Revision 2 answers from the 2026-11-21 Siulak worksheet, confirmed by speaker Daynafasa Mahasti on 2026-11-24. 134 rows are reviewed; type.bool, fn.range, and reserved.error stay draft placeholders.",
   "orthography": "2026-11-21 Siulak worksheet spelling. Final -u is kept (kalu, selamo); multi-word concepts use underscores (lebih_gedang_dari_pado, kato_kato); lain kalu is two words; keywords and function names are lowercase and a trailing () is removed.",
   "parent": null,
   "reviewer": "Daynafasa Mahasti",
@@ -84,7 +84,7 @@
     "docs/02-vocabulary-worksheet.md",
     "kerincilang.py v0.5 LEGACY_WORDS and LEGACY_OPERATORS"
   ],
-  "status": "draft",
+  "status": "review",
   "words": {
     "fn.add": "tambah",
     "fn.append": "nambahkah",

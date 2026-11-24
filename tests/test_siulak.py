@@ -1,6 +1,6 @@
 """Tests for the Siulak revision 2 dialect.
 
-`dialects/siulak.json` is the 2026-11-21 speaker draft, not the frozen v0.5
+`dialects/siulak.json` is the speaker-reviewed revision 2, not the frozen v0.5
 table. `LegacySiulak` stays the default for a headerless program and for the
 committed tutorial; an explicit `# dialek: siulak` or `--dialek siulak`
 selects the revised data.
@@ -36,9 +36,9 @@ SIULAK_CSV = os.path.join(DIALECTS, "src", "siulak.csv")
 
 EXPECTED_NAME = "Siulak"
 EXPECTED_NOTES = ("Revision 2 answers from the 2026-11-21 Siulak worksheet, "
-                  "completed by speaker Daynafasa Mahasti. Every row is draft; "
-                  "the reviewer field names the worksheet speaker, not a "
-                  "completed review.")
+                  "confirmed by speaker Daynafasa Mahasti on 2026-11-24. "
+                  "134 rows are reviewed; type.bool, fn.range, and "
+                  "reserved.error stay draft placeholders.")
 EXPECTED_ORTHOGRAPHY = (
     "2026-11-21 Siulak worksheet spelling. Final -u is kept (kalu, selamo); "
     "multi-word concepts use underscores (lebih_gedang_dari_pado, "
@@ -139,7 +139,7 @@ def test_file_and_load():
           dialect.report.problems)
     check(dialect.code == "siulak", "the loaded code is siulak", dialect.code)
     check(dialect.name == EXPECTED_NAME, "the display name is exact", dialect.name)
-    check(dialect.status == "draft", "the status is draft", dialect.status)
+    check(dialect.status == "review", "the status is review", dialect.status)
     check(dialect.core == "0.6", "core is 0.6", dialect.core)
     check(dialect.revision == 2, "revision is 2", dialect.revision)
 
@@ -183,6 +183,31 @@ def test_completeness():
           dialect.report.fallbacks)
     check(dialect.report.missing() == [], "nothing is missing",
           dialect.report.missing())
+
+
+# ---- 2b. review state -----------------------------------------------------
+def test_review_state():
+    with open(SIULAK_CSV, encoding="utf-8", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    statuses = {row["id"]: row["status"] for row in rows}
+    reviewed = sorted(id for id, status in statuses.items()
+                      if status == "reviewed")
+    draft = sorted(id for id, status in statuses.items() if status == "draft")
+    check(len(statuses) == 137, "the CSV has 137 rows", len(statuses))
+    check(len(reviewed) == 134, "134 rows are reviewed", len(reviewed))
+    check(draft == ["fn.range", "reserved.error", "type.bool"],
+          "the three placeholder rows stay draft", draft)
+    check(set(statuses.values()) <= {"reviewed", "draft"},
+          "the CSV has no other status", sorted(set(statuses.values())))
+    for row in rows:
+        if row["id"] in draft:
+            check("placeholder" in row["notes"]
+                  and "not speaker-confirmed" in row["notes"],
+                  "%s has a placeholder note" % row["id"], row["notes"])
+
+    dialect = loader.load_dialect("siulak", root=DIALECTS)
+    check(dialect.status == "review", "the JSON status is review",
+          dialect.status)
 
 
 # ---- 3. word mapping ------------------------------------------------------
@@ -313,6 +338,7 @@ def test_gate():
 def main_test():
     test_file_and_load()
     test_completeness()
+    test_review_state()
     test_word_mapping()
     test_message_mapping()
     test_legacy_default()
