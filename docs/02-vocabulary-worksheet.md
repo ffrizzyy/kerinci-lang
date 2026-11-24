@@ -263,4 +263,4 @@ and run the full suite. No Siulak word changes silently.
 
 | Dictionary | Author / publisher | Year | URL | Notes |
 |---|---|---|---|---|
-| (add the dictionary you used) | | | | Siulak dialect |
+| Kamus Indonesia-Kerinci, Dialek Siulak | Gustia Mira, Rahmadina, Sabdanur | 2023 | https://balaibahasajambi.kemendikdasmen.go.id/kamus-indonesia-kerinci-dialek-siulak/ | Siulak dialect. Entries are cited, not copied wholesale. Confirm the dictionary's reuse terms before quoting more than individual entries. |

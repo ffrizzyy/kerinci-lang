@@ -42,17 +42,17 @@ Fill these in as you decide.
 
 - Language name: **KerinciLang** (alternative: KerinciScript)
 - File extension: **.krc**
-- Dialects: **no standard dialect.** Siulak is the first, frozen at its v0.5 vocabulary for compatibility; Koto Payang is the second, `approved`. A new dialect is a data file with its own speakers.
-- Reference dictionary: the Siulak dictionary (record title, author, year, URL in `02`)
+- Dialects: **no standard dialect.** Siulak is the first; its v0.5 vocabulary is the frozen compatibility default, and revision 2 is a speaker draft. Koto Payang is the second, `approved`. A new dialect is a data file with its own speakers.
+- Reference dictionary: *Kamus Indonesia-Kerinci, Dialek Siulak*, Gustia Mira, Rahmadina, Sabdanur (2023), recorded in `02`
 - Licence: see `06-community-and-preservation.md`
 
 ## Success criteria
 
-- [ ] A "hello world" program runs with Siulak keywords
+- [x] A "hello world" program runs with Siulak keywords
 - [ ] A native speaker has reviewed every keyword
 - [ ] A beginner tutorial exists in Siulak and Indonesian
 - [ ] At least five people outside the project have tried it
-- [ ] Source and documentation are public
+- [x] Source and documentation are public
 
 ## Naming the language
 

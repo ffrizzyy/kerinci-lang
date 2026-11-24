@@ -130,7 +130,7 @@ If you speak Kerinci, you can help even if you have never programmed: suggest wo
 
 ## Vocabulary sources and credit
 
-The vocabulary comes from a dictionary of the Siulak dialect and from Kerinci speakers. *(The dictionary's title and authors, and the names of speakers who agreed to be credited, are to be added in [LICENSE-DOCS.md](LICENSE-DOCS.md) before publication.)*
+The vocabulary comes from *Kamus Indonesia-Kerinci, Dialek Siulak* by Gustia Mira, Rahmadina, and Sabdanur (2023), and from Kerinci speakers. Daynafasa Mahasti is credited for the 2026-11-21 Siulak worksheet. Full attribution, the dictionary URL, and licence details are in [LICENSE-DOCS.md](LICENSE-DOCS.md).
 
 ## Licence
 

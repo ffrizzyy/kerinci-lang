@@ -18,16 +18,16 @@
 
 - [x] Send the keyword list to Siulak speakers for review
 - [x] Speakers approved every item in the checklist (see `02`)
-- [ ] Record the dictionary bibliography in `02` and credit it in `README.md` and `LICENSE-DOCS.md`
+- [x] Record the dictionary bibliography in `02` and credit it in `README.md` and `LICENSE-DOCS.md`
 
 ## Milestone 2: first public release (v0.5)
 
 - [x] Tutorial: 13 lessons, answers, glossary in English and Indonesian; every code sample tested
 - [x] `LICENSE` (MIT), `LICENSE-DOCS.md` (CC BY-SA 4.0), `CONTRIBUTING.md`, `CHANGELOG.md`
 - [x] Repository layout, `.gitignore`, CI workflow, issue templates
-- [ ] Replace the copyright holder in `LICENSE`; add the full CC BY-SA 4.0 text; credit the dictionary (see `06`)
+- [x] Replace the copyright holder in `LICENSE`; add the full CC BY-SA 4.0 text; credit the dictionary (see `06`)
 - [ ] Translate the error messages and REPL banner into Kerinci with speakers
-- [ ] Create the public repository and push; attach `dist/krc.pyz` to a `v0.5` release
+- [x] Create the public repository and push; attach `dist/krc.pyz` to a `v0.5` release
 
 ## Milestone 3: v0.2, data (done)
 

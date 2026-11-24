@@ -52,11 +52,12 @@ fill a gap. Adding one needs its own speakers and its own review record; see
 
 MIT lets anyone use and adapt the code with credit. CC BY-SA keeps the tutorial and vocabulary open while requiring credit and sharing improvements under the same terms, which fits a project whose purpose is to spread and preserve a language.
 
-Before the first public release, still to do:
+Licensing work:
 
-- [ ] Replace the copyright holder in `LICENSE` with the real name or organisation (it currently says "KerinciLang contributors").
-- [ ] Copy the full legal text of CC BY-SA 4.0 from creativecommons.org into `LICENSE-DOCS.md` (it currently has the standard notice and a link).
-- [ ] Check the licence of the Siulak dictionary the vocabulary comes from, and credit it in `README.md` and `docs/02-vocabulary-worksheet.md`. Do not copy large parts of the dictionary; cite entries.
+- [x] Replace the copyright holder in `LICENSE` with the real name or organisation.
+- [x] Copy the full legal text of CC BY-SA 4.0 from creativecommons.org into `LICENSE-DOCS.md`.
+- [x] Credit the Siulak dictionary in `README.md`, `docs/02-vocabulary-worksheet.md`, and `LICENSE-DOCS.md`. Do not copy large parts of the dictionary; cite entries.
+- [ ] Confirm the dictionary's reuse terms before quoting more than individual entries.
 
 ## Outreach plan
 
