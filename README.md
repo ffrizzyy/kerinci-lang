@@ -1,5 +1,9 @@
 # KerinciLang
 
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![tests](https://github.com/ffrizzyy/kerinci-lang/actions/workflows/tests.yml/badge.svg)](https://github.com/ffrizzyy/kerinci-lang/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 **A programming language with words from the Kerinci language, written in several dialects, built to help preserve and promote it.**
 
 ```
@@ -25,6 +29,19 @@ cubo {
 ```
 
 The sample above is **Siulak**, the first dialect. Programs are written with words such as `barang` (variable), `guno` (function), `kalu` (if), `selamo` (while), `nyetak` (print), and `cubo` / `tangkap` (try / catch an error). Every Siulak word is listed, with its meaning, in the [glossary](tutorial/glossary.md).
+
+```mermaid
+flowchart LR
+  SRC["program.krc<br/>line 1: # dialek: siulak | koto-payang"] --> LEX["lexer"]
+  LEX --> PAR["parser"]
+  PAR --> AST["AST"]
+  AST --> INT["interpreter<br/>kerincilang.py"]
+  D[("core/ids.json<br/>dialect word tables")] --> LEX
+  INT --> OUT["output · REPL"]
+  TR["terjemah<br/>rewrite to another dialect"] -.-> SRC
+  MG["migrasi<br/>add dialect header"] -.-> SRC
+  VS["vscode-extension<br/>syntax highlighting"] -.-> SRC
+```
 
 ## Get started
 
