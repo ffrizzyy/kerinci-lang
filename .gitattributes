@@ -26,6 +26,7 @@ dialects/src/*.csv text eol=lf
 site/*.html text eol=lf
 site/*.css text eol=lf
 site/*.js text eol=lf
+site/fonts/OFL.txt text eol=lf
 
 # The shell launchers must stay LF so macOS and Linux can run them; the
 # Windows batch file is checked out with CRLF for cmd.exe.
