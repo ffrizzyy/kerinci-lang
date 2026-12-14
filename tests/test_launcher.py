@@ -74,6 +74,32 @@ def test_launcher_flags():
     result = run(ROOT, LAUNCHER, "--tidak-ada")
     check(result.returncode == 2, "an unknown argument exits 2", result.returncode)
 
+    result = subprocess.run(
+        [sys.executable, LAUNCHER, "--perintah",
+         "barang n = bilangan(tanyo())\nnyetak n + 1"],
+        cwd=ROOT, input="41\n", capture_output=True, text=True,
+        encoding="utf-8", errors="replace", env=clean_env(), timeout=60)
+    check(result.returncode == 0 and result.stdout.strip() == "42",
+          "the in-process engine reads input from stdin",
+          (result.returncode, result.stdout, result.stderr))
+
+
+def test_launcher_module():
+    sys.path.insert(0, ROOT)
+    import launcher
+
+    check(isinstance(launcher.gui_available(), bool),
+          "gui_available() answers with a bool")
+    code = launcher._with_dialect('nyetak "x"\n', "koto-payang")
+    check(code == '# dialek: koto-payang\nnyetak "x"\n',
+          "_with_dialect prepends the chosen header", repr(code))
+    code = launcher._with_dialect('# dialek: rawang\nnyitek "x"\n', "siulak")
+    check(code.startswith("# dialek: siulak\n") and "rawang" not in code,
+          "_with_dialect replaces an existing header", repr(code))
+    code = launcher._with_dialect('# dialek: rawang\nnyitek "x"\n', "Ikuti header")
+    check(code == '# dialek: rawang\nnyitek "x"\n',
+          "_with_dialect leaves the code alone unless a dialect was chosen", repr(code))
+
 
 def test_launcher_menu():
     result = subprocess.run([sys.executable, LAUNCHER], cwd=ROOT, input="0\n\n",
@@ -81,7 +107,15 @@ def test_launcher_menu():
                             errors="replace", env=clean_env(), timeout=60)
     check(result.returncode == 0 and "Pilih salah satu" in result.stdout
           and "KerinciLang " + VERSION in result.stdout,
-          "the menu shows the banner and choices and 0 leaves",
+          "piped input falls back to the text menu and 0 leaves",
+          (result.returncode, result.stdout[-200:], result.stderr))
+
+    result = subprocess.run([sys.executable, LAUNCHER, "--terminal"], cwd=ROOT,
+                            input="0\n\n", capture_output=True, text=True,
+                            encoding="utf-8", errors="replace",
+                            env=clean_env(), timeout=60)
+    check(result.returncode == 0 and "Pilih salah satu" in result.stdout,
+          "--terminal forces the text menu",
           (result.returncode, result.stdout[-200:], result.stderr))
 
 
@@ -189,7 +223,8 @@ def test_pack_runs(pack):
 
 def test_wrapper_sources():
     bat = pathlib.Path(ROOT, "Mulai.bat").read_text(encoding="utf-8")
-    for needle in ("chcp 65001", "launcher.py", "python.org", "pause", "%~dp0"):
+    for needle in ("chcp 65001", "launcher.py", "python.org", "pause", "%~dp0",
+                   "pythonw", "pyw", "tkinter"):
         check(needle in bat, "Mulai.bat contains %s" % needle)
     for name in ("Mulai.command", "mulai.sh"):
         text = pathlib.Path(ROOT, name).read_text(encoding="utf-8")
@@ -200,6 +235,7 @@ def test_wrapper_sources():
 
 def main():
     test_launcher_flags()
+    test_launcher_module()
     test_launcher_menu()
     test_wrapper_sources()
     pack = build_pack()

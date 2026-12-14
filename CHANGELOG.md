@@ -27,9 +27,12 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
   and `tutorial/id/{siulak,rawang}/`; the Koto Payang trees were regenerated.
 - The VS Code extension ships a Rawang grammar and adds Rawang to the picker.
 - `launcher.py` and the double-click wrappers `Mulai.bat`, `Mulai.command`, and
-  `mulai.sh`: an Indonesian menu that runs a `.krc` program, opens the REPL,
-  opens the tutorial, and shows the version, for people who do not use a
-  terminal.
+  `mulai.sh`: a Tkinter window with an editor, **Jalankan** (F5), a **Hasil**
+  output pane, open/save, examples, a dialect picker, and a Tutorial button,
+  with the Indonesian text menu as the fallback (`--terminal`, missing
+  tkinter/display, or piped input). `tanyo()` opens an input dialog in the
+  window. The launcher imports the interpreter in-process instead of starting
+  a second Python, so `--versi` and every run are about 0.15 s faster.
 - `tools/buat_paket_mulai.py` and the starter pack
   `dist/kerinci-mulai-<version>.zip` built by `build.py`: `krc.pyz`, the
   launcher, the wrappers, `halo.krc`, the examples, and the baseline tutorial

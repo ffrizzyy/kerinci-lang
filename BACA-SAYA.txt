@@ -2,11 +2,15 @@ KERINCILANG - MULAI DI SINI
 
 Cara paling mudah (Windows):
   1. Klik dua kali pada Mulai.bat.
-  2. Pilih nomor 2 untuk mencoba menulis perintah.
-  3. Pilih nomor 1 untuk menjalankan program.
+  2. Jendela KerinciLang terbuka. Tulis program di kotak atas.
+  3. Tekan F5 atau tombol "Jalankan"; hasilnya muncul di kotak "Hasil".
+  Tombol lain: Buka, Simpan, Contoh, Tutorial, dan pilihan Dialek.
 
 macOS: klik dua kali Mulai.command.
 Linux: jalankan ./mulai.sh
+
+Kalau jendela tidak bisa terbuka, muncul menu teks: ketik nomornya lalu
+Enter. Pilih 2 untuk mencoba perintah langsung.
 
 Kalau muncul pesan bahwa Python belum ada:
   - Unduh Python 3.9 atau lebih baru dari https://www.python.org/downloads/
@@ -14,7 +18,7 @@ Kalau muncul pesan bahwa Python belum ada:
 
 Isi paket:
   krc.pyz          mesin KerinciLang
-  launcher.py      menu sederhana
+  launcher.py      jendela dan menu sederhana
   halo.krc         program pertama
   examples/        contoh program lain
   tutorial/        pelajaran (English) dan tutorial/id/ (Indonesia)

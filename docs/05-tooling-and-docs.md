@@ -68,12 +68,22 @@ the generated files. To publish it, package it with `vsce`.
 
 ## Starting without a terminal
 
-`launcher.py` is an Indonesian menu for people who do not use a terminal. It
-runs a `.krc` program, opens the REPL, opens the tutorial (`tutorial/id/README.md`
-if present, otherwise the GitHub URL), and shows the version. Three wrappers
-find Python 3.9+ and stay open so the output can be read: `Mulai.bat`
-(Windows), `Mulai.command` (macOS), `mulai.sh` (Linux). If Python is missing,
-they explain it in Indonesian and open the download page.
+`launcher.py` is the non-terminal front end. Its default is a Tkinter window:
+a code editor, **Jalankan** (F5), a **Hasil** output pane, open/save, an
+examples menu, a dialect picker that prepends the `# dialek:` header, and a
+Tutorial button (`tutorial/id/README.md` if present, otherwise the GitHub URL).
+`tanyo()` in the window opens an input dialog. The interpreter runs in-process
+(it is imported from the checkout, from `krc.pyz` via zipimport, or from the
+PyInstaller bundle), so running a program does not start a second Python.
+
+When tkinter or a display is missing, input is piped, or `--terminal` is
+passed, the text menu takes over: run a program, open the REPL, open the
+tutorial, show the version. `--versi`, `--perintah CODE`, and `--jalankan FILE`
+are the non-interactive forms. Three wrappers find Python 3.9+ and stay open so
+the output can be read: `Mulai.bat` (Windows; uses `pyw`/`pythonw` for a
+console-free window on double-click when tkinter is present), `Mulai.command`
+(macOS), and `mulai.sh` (Linux). If Python is missing, they explain it in
+Indonesian and open the download page.
 
 `tools/buat_paket_mulai.py` (run by `build.py`) packs `dist/kerinci-mulai-<version>.zip`
 with `krc.pyz`, the launcher, the wrappers, `BACA-SAYA.txt`, `halo.krc`, the

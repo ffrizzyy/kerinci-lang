@@ -6,7 +6,7 @@
 README.md                  front page (English)
 GETTING-STARTED.md         step-by-step guide for a newly unzipped copy
 kerincilang.py             the whole interpreter (one file, no dependencies)
-launcher.py                Indonesian menu for people who do not use a terminal (run a program, REPL, tutorial, version)
+launcher.py                Tkinter window (editor, Run/F5, output, examples, dialect picker) with a text-menu fallback
 Mulai.bat, Mulai.command, mulai.sh  double-click wrappers that find Python and run launcher.py
 BACA-SAYA.txt              short Indonesian start note packed into the starter pack
 KerinciLang.spec           PyInstaller recipe for the standalone apps (Python bundled)
@@ -372,8 +372,8 @@ Closed pipes (`krc program.krc | head`) and Ctrl+C are handled without a traceba
 |---|---|
 | `pyproject.toml` | Declares the package and the `krc` command (`krc = kerincilang:main`), and ships `core/` + `dialects/` as package data |
 | `build.py` | Runs the test suite, builds `dist/krc.pyz` (a Python zipapp), copies the examples into `dist/`, then packs the starter pack |
-| `launcher.py` | Indonesian menu: run a `.krc` program, open the REPL, open the tutorial, show the version; works from a checkout, next to `krc.pyz`, and inside the standalone app |
-| `Mulai.bat`, `Mulai.command`, `mulai.sh` | Find Python 3.9+, run `launcher.py`, and stay open so the user can read the output |
+| `launcher.py` | Tkinter window (editor, Run/F5, output, open/save, examples, dialect picker, Tutorial) and a text menu fallback (`--terminal`, or when tkinter/display is missing or input is piped); imports `kerincilang` in-process from the checkout, from `krc.pyz` via zipimport, or from the PyInstaller bundle |
+| `Mulai.bat`, `Mulai.command`, `mulai.sh` | Find Python 3.9+, run `launcher.py`, and stay open so the user can read the output; `Mulai.bat` starts the window with `pyw`/`pythonw` when double-clicked and tkinter is present |
 | `tools/buat_paket_mulai.py` | Builds `dist/kerinci-mulai-<version>.zip`: `krc.pyz`, the launcher, the wrappers, `BACA-SAYA.txt`, `halo.krc`, `examples/`, and the baseline tutorial in English and Indonesian |
 | `KerinciLang.spec` | PyInstaller one-file recipe: entry `launcher.py`, data `core/ids.json`, `dialects/*.json`, `dialects/*.md`, hidden import `dialects.loader` |
 | `.github/workflows/standalone.yml` | Builds the Windows, macOS, and Linux apps with PyInstaller and the starter pack on tags, and attaches them to the release |

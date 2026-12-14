@@ -27,6 +27,26 @@ if not defined PY (
   exit /b 1
 )
 
+rem Double-click (no arguments): open the window without leaving a console open.
+if "%~1"=="" (
+  if "%PY%"=="py -3" (
+    pyw -3 -c "import tkinter" >nul 2>nul
+    if not errorlevel 1 (
+      start "" pyw -3 "%~dp0launcher.py"
+      exit /b 0
+    )
+  ) else (
+    where pythonw >nul 2>nul
+    if not errorlevel 1 (
+      %PY% -c "import tkinter" >nul 2>nul
+      if not errorlevel 1 (
+        start "" pythonw "%~dp0launcher.py"
+        exit /b 0
+      )
+    )
+  )
+)
+
 %PY% launcher.py %*
 if errorlevel 1 pause
 endlocal

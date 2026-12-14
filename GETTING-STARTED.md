@@ -12,9 +12,9 @@ You have four choices. All use the same interpreter.
 - **macOS:** `KerinciLang-macos`. Run `chmod +x KerinciLang-macos` once; if macOS then blocks it, run `xattr -d com.apple.quarantine KerinciLang-macos` or right-click it in Finder and choose **Open**. Start it with `./KerinciLang-macos`.
 - **Linux:** `KerinciLang-linux`. Run `chmod +x KerinciLang-linux` once, then `./KerinciLang-linux`.
 
-You get a menu: press `2` to type commands, press `1` to run a program. No installation is needed; Python is bundled inside the app.
+You get a **window**: type a program in the top box, press **Jalankan** (or F5), and read the result under **Hasil**. The buttons open and save `.krc` files, load the examples, choose a dialect, and open the tutorial. No installation is needed; Python is bundled inside the app. If the window cannot open, you get the text menu instead: press `2` to type commands, press `1` to run a program.
 
-**B. Starter pack — double-click, needs Python.** On the same page download `kerinci-mulai-0.6.2.zip` and unzip it. You get one folder, `kerinci-mulai-0.6.2`, holding `krc.pyz`, the menu, `halo.krc`, the examples, and the 13-lesson tutorial in English and Indonesian. Open `BACA-SAYA.txt`, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS, right-click → Open the first time), or run `./mulai.sh` (Linux). If Python is missing, the launcher opens the Python download page; see step 2 for what to tick.
+**B. Starter pack — double-click, needs Python.** On the same page download `kerinci-mulai-0.6.2.zip` and unzip it. You get one folder, `kerinci-mulai-0.6.2`, holding `krc.pyz`, the window/menu, `halo.krc`, the examples, and the 13-lesson tutorial in English and Indonesian. Open `BACA-SAYA.txt`, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS, right-click → Open the first time), or run `./mulai.sh` (Linux). If Python is missing, the launcher opens the Python download page; see step 2 for what to tick.
 
 **C. Fastest, command line — one file.** On the same page download `krc.pyz`, put it in a new folder, and run it with Python (step 2).
 
@@ -75,7 +75,7 @@ That program uses `barang` (variables), `guno` (functions), `kalu` / `lain` (dec
 
 ## 5. Try the interactive prompt (REPL)
 
-In the launcher (standalone app or starter pack) choose option `2`. With `krc.pyz` directly:
+In the window, pressing **Jalankan** runs the top box as a program; a program that calls `tanyo()` opens a small dialog to type the answer. For the line-by-line prompt, run `python3 launcher.py --terminal` and choose option `2`, or with `krc.pyz` directly:
 
 ```bash
 python3 krc.pyz
@@ -191,7 +191,7 @@ every edit. The standalone apps are built by
 README.md              what KerinciLang is
 GETTING-STARTED.md     this guide
 kerincilang.py         the whole interpreter (one file, no dependencies)
-launcher.py            the menu behind Mulai.bat, Mulai.command, mulai.sh and the standalone apps
+launcher.py            the window and text menu behind Mulai.bat, Mulai.command, mulai.sh and the standalone apps
 Mulai.bat              double-click launcher for Windows (starter pack)
 Mulai.command          double-click launcher for macOS (starter pack)
 mulai.sh               launcher for Linux (starter pack)

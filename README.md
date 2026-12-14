@@ -49,10 +49,10 @@ New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it take
 
 If you do not use a terminal, download one of these from the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases) and double-click it:
 
-- **`KerinciLang-windows.exe`** (Windows): the launcher with Python bundled, so there is nothing else to install. Choose option 2 to type commands and option 1 to run a program. On first launch Windows may show a SmartScreen notice; choose **More info → Run anyway**.
-- **`kerinci-mulai-0.6.2.zip`** (Windows, macOS, Linux): unzip it, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS), or run `./mulai.sh` (Linux). It needs **Python 3.9 or newer** and opens the same menu, with `halo.krc`, the examples, and the tutorial inside.
+- **`KerinciLang-windows.exe`** (Windows): the app with Python bundled, so there is nothing else to install. Double-click it to get a window: type a program in the top box, press **Jalankan** (or F5), and read the result under **Hasil**; the buttons open and save `.krc` files, load the examples, pick a dialect, and open the tutorial. On first launch Windows may show a SmartScreen notice; choose **More info → Run anyway**.
+- **`kerinci-mulai-0.6.2.zip`** (Windows, macOS, Linux): unzip it, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS), or run `./mulai.sh` (Linux). It needs **Python 3.9 or newer** and opens the same window, with `halo.krc`, the examples, and the tutorial inside.
 
-The menu can run a `.krc` program, open the interactive prompt, open the tutorial, and show the version.
+If the window cannot open (no tkinter or no display), or when you pass `--terminal`, you get a text menu that runs a `.krc` program, opens the interactive prompt, opens the tutorial, and shows the version.
 
 If you prefer the command line, the release also ships one file, `krc.pyz`, which needs **Python 3.9 or newer** (3.11+ recommended):
 
@@ -66,7 +66,8 @@ From a source checkout, the interpreter is `kerincilang.py`:
 
 ```bash
 python3 kerincilang.py examples/contoh.krc    # run an example program
-python3 launcher.py                           # the double-click menu, from the terminal
+python3 launcher.py                           # the window/menu behind Mulai.bat
+python3 launcher.py --terminal                # the text menu
 python3 build.py                              # build dist/krc.pyz and the starter pack
 ```
 
