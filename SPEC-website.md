@@ -1,47 +1,74 @@
 # Website spec (GitHub Pages)
 
-Status: **draft for review**. No site files have been created and GitHub Pages
-is not enabled on `ffrizzyy/kerinci-lang` yet.
+Status: **decisions recorded; awaiting go-ahead for Phase 1**. No site files
+have been created and GitHub Pages is not enabled on `ffrizzyy/kerinci-lang`
+yet.
 
 Target URL: `https://ffrizzyy.github.io/kerinci-lang/`
 
 Reference: the font-incung site (`https://ffrizzyy.github.io/incung/`) is a
 single hand-written static page in the `incung` repo's `docs/` folder with
-inline CSS/JS, dark mode, local webfont files, and no external dependencies.
+inline/local assets, dark mode, local webfont files, and no external requests.
 
 ## 1. Goal
 
-Give KerinciLang a public home that does three things:
+Give KerinciLang a public home that:
 
-1. Explain in one screen what the language is: a programming language with
-   words from the Kerinci language, written in approved dialects, to help
-   preserve and promote it.
-2. Let a visitor see real KerinciLang code and its real output (and, if
-   approved, run snippets in the browser).
-3. Send people to the right next step: download the app or starter pack,
-   read the tutorial, browse the source, or read the dialect status.
+1. Shows in one screen what the language is: a programming language with
+   words from the Kerinci language, across approved dialects, to help preserve
+   and promote it.
+2. Lets visitors see real KerinciLang code and real output in Siulak, Koto
+   Payang, and Rawang, plus (Phase 3, optional) run snippets in the browser.
+3. Sends people to the right next step: download the app or starter pack, read
+   the tutorial, browse the source, or check dialect status.
 
-## 2. Non-goals for the first launch
+The site is **visual and icon-led**: short labels, inline SVG icons, compact
+cards, minimal prose. No marketing paragraphs, eyebrows, or separate taglines;
+at most one concise definition line in the hero.
 
-- No framework, bundler, CMS, analytics, cookies, or third-party fonts.
+## 2. Decisions recorded
+
+| Topic | Decision |
+|---|---|
+| Language | Bilingual English/Indonesian toggle; default from browser language (`navigator.language` starting with `id` → Indonesian, otherwise English); saved in `localStorage` key `kerincilang-lang`; `<html lang>` updated; English is the no-JS fallback. |
+| Structure | Single page with anchors: hero, `#coba`, `#dialek`, `#mulai`, `#belajar`, credits, footer. Tutorial/docs stay on GitHub. |
+| Site folder / deploy | `site/` + official GitHub Actions Pages workflow; `docs/` design Markdown untouched. |
+| URL | `https://ffrizzyy.github.io/kerinci-lang/` (no custom domain for now). |
+| Go live | Build, test, and show light/dark + mobile + EN/ID previews first; enable Pages only after explicit approval. |
+| Live runner | Phase 3 after launch (Pyodide, lazy-loaded, only after a spike proves acceptable load time/size). Launch uses static, test-verified examples. |
+| Visual style | Playful + editorial mix: shared palette and Incung mark, subtle floating glyphs and card motion, calm readable layout. |
+| Default theme | Always start in light parchment (like the launcher); dark only after the visitor toggles; choice saved in `localStorage` key `kerincilang-theme`. |
+| Visuals | Hero uses a CSS/HTML code + output card; `#mulai` uses a clean screenshot of the redesigned launcher window (`site/img/launcher.png`). |
+| Kerinci prose | Reviewed words only: no Kerinci sentences or untranslated taglines. Site prose is English/Indonesian; Kerinci appears only as approved dialect vocabulary in code and word cards. |
+| Dialects | Show Siulak, Koto Payang, and Rawang equally; label each example's dialect; explain the frozen headerless default. |
+| Learn content | Link to GitHub-rendered Markdown (tutorial EN/ID, glossary, docs, getting started, contributing). |
+| Downloads | Feature standalone apps and starter pack first; command-line `krc.pyz`/pip as the third option. |
+| Privacy | No analytics, cookies, or third-party requests; all assets local. |
+| Extra links | Sibling projects (font-incung site, incung-transliterator repo) and author GitHub profile; no portfolio/contact details. |
+| Example viewer | Tabs + copy with feedback + source link, animated output reveal (respects reduced motion), and Siulak/Koto Payang/Rawang comparison with verified dialect samples. |
+| Social image | Brand card: gold Incung mark + `KerinciLang` wordmark + short factual line (for example `Siulak · Koto Payang · Rawang`) on parchment with ink border and offset shadow, 1200×630. No slogan. |
+
+## 3. Non-goals for the first launch
+
+- No framework, bundler, CMS, analytics, cookies, or third-party fonts/scripts.
 - No custom domain (the URL is the GitHub Pages project path).
 - No server or API; everything is static files.
 - No invented Kerinci words or unreviewed dialect content. Every keyword,
-  status, reviewer name, and sample output must come from repository files
-  and be checked by tests.
+  status, reviewer name, and sample output comes from repository files and is
+  checked by tests.
+- No separate portfolio/contact page or marketing copy.
 
-## 3. Audience
+## 4. Audience
 
 - Kerinci speakers and learners who want to try a language built from their
-  words (mirrors the launcher's Indonesian audience).
+  words (Indonesian toggle mirrors the launcher's audience).
 - Programmers and language/script enthusiasts arriving from the Incung font or
   the transliterator.
-- Visitors of the GitHub repository who want a quick overview and download
-  links.
+- GitHub visitors who want a quick overview and download links.
 
-## 4. Publishing and repository layout
+## 5. Publishing and repository layout
 
-### Recommended: `site/` folder + official Pages Actions workflow
+### `site/` folder + official Pages Actions workflow
 
 ```
 site/
@@ -52,43 +79,36 @@ site/
   fonts/OFL.txt
   img/icon.png, favicon.ico, favicon.svg, apple-touch-icon.png,
       og.png, launcher.png
-  examples/                       (optional .krc copies for the example tabs)
-  runtime/                        (Phase 3 only: engine files for Pyodide)
+  data/examples.js  (optional extracted code/output translations)
+  runtime/          (Phase 3 only: engine files for Pyodide)
 .github/workflows/pages.yml       (upload-pages-artifact + deploy-pages)
 tests/test_website.py
 ```
 
-Why not reuse `docs/` directly: this repo's `docs/` holds nine Markdown design
-documents. Putting the site there would mix website assets with reference
-docs and expose raw `.md` files as site pages. The Actions workflow keeps
-`docs/` untouched, deploys only `site/`, and can run the website test first.
+`site/` stays plain static HTML/CSS/JS (no templating step). Version strings,
+starter-pack filename, dialect statuses, and example outputs are duplicated on
+purpose and guarded by `tests/test_website.py` against the source of truth:
+`kerincilang.__version__`, `dialects/*.json`, and running the real interpreter.
 
-Workflow outline (`on: push` to `main` touching `site/**`,
-`.github/workflows/pages.yml`, `kerincilang.py`, `core/**`, `dialects/**`, and
-`workflow_dispatch`):
+Workflow outline (`.github/workflows/pages.yml`):
 
+- `on: push` to `main` touching `site/**`, `.github/workflows/pages.yml`,
+  `kerincilang.py`, `core/**`, `dialects/**`, `examples/**`; plus
+  `workflow_dispatch`
 - permissions: `contents: read`, `pages: write`, `id-token: write`
 - environment: `github-pages`
-- steps: checkout, set up Python, run `python tests/test_website.py`,
+- steps: checkout, set up Python, `python tests/test_website.py`,
   `actions/configure-pages`, `actions/upload-pages-artifact` with `path: site`,
   `actions/deploy-pages`
 
-One-time setup after review: enable Pages for `ffrizzyy/kerinci-lang` with
-source **GitHub Actions** (repo Settings → Pages, or the Pages API), and set
-the repository Website field to the live URL.
+One-time setup **after preview approval**: enable Pages for
+`ffrizzyy/kerinci-lang` with source **GitHub Actions** (repo Settings → Pages,
+or the Pages API), and set the repository Website field to the live URL.
 
-Alternative (only if you want the exact font-incung layout): put the same
-files in `docs/` with `docs/.nojekyll` and set Pages source to `main` /docs.
-Downside: `docs/` becomes a mix of site and design docs.
+Alternative not chosen: `docs/` + `.nojekyll` like font-incung; rejected to
+keep the design Markdown docs separate.
 
-### Version and data drift
-
-`site/` stays plain static HTML/CSS/JS (no templating step). Version strings,
-starter-pack filename, dialect statuses, and example outputs are duplicated
-on purpose and guarded by `tests/test_website.py` against the source of truth:
-`kerincilang.__version__`, `dialects/*.json`, and running the real interpreter.
-
-## 5. Visual language
+## 6. Visual language
 
 Reuse the tokens already shared by the launcher and font-incung:
 
@@ -107,116 +127,141 @@ Reuse the tokens already shared by the launcher and font-incung:
 
 - Background: paper with two soft radial washes (gold top-right, nila
   bottom-left) plus very low-opacity floating Incung glyphs from the bundled
-  font (subtle parallax/drift, disabled under `prefers-reduced-motion`).
+  font (subtle drift, disabled under `prefers-reduced-motion`).
 - Type: display serif stack (`Iowan Old Style`, `Palatino Linotype`, Palatino,
-  `Book Antiqua`, Georgia, serif) for headings and the wordmark; system UI
-  stack for body; monospace stack (`Consolas`, `Menlo`, `DejaVu Sans Mono`,
+  `Book Antiqua`, Georgia, serif) for headings and wordmark; system UI stack
+  for body; monospace stack (`Consolas`, `Menlo`, `DejaVu Sans Mono`,
   `Liberation Mono`, monospace) for code. Loaded locally only.
 - Shape: 2px ink borders, 16px card radius, offset shadows (`4px 4px 0` in
   gold or nila, ink for the logo box), pill badges and tags.
 - Brand mark: gold rounded square with ink offset shadow and the Incung `nya`
   glyph `U+E02D` (`\ue02d`), same as the launcher; wordmark `KerinciLang` plus
   a `.vtag` version pill (`v0.6.2`).
-- Buttons: terracotta primary pill/rounded button, paper/card secondary with
-  ink border, link buttons with underline on hover; visible `:focus-visible`
-  ring in nila.
-- Code blocks: card surface, ink header strip or badge, copy button, monospace
-  text with simple keyword/string/comment colouring done with spans (no
-  highlighter library requirement).
-- Dark mode: `data-theme` on `<html>`, initial value from
-  `localStorage` key `kerincilang-theme`, otherwise
-  `prefers-color-scheme`; header toggle updates `aria-pressed` and
-  `theme-color` meta tags. Default is light (parchment) like the launcher.
+- Icons: one inline SVG sprite (`<symbol>` defs) reused across sections —
+  play, download, book, globe/dialect, terminal, copy, check, sun/moon,
+  language, GitHub, arrow, spark; 2px strokes, rounded caps, matching
+  font-incung's icon style. Icons carry `aria-hidden="true"`; controls always
+  have visible text or `aria-label`.
+- Density: icon chips/cards over paragraphs; section headings short (one to
+  three words), optional one-line subtitle max; no decorative marketing copy.
+- Buttons: terracotta primary, paper/card secondary with ink border, icon
+  buttons for theme/language/GitHub; visible `:focus-visible` ring in nila.
+- Code blocks: card surface, small dialect badge/header, copy icon button,
+  monospace text with lightweight keyword/string/comment colouring via spans
+  (no highlighter library).
+- Theme: `data-theme="light"` default in HTML; toggle writes
+  `localStorage['kerincilang-theme']` and updates `aria-pressed` and
+  `theme-color`; no automatic `prefers-color-scheme` switch at load (per
+  decision), but both themes honor reduced motion and contrast.
+- Language: header toggle pill `EN / ID` (label localized, `aria-pressed` or
+  two-state toggle); copy in markup has English default plus `data-i18n` keys
+  (or paired `data-en`/`data-id`) that `app.js` swaps; `document.documentElement.lang`
+  becomes `en` or `id`; `document.title` and meta description update too.
 
-## 6. Page structure and content outline
+## 7. Page structure and content outline
 
-Single page, top-to-bottom:
+Single page, top-to-bottom. All copy below is a content direction, kept terse
+and icon-led; final English/Indonesian strings live in the page/JS and are
+checked for parity in tests.
 
-### 6.1 Sticky header
+### 7.1 Sticky header
 
 - Brand (logo + `KerinciLang` + version pill) linking to `#top`.
-- Anchor links: **Coba** (`#coba`), **Dialek** (`#dialek`), **Mulai**
-  (`#mulai`), **Belajar** (`#belajar`).
-- Right-side icon buttons: GitHub repository link and dark/light toggle.
-- Uses translucent paper background, ink bottom border, backdrop blur.
+- Short anchor links with small icons: **Coba** (`#coba`), **Dialek**
+  (`#dialek`), **Mulai** (`#mulai`), **Belajar** (`#belajar`).
+- Right-side icon controls: language toggle (`EN/ID`), theme toggle, GitHub
+  repository link.
+- Translucent paper background, ink bottom border, backdrop blur.
 
-### 6.2 Hero
+### 7.2 Hero
 
-- Eyebrow: `Bahasa pemrograman dari bahasa Kerinci` (or English equivalent;
-  see open decisions).
 - `h1`: `KerinciLang` in large serif.
-- Lead: "A programming language with words from the Kerinci language, written
-  in several dialects, built to help preserve and promote it." (from the
-  README; Indonesian variant available if bilingual).
-- Small fact pills: `MIT code`, `CC BY-SA docs`, `Python 3.9+`,
-  `3 approved dialects`.
-- Actions: primary **Coba sekarang** → `#coba`, secondary **Unduh** → `#mulai`,
-  ghost **GitHub**.
-- Right-hand (or below on mobile) visual: an ink-bordered editor card showing
-  a short Siulak program with a `# dialek: siulak` header and an output card
-  underneath showing its real output (for example `barang sapaan = "Halo,
-  dunia"` / `nyetak sapaan` → `Halo, dunia`, plus a slightly richer snippet
-  with `kalu` or `selamo`). Every snippet and output is test-verified.
+- One concise definition line (EN/ID, from the README sentence, no separate
+  tagline/eyebrow): "A programming language with words from the Kerinci
+  language, built to help preserve and promote it."
+- Compact icon fact pills: `MIT`, `Python 3.9+`, `3 dialects`.
+- Actions with icons: primary **Coba** → `#coba`, secondary **Unduh** → `#mulai`,
+  icon link to GitHub.
+- Right-hand visual: ink-bordered editor card showing a short Siulak program
+  (`# dialek: siulak` header) and an output card underneath with its real
+  output. Every snippet/output is test-verified. No extra explanatory text
+  inside the visual beyond a small dialect badge.
 
-### 6.3 "Reads like Kerinci" (keyword cards)
+### 7.3 "Reads like Kerinci" keyword cards
 
-Short introduction: programs are written with words such as `barang`
-(variable), `guno` (function), `kalu` (if), `selamo` (while), `nyetak`
-(print), and `cubo` / `tangkap` (try / catch). Grid of small cards, one per
-word, labelled **Siulak**; link to the glossary (`tutorial/glossary.md` and
-`tutorial/id/glosarium.md`). No words beyond reviewed Siulak vocabulary.
+- Section title only (localized); no paragraph intro.
+- Grid of small icon/word cards, one per Siulak keyword: `barang` (variable),
+  `guno` (function), `kalu` (if), `selamo` (while), `nyetak` (print),
+  `cubo` / `tangkap` (try / catch). Card shows the Kerinci word large, the
+  meaning label small, and a small **Siulak** tag.
+- Glossary link as icon button to `tutorial/glossary.md` (EN) /
+  `tutorial/id/glosarium.md` (ID). No words beyond reviewed Siulak vocabulary.
 
-### 6.4 `#coba` — Try it
+### 7.4 `#coba` — Try it
 
-**Phase 1 (static example viewer) — default launch scope**
+**Phase 1 (static example viewer) — launch scope**
 
 - Tabs above a two-column panel: code on the left, output on the right.
-- Examples (all `examples/*.krc` with deterministic output, captured from the
+- Examples (`examples/*.krc`, deterministic outputs captured from the
   interpreter and checked by `tests/test_website.py`):
   - `examples/contoh.krc` — variables, functions, recursion, loop, decisions,
-    logic, `kosong` (the "hello world" tour).
+    logic, `kosong`.
   - `examples/contoh-daftar.krc` — lists, `untuk`, indexing, list methods.
   - `examples/contoh-peta.krc` — dictionaries, type checks, JSON output.
   - `examples/contoh-teks.krc` — strings, split/join/sort/reverse, frequency
     map.
   (`contoh-berkas.krc` and `contoh-kesalahan.krc` depend on files/input and are
   left to the tutorial or live runner.)
-- Each tab shows the dialect badge (`Siulak`), the file path, a copy button
-  with "Tersalin" feedback, and a link to the file on GitHub.
-- Note under the panel: "Ingin menjalankan program sendiri? Unduh aplikasinya
-  di bagian Mulai." Keyboard accessible tabs (`role="tablist"`, arrow keys,
-  Home/End; content also readable without JS by showing all panels stacked).
+- Each tab header: dialect badge, file path (compact), copy icon button with
+  "Copied/Tersalin" feedback (`aria-live="polite"`), and a source link to the
+  file on GitHub.
+- **Animated output reveal**: when an example tab becomes active, output lines
+  fade/appear line by line (short stagger, ~40–60ms per line). Under
+  `prefers-reduced-motion: reduce`, output appears instantly. Output text is
+  in the DOM/accessible immediately or via an `aria-live` region so screen
+  readers and tests are not delayed by animation.
+- **Dialect comparison**: a small icon toggle/select (`Siulak` / `Koto Payang`
+  / `Rawang`) switches the shown example to the equivalent sample in that
+  dialect, or shows the three side by side on wide screens. All three versions
+  must be verified rather than hand-written:
+  - Start from the Siulak snippet.
+  - Generate Koto Payang and Rawang versions with
+    `krc terjemah BERKAS --ke koto-payang` / `--ke rawang` (or reuse tested
+    blocks from the generated `tutorial/{en,id}/<dialect>/` trees).
+  - `tests/test_website.py` runs all three files with `kerincilang.py`, checks
+    exit 0 and identical printed output, and verifies the `# dialek:` headers.
+  - If a snippet cannot be translated cleanly, pick a different simple snippet;
+    never edit dialect words by hand.
+- Footnote, one line: "Ingin menjalankan program sendiri? Unduh aplikasinya di
+  Mulai." (localized). Keyboard-accessible tabs (`role="tablist"`, arrow keys,
+  Home/End); without JS, show all example panels stacked.
 
 **Phase 3 (optional) — live in-browser runner**
 
 - A "Jalankan di peramban" button loads the real `kerincilang.py` in a Web
-  Worker through Pyodide, only on demand. No Python runtime is fetched on
-  initial page load; the page shows a short "Memuat mesin (~10+ MB)…" state
-  and a clear error/fallback (use the static examples) if the CDN is blocked
-  or the browser is unsupported.
-- Runtime files are served from the site's own origin, generated at deploy
-  time from the repository (no hand copies): `krc.pyz` or plain copies of
-  `kerincilang.py`, `core/ids.json`, `dialects/*.json`, `dialects/*.md`,
-  copied by the Pages workflow after `build.py` so the browser engine matches
-  the repo version. A spike must confirm Pyodide can load the zipapp (or
-  plain files) before this phase is scheduled.
-- Editor: plain `<textarea>` with monospace font, line count, `Ctrl+Enter` /
-  `Cmd+Enter` to run, **Jalankan** primary button, **Bersihkan** link, sample
-  picker.
-- Input (`tanyo()`): a small "Masukan" textarea above the output, one line
-  per `tanyo()` call, fed as stdin; no blocking dialogs needed.
-- Execution limits: worker terminated after 5 seconds with a clear timeout
-  message (prevents infinite `selamo` loops); output capped (for example 64 KB)
-  with a truncation notice; errors shown in the output card with the existing
-  Indonesian/English messages from the interpreter.
-- Dialect picker: `Ikuti header` / `Siulak` / `Koto Payang` / `Rawang`
-  prepending/replacing the `# dialek:` header, same behaviour as
-  `launcher.py`'s `_with_dialect`.
+  Worker through Pyodide only on demand. No Python runtime on initial page
+  load; show a short loading state and fall back to static examples if the CDN
+  is blocked or the browser is unsupported.
+- Runtime files served from the site's own origin, generated at deploy time
+  from the repository (no hand copies): copy `kerincilang.py`,
+  `core/ids.json`, `dialects/*.json`, `dialects/*.md` (or verify loading
+  `krc.pyz` via zipimport) in the Pages workflow after `build.py`, so the
+  browser engine matches the repo version. A spike must confirm Pyodide can
+  import the engine before this phase is scheduled.
+- Editor: plain `<textarea>` monospace, `Ctrl+Enter`/`Cmd+Enter` to run,
+  **Jalankan** primary button, **Bersihkan** link, sample picker.
+- Input (`tanyo()`): small "Masukan" textarea, one line per call, fed as
+  stdin; no blocking dialogs.
+- Limits: terminate worker after 5 seconds (infinite loops), cap output
+  (for example 64 KB) with a truncation notice, show interpreter errors as-is.
+- Dialect picker (`Ikuti header` / `Siulak` / `Koto Payang` / `Rawang`)
+  prepending/replacing the `# dialek:` header, same as `launcher.py`.
 - Privacy: no code leaves the browser; no analytics; no cookies.
 
-### 6.5 `#dialek` — Dialects
+### 7.5 `#dialek` — Dialects
 
-Status table, checked against `dialects/*.json` and rendered as static HTML:
+Equal presentation of the three approved dialects, checked against
+`dialects/*.json`:
 
 | Dialect | Code | Status | Revision | Reviewer |
 |---|---|---|---|---|
@@ -224,172 +269,170 @@ Status table, checked against `dialects/*.json` and rendered as static HTML:
 | Koto Payang | `koto-payang` | approved | 2 | Rizka Hanifa Khairany |
 | Rawang | `rawang` | approved | 2 | Muhammad Adjie Alfarisi |
 
-- Explanation paragraph: programs pick a dialect with `# dialek: <code>` on
-  line 1, or `--dialek <code>` when running; headerless programs keep the
-  frozen v0.5 LegacySiulak default. "Approved" means every worksheet row was
-  reviewed and a named reviewer signed off.
-- Tier counts from the checker (tier 1 32/32, tier 2 104/104, tier 3 1/1 for
-  all three) as small badges.
-- Links to each Dialect notes file on GitHub
-  (`dialects/siulak.md`, `dialects/koto-payang.md`, `dialects/rawang.md`).
-- A note that the words belong to the speakers and changes go through the
-  worksheet/review process (`docs/02-vocabulary-worksheet.md`,
-  `docs/09-adding-a-dialect.md`).
+- Compact cards or table rows with dialect icon/badge, status pill, reviewer
+  name, and tier badges (tier 1 32/32, tier 2 104/104, tier 3 1/1).
+- One short line: choose with `# dialek: <code>` on line 1 (or `--dialek`);
+  headerless programs keep the frozen v0.5 LegacySiulak default. "Approved"
+  means every row was reviewed with a named reviewer.
+- Links to `dialects/siulak.md`, `dialects/koto-payang.md`,
+  `dialects/rawang.md` on GitHub, and tiny links to the worksheet/process docs
+  (`docs/02-vocabulary-worksheet.md`, `docs/09-adding-a-dialect.md`).
 
-### 6.6 `#mulai` — Mulai / Get started
+### 7.6 `#mulai` — Get started
 
-Three cards, matching the release assets in `RELEASING.md`:
+Three cards, apps and starter pack emphasized first, CLI third:
 
-1. **Aplikasi mandiri** (Windows/macOS/Linux): `KerinciLang-windows.exe`,
-   `KerinciLang-macos`, `KerinciLang-linux` with Python bundled; link to the
-   latest release (`https://github.com/ffrizzyy/kerinci-lang/releases/latest`).
-   Mention SmartScreen note on Windows (README wording).
-2. **Paket mulai** (`kerinci-mulai-0.6.2.zip`): unzip, double-click
+1. **Standalone app** (icon row for Windows/macOS/Linux):
+   `KerinciLang-windows.exe`, `KerinciLang-macos`, `KerinciLang-linux` with
+   Python bundled; link to
+   `https://github.com/ffrizzyy/kerinci-lang/releases/latest`. Small Windows
+   SmartScreen note (README wording).
+2. **Starter pack** (`kerinci-mulai-0.6.2.zip`): unzip, double-click
    `Mulai.bat` / `Mulai.command` or `./mulai.sh`; needs Python 3.9+; includes
-   `halo.krc`, examples, tutorial; `Mode gelap` and Incung-marked window.
-3. **Baris perintah**: `python3 krc.pyz halo.krc`, `python3 krc.pyz` (REPL),
-   `pip install .` for the `krc` command; link to `GETTING-STARTED.md`.
+   `halo.krc`, examples, tutorial; icon strip for the three OS paths. Mention
+   the redesigned window with `Mode gelap`.
+3. **Command line** (compact, below or third card): `python3 krc.pyz halo.krc`,
+   `python3 krc.pyz` (REPL), `pip install .` for `krc`; link to
+   `GETTING-STARTED.md`.
+- Clean screenshot `site/img/launcher.png` (light theme, launcher window,
+  readable but compact) with alt text; optional icon 3-step strip
+  `Tulis → F5 → Hasil` using icons and minimal labels.
 
-Include a clean screenshot of the launcher window (`site/img/launcher.png`)
-in light mode with alt text, or a CSS mock if a clean capture is not wanted.
-Keep the 3-step line from `BACA-SAYA.txt`: write in the top box, press
-**Jalankan** (F5), read **Hasil**.
+### 7.7 `#belajar` — Learn
 
-### 6.7 `#belajar` — Learn
+Icon link grid, one short label per item, no long descriptions:
 
-- Two prominent tutorial links: English (`tutorial/README.md`) and Indonesian
-  (`tutorial/id/README.md`) — 13 lessons, every code block tested.
-- Links: glossary (EN/ID), language reference (`docs/03-syntax-design.md`),
-  getting started (`GETTING-STARTED.md`), adding a dialect
-  (`docs/09-adding-a-dialect.md`), contributing (`CONTRIBUTING.md`).
-- Small mention of VS Code syntax highlighting in `vscode-extension/` (not a
-  marketplace install unless it is actually published; keep it as a repo
-  link).
+- Tutorial EN (`tutorial/README.md`) and ID (`tutorial/id/README.md`) — 13
+  lessons, every code block tested.
+- Glossary EN/ID (`tutorial/glossary.md`, `tutorial/id/glosarium.md`).
+- Language reference (`docs/03-syntax-design.md`).
+- Getting started (`GETTING-STARTED.md`).
+- Adding a dialect (`docs/09-adding-a-dialect.md`), contributing
+  (`CONTRIBUTING.md`).
+- VS Code syntax highlighting in `vscode-extension/` (repo link only unless it
+  is actually published to a marketplace).
 
-### 6.8 Open source and credits
+### 7.8 Open source and credits
 
-- Code licence MIT (`LICENSE`), documentation/tutorial/vocabulary CC BY-SA
-  4.0 (`LICENSE-DOCS.md`).
-- Incung font: SIL Open Font License 1.1, from the `font-incung` project by
-  Muhammad Farrel Al-Wafi Frizzy; link to
-  `https://ffrizzyy.github.io/incung/` and credit in the footer. The bundled
-  `assets/incung/OFL.txt` is copied to the site.
-- Sibling projects: Incung font site and `incung-transliterator`.
-- Author link: `https://github.com/ffrizzyy`.
+- Compact icon/link row: code MIT (`LICENSE`), docs/tutorial/vocabulary
+  CC BY-SA 4.0 (`LICENSE-DOCS.md`).
+- Incung font credit (required): SIL Open Font License 1.1, from the
+  `font-incung` project by Muhammad Farrel Al-Wafi Frizzy; link to
+  `https://ffrizzyy.github.io/incung/`; copy `assets/incung/OFL.txt` to
+  `site/fonts/OFL.txt`.
+- Sibling links: font-incung site (`https://ffrizzyy.github.io/incung/`),
+  incung-transliterator repo (`https://github.com/ffrizzyy/incung-transliterator`),
+  author GitHub (`https://github.com/ffrizzyy`). No portfolio/contact links.
+- No institutional affiliation claims.
 
-### 6.9 Footer
+### 7.9 Footer
 
-- Brand mark + one-line description.
-- Columns: sections (Coba, Dialek, Mulai, Belajar), source (GitHub, issues,
-  releases, changelog), sibling (Incung font, transliterator).
-- Licence line and "Dibuat untuk bahasa Kerinci" (or English). Do not claim
-  official affiliation with any institution.
+- Brand mark + minimal one-line description (localized) and version.
+- Icon links: Coba, Dialek, Mulai, Belajar, GitHub, releases, issues,
+  changelog, siblings.
+- Licence line; language/theme controls remain reachable; no back-to-top
+  bloat beyond a small icon if needed.
 
-## 7. Accessibility, motion, and responsive behaviour
+## 8. Accessibility, motion, and responsive behaviour
 
-- WCAG 2.2 AA target: skip link, one `h1`, semantic landmarks (`header`,
-  `main`, `section` with labels, `footer`), visible focus rings, 44px touch
-  targets for icon buttons, alt text for images, proper `aria-*` on tabs and
-  theme toggle, `lang` attribute matches page language.
-- No hover-only content; tabs/buttons reachable by keyboard; copy feedback
-  announced with `aria-live="polite"`.
-- Motion: short (150–300ms) transforms/opacity only; `IntersectionObserver`
-  reveal once; no animation under `prefers-reduced-motion: reduce`; floating
-  glyphs are `pointer-events: none` and hidden from assistive tech.
+- WCAG 2.2 AA target: skip link, one `h1`, semantic landmarks, visible focus
+  rings, 44px touch targets for icon buttons, alt text, `aria-*` on tabs,
+  theme/language toggles, copy live region, `lang` matches active language.
+- No hover-only content; tabs, language toggle, compare selector, copy
+  buttons reachable by keyboard; animation never blocks reading.
+- Motion: short (150–300ms) transforms/opacity; `IntersectionObserver` reveal
+  once; output line-by-line reveal respects `prefers-reduced-motion`; floating
+  glyphs `pointer-events: none`, `aria-hidden="true"`.
 - Layout: single column below ~48rem; hero grid and code/output split side by
-  side at ≥62rem; code blocks scroll horizontally without page overflow;
-  sticky header shrinks to brand + theme/GitHub on very small screens (nav
-  links wrap or become a simple row).
+  side at ≥62rem; dialect comparison stacks on mobile; code blocks scroll
+  horizontally without page overflow; header wraps/condenses on small screens
+  while keeping language, theme, and GitHub controls accessible.
 
-## 8. SEO, social preview, favicons
+## 9. SEO, social preview, favicons
 
-- `<title>`: `KerinciLang — a programming language in Kerinci words` (or
-  bilingual variant). Meta description from README sentence (~150 chars).
-- Canonical `https://ffrizzyy.github.io/kerinci-lang/`, `og:title`,
-  `og:description`, `og:image` / `twitter:card` pointing at absolute URL of
-  `site/img/og.png` (1200×630, generated from the brand mark + wordmark +
-  tagline).
+- Static HTML defaults to English (`<html lang="en">`) with title
+  `KerinciLang — a programming language in Kerinci words`; JS updates `lang`,
+  `document.title`, and meta description when Indonesian is selected.
+- Meta description from the README sentence (~150 chars), canonical
+  `https://ffrizzyy.github.io/kerinci-lang/`, `og:title`, `og:description`,
+  `og:image` / `twitter:card` pointing at the absolute URL of
+  `site/img/og.png` (1200×630, brand card: gold Incung mark + wordmark +
+  factual dialect line on parchment with ink border and offset shadow; no
+  slogan).
 - Theme-color metas for light/dark; favicon.ico (from `assets/incung/icon.png`),
   favicon.svg, apple-touch-icon.png.
-- No sitemap needed for a single page; `robots.txt` optional.
+- `robots.txt` optional; no sitemap needed for one page.
 
-## 9. Performance budget
+## 10. Performance budget
 
 - Initial page: HTML + CSS + JS + font + images under ~250 KB transferred
-  (excluding the optional Pyodide runtime). Font: use the 29 KB TTF or convert
-  to WOFF2 (~7 KB) and ship `OFL.txt`; preload the font only if used above the
-  fold.
-- No external requests on initial load (fonts, scripts, styles all local;
-  links only).
+  (excluding optional Pyodide runtime). Font: 29 KB TTF or converted WOFF2
+  (~7 KB) with `OFL.txt`; preload only if it is above the fold.
+- No external requests on initial load (fonts, scripts, styles, icons all
+  local; links only).
 - Lazy-load below-the-fold images; explicit width/height to avoid layout
   shift; `defer` JS.
 - Target Lighthouse (mobile, static page): Performance ≥95, Accessibility
-  ≥95, Best Practices ≥95, SEO ≥95. Phase 3 runner is gated behind a click so
-  it does not affect initial metrics.
+  ≥95, Best Practices ≥95, SEO ≥95. Phase 3 runner is click-gated and does
+  not affect initial metrics.
 
-## 10. Testing and acceptance
+## 11. Testing and acceptance
 
 ### Offline test: `tests/test_website.py` (added to `build.py`'s suite list)
 
 - `site/index.html`, `styles.css`, `app.js` exist; required meta tags, `lang`,
-  viewport, title, skip link, single `h1`, and alt attributes on images.
-- Every relative `href`/`src` in the HTML resolves to a committed file or an
-  allowed external URL (GitHub, Pages sibling, release latest).
+  viewport, title, skip link, single `h1`, alt attributes on images, no inline
+  event handlers (`onclick=`), no external `<script>`/`<link>`/`@import`.
+- Every relative `href`/`src` resolves to a committed file or an allowed
+  external URL (GitHub, Pages sibling, release latest).
 - Version pill, starter-pack filename, and release asset names match
   `kerincilang.__version__` and `RELEASING.md`.
-- Dialect table rows and counts match `dialects/*.json` and the `cek_dialek`
-  status (status, revision, reviewer, tier totals).
-- Every code sample shown in the page or example data runs through
-  `kerincilang.main` (in a temp file) and its printed output equals the output
-  displayed next to it; snippets use valid dialects; no unreviewed words.
-- Brand glyph `\ue02d`, copied font bytes, `OFL.txt`, and icon match
-  `assets/incung/`; CSS contains the shared palette tokens for light and dark.
-- JS syntax check when Node is available (or a simple guard that `defer` is
-  used); no inline event handlers (`onclick=`) or external CDN scripts in
-  Phase 1.
-- If Phase 3 exists: `site/runtime/` files match the repository copies/version
-  and are not referenced until the user clicks the load button.
+- Dialect cards/table rows and counts match `dialects/*.json` and
+  `cek_dialek` totals (status, revision, reviewer, tier totals).
+- Every code sample shown in the page/example data runs through
+  `kerincilang.main` (temp files) and printed output equals the displayed
+  output; every dialect-comparison sample has a valid `# dialek:` header and
+  all three produce identical output.
+- Bilingual parity: every `data-i18n`/`data-en`/`data-id` key has both
+  non-empty English and Indonesian strings; both language dictionaries have the
+  same keys; English is present in static markup for no-JS readability.
+- Brand glyph `\ue02d`, copied font bytes, `OFL.txt`, icon/favicons match
+  `assets/incung/`; CSS defines the shared light/dark palette tokens; reduced
+  motion CSS is present; `localStorage` keys are `kerincilang-theme` and
+  `kerincilang-lang`.
+- JS syntax check when Node is available; optional Phase 3 runtime hash/version
+  checks if that folder exists.
 
 ### Manual browser pass (before publishing)
 
 - Serve locally (`python -m http.server -d site`), open in Chrome via the
   browser/devtools tooling.
-- Check light/dark toggle, localStorage persistence, mobile width (~375px) and
-  desktop, tab keyboard navigation, copy feedback, reduced-motion emulation,
+- Check EN/ID toggle (including browser-language default), light/dark toggle
+  and persistence, mobile (~375px) and desktop, example tabs + copy + animated
+  reveal + dialect comparison, keyboard navigation, reduced-motion emulation,
   no console errors, all links, `og.png` renders.
-- Capture screenshots for review (light/dark/mobile) before enabling Pages.
+- Capture screenshots (EN/ID, light/dark, mobile) for approval **before**
+  enabling Pages.
 
 ### CI/deploy
 
 - `pages.yml` runs `tests/test_website.py` before upload; a failing test blocks
   deployment.
-- `RELEASING.md` gains a short website check (version/pack filename, link
-  check) for future version bumps; README gets a Website link/badge.
+- After approval, update README/CHANGELOG/RELEASING with the site link and
+  website release checklist, set repo Website field, verify live URL.
 
-## 11. Phases
+## 12. Phases
 
-1. **Phase 1 — Static showcase**: build `site/` (header, hero, keyword cards,
-   static example tabs, dialect table, get started, learn, credits, footer),
-   copy font/icon/OG assets, add `tests/test_website.py`, wire into `build.py`.
-   Review locally via screenshots.
-2. **Phase 2 — Publish**: add `.github/workflows/pages.yml`, update README and
-   RELEASING/CHANGELOG, enable Pages (requires your confirmation), verify
-   `https://ffrizzyy.github.io/kerinci-lang/`, set repo Website field.
+1. **Phase 1 — Static showcase (after go-ahead)**: build `site/` (bilingual,
+   icon-led single page with hero, keyword cards, example tabs + copy +
+   animation + dialect comparison, dialect cards, get started, learn, credits,
+   footer), copy font/icon/OG assets, add `tests/test_website.py`, wire into
+   `build.py`, show previews. Do not enable Pages yet.
+2. **Phase 2 — Publish (after preview approval)**: add
+   `.github/workflows/pages.yml`, update README/RELEASING/CHANGELOG, enable
+   Pages (only with confirmation), verify
+   `https://ffrizzyy.github.io/kerinci-lang/`, set repository Website field.
 3. **Phase 3 — Optional live runner**: Pyodide spike in a Web Worker; if load
-   size/time and engine compatibility are acceptable, add the lazy "Jalankan di
-   peramban" runner with timeout/output caps/input textarea and static
-   fallback. If the spike fails, keep the static example tabs.
-
-## 12. Open decisions for review
-
-1. **Language**: English-first single page matching font-incung and README
-   (recommended for v1), or English + Indonesian toggle from the start
-   (defaulting from browser language, stored in localStorage). Bilingual
-   doubles the copy and test surface but matches the Indonesian launcher and
-   `tutorial/id/`.
-2. **Live runner timing**: static examples first and decide on Pyodide after
-   the spike (recommended), or require the live runner before publishing.
-3. **Site folder**: `site/` + Pages Actions workflow (recommended), or
-   `docs/` + `.nojekyll` exactly like font-incung.
-4. **Hero visual**: real launcher screenshot in `#mulai` plus CSS code card in
-   the hero (recommended), or screenshots only / CSS mock only.
+   size/time and engine compatibility are acceptable, add the lazy runner with
+   timeout/output caps/input textarea and static fallback. If the spike fails,
+   keep the static example tabs.
