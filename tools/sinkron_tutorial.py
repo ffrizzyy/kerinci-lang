@@ -120,6 +120,14 @@ def ensure_header(code, code_name):
     return "# dialek: %s\n%s" % (code_name, code)
 
 
+DEPTH_RE = re.compile(r"\((?:lebih dari|lebeuh darui) \d+\)")
+
+
+def normalize_depth(text):
+    """Hide the interpreter's recursion-depth number, which depends on Python."""
+    return DEPTH_RE.sub(lambda m: m.group(0).rsplit(" ", 1)[0] + " 400)", text)
+
+
 def run_block(code, info, files, quiet=False):
     typed = ""
     m = re.search(r"masukan=(.*)$", info)
@@ -177,9 +185,7 @@ def process(path, write):
         actual = (out + (f"Kesalahan: {error}\n" if error else "")).rstrip("\n")
         # The depth number in the recursion-limit message differs by Python
         # version; Koto Payang and Rawang translate the phrase around it.
-        actual = re.sub(r"\((?:lebih dari|lebeuh darui) \d+\)",
-                        lambda m: m.group(0).rsplit(" ", 1)[0] + " 400)",
-                        actual)
+        actual = normalize_depth(actual)
         nxt = blocks[idx + 1] if idx + 1 < len(blocks) else None
         paired = (nxt is not None and nxt["lang"] == "hasil"
                   and all(not l.strip() for l in lines[b["end"] + 1:nxt["start"]]))
@@ -424,7 +430,7 @@ def _render_blocks(src, code_name, source_vocab, target_vocab, source_maps,
             raise BuildError("%s:%d: this program should fail but it succeeded"
                              % (src.name, where))
         actual = (out + (f"Kesalahan: {error}\n" if error else "")).rstrip("\n")
-        actual = re.sub(r"\(lebih dari \d+\)", "(lebih dari 400)", actual)
+        actual = normalize_depth(actual)
         _collect_output_fallbacks(actual, target_vocab, target_words, fallbacks)
         nxt = blocks[idx + 1] if idx + 1 < len(blocks) else None
         paired = (nxt is not None and nxt["lang"] == "hasil"
