@@ -142,6 +142,12 @@ supplies a sentence that preserves every placeholder. The
 [glossary](tutorial/glossary.md#error-messages) explains the common messages,
 and translating them into Kerinci is a good task for speakers.
 
+The command-line text (`krc --help`, `migrasi`, `terjemah`, and the top-level
+`Kesalahan:` prefix) is fixed Indonesian too and does not yet follow the
+selected dialect. Moving it into a speaker-reviewed `msg.cli.*` catalogue is a
+tracked follow-up, not a shipped feature; doing it properly grows the 137-ID
+contract and regenerates the worksheets.
+
 ## Help
 
 If you speak Kerinci, you can help even if you have never programmed: suggest words for things that have no name yet, or write the tutorial in Kerinci. Read **[CONTRIBUTING.md](CONTRIBUTING.md)**. If you want to add a dialect, read **[docs/09-adding-a-dialect.md](docs/09-adding-a-dialect.md)**; before a release, maintainers follow **[RELEASING.md](RELEASING.md)**. The design documents are in [`docs/`](docs/README.md).

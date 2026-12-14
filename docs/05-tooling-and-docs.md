@@ -184,6 +184,12 @@ call are rewritten. User-declared names, comments, ordinary strings, numbers,
 spacing, line endings, and a missing final newline are byte-identical. The
 translator parses the file but never runs it.
 
+A literal that only *looks* like a mode or type word is ambiguous: `"bilangan"`
+may be an argument to `bukak`, or it may be ordinary data. The translator
+rewrites such a string only in the direct `bukak` mode slot; if it appears
+anywhere else and the target uses a different word, the whole file is refused
+rather than guessed at. That keeps `A -> B -> A` byte-identical.
+
 It refuses with exit 1, and writes nothing, when the target does not own an ID
 the file uses (for example Koto Payang has no `fn.wait`, `fn.list`, `fn.map`, or
 `fn.contains` yet), when a user name collides with a target keyword, operator,

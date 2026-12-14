@@ -386,7 +386,7 @@ def tokenize(src, vocab=None):
             continue
         if kind == "BAD":
             raise LangError(msg("msg.syntax.bad_char", line=line, text=repr(text)))
-        if kind == "IDENT" and ENABLE_WORD_OPERATORS and text in operators:
+        if kind == "IDENT" and text in operators:
             kind, text = "OP", operators[text]
         elif kind == "IDENT" and text in reserved:
             raise LangError(msg("msg.syntax.reserved", line=line, text=text))
@@ -1344,7 +1344,6 @@ KEYWORDS = {id.split(".", 1)[1].upper(): word
 SURFACE = {word: name for name, word in KEYWORDS.items()}
 assert len(SURFACE) == len(KEYWORDS), "Two keywords share the same word"
 
-ENABLE_WORD_OPERATORS = True
 WORD_OPERATORS = {word: symbol for word, symbol in LEGACY_OPERATORS.values()}
 assert not set(WORD_OPERATORS) & set(SURFACE), "A word is both a keyword and an operator"
 
@@ -1945,6 +1944,9 @@ def _terjemah_scan(text, source_words, target_words):
                 if replacement != piece:
                     edits.append((start, end, replacement))
         elif kind == "STRING":
+            # A literal that matches a mode/type word is only rewritten in the
+            # `bukak(path, mode)` slot. Anywhere else it may be ordinary data,
+            # so refuse rather than risk silently changing the program.
             value = unescape(piece[1:-1], line)
             mode_id = source["mode."].get(value)
             type_id = source["type."].get(value)

@@ -116,6 +116,18 @@
 - [x] Tag and publish `v0.6.2` (revision 2 as a draft; the `review` promotion is
       after the release)
 
+## Known limitations
+
+- **Command-line text is Indonesian-only.** `krc --help`, `krc migrasi`,
+  `krc terjemah`, and the top-level `Kesalahan:` prefix are fixed text in the
+  engine and do not follow the selected dialect. The fix is a speaker-reviewed
+  `msg.cli.*` catalogue; that grows the 137-ID contract and regenerates the
+  worksheets, so it is deferred rather than guessed at.
+- **`krc terjemah` refuses some literals.** A string equal to a file-mode or
+  type word is rewritten only in the direct `bukak(path, mode)` slot. A bare
+  literal such as `"bilangan"` used as data makes the translator refuse the
+  file instead of risking a change in meaning.
+
 ## Weekly rhythm
 
 | Day | Focus |
