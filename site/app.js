@@ -8,8 +8,8 @@
 
   var META = {
     en: {
-      title: "KerinciLang — a programming language in Kerinci words",
-      desc: "A programming language with words from the Kerinci language, written in Siulak, Koto Payang, and Rawang. Download the app, read the tutorial, and try verified examples.",
+      title: "KerinciLang — write and run Kerinci code in your browser",
+      desc: "Write KerinciLang with words from the Kerinci language, switch between Siulak, Koto Payang, and Rawang, and run verified examples in your browser.",
       copied: "Copied",
       copy: "Copy",
       copyStatus: "Code copied to clipboard",
@@ -18,8 +18,8 @@
       themeToLight: "Switch to light theme"
     },
     id: {
-      title: "KerinciLang — bahasa pemrograman dengan kata-kata bahasa Kerinci",
-      desc: "Bahasa pemrograman dengan kata-kata bahasa Kerinci, ditulis dalam dialek Siulak, Koto Payang, dan Rawang. Unduh aplikasinya, baca tutorial, dan coba contoh yang sudah diverifikasi.",
+      title: "KerinciLang — tulis dan jalankan kode Kerinci di peramban",
+      desc: "Tulis KerinciLang dengan kata-kata bahasa Kerinci, ganti antara dialek Siulak, Koto Payang, dan Rawang, lalu jalankan contoh terverifikasi di peramban.",
       copied: "Tersalin",
       copy: "Salin",
       copyStatus: "Kode disalin ke papan klip",
@@ -55,6 +55,10 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
   var panels = Array.prototype.slice.call(document.querySelectorAll(".example-panel"));
   var dialectBtns = Array.prototype.slice.call(document.querySelectorAll(".dialect-seg button"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav a[href^='#']"));
+  var navSections = navLinks.map(function (link) {
+    return document.getElementById(link.getAttribute("href").slice(1));
+  }).filter(Boolean);
 
   var currentExample = "contoh";
   var currentDialect = "siulak";
@@ -87,6 +91,56 @@
       var value = copyLabel.getAttribute("data-" + lang);
       copyLabel.textContent = value || META[lang].copy;
     }
+  }
+
+  function markExternalLinks() {
+    Array.prototype.forEach.call(
+      document.querySelectorAll('a[target="_blank"]'),
+      function (link) {
+        if (link.querySelector(".ext-note")) return;
+        var note = document.createElement("span");
+        note.className = "sr-only ext-note";
+        note.setAttribute("data-en", " (opens in a new tab)");
+        note.setAttribute("data-id", " (membuka tab baru)");
+        link.appendChild(note);
+      });
+  }
+
+  function labelScrollables() {
+    Array.prototype.forEach.call(document.querySelectorAll(".pane"), function (pane) {
+      var pre = pane.querySelector("pre.code, pre.output");
+      var label = pane.querySelector(".pane-head span[data-en]");
+      if (!pre || !label) return;
+      pre.setAttribute("role", "group");
+      pre.setAttribute("aria-label", label.textContent.trim());
+    });
+  }
+
+  var navFrame = null;
+  function updateCurrentSection() {
+    if (!navSections.length) return;
+    var marker = window.scrollY + Math.min(window.innerHeight * 0.22, 180);
+    var current = navSections[0];
+    navSections.forEach(function (section) {
+      if (section.getBoundingClientRect().top + window.scrollY <= marker) {
+        current = section;
+      }
+    });
+    navLinks.forEach(function (link) {
+      if (link.getAttribute("href") === "#" + current.id) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  function scheduleNavUpdate() {
+    if (navFrame !== null) return;
+    navFrame = window.requestAnimationFrame(function () {
+      navFrame = null;
+      updateCurrentSection();
+    });
   }
 
   function applyTheme(next, persist) {
@@ -133,6 +187,7 @@
     });
     updateThemeButton();
     updateCopyLabel();
+    labelScrollables();
     if (persist) writeStore(STORAGE_LANG, lang);
     try {
       html.dispatchEvent(new CustomEvent("kerincilang:language", {
@@ -198,15 +253,6 @@
       if (safe === "") safe = " ";
       return '<span class="out-line" style="--n:' + index + '">' + safe + "</span>";
     }).join("\n");
-  }
-
-  function renderHero() {
-    if (!DATA || !DATA.hero) return;
-    var codeEl = document.getElementById("hero-code");
-    var outEl = document.getElementById("hero-out");
-    var dialect = DATA.hero.dialect || "siulak";
-    if (codeEl) codeEl.innerHTML = highlight(String(DATA.hero.code).replace(/\n$/, ""), dialect);
-    if (outEl) outEl.innerHTML = outputHtml(DATA.hero.output || "");
   }
 
   function renderExample(exampleId, dialect) {
@@ -306,14 +352,15 @@
   if (tablist) {
     tablist.addEventListener("keydown", function (event) {
       var key = event.key;
-      if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") return;
+      if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "ArrowDown" &&
+          key !== "ArrowUp" && key !== "Home" && key !== "End") return;
       var currentIndex = tabs.indexOf(document.activeElement);
       if (currentIndex === -1) currentIndex = tabs.indexOf(document.getElementById("tab-" + currentExample));
       if (currentIndex === -1) return;
       event.preventDefault();
       var nextIndex = currentIndex;
-      if (key === "ArrowRight") nextIndex = (currentIndex + 1) % tabs.length;
-      if (key === "ArrowLeft") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+      if (key === "ArrowRight" || key === "ArrowDown") nextIndex = (currentIndex + 1) % tabs.length;
+      if (key === "ArrowLeft" || key === "ArrowUp") nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
       if (key === "Home") nextIndex = 0;
       if (key === "End") nextIndex = tabs.length - 1;
       activateTab(tabs[nextIndex].getAttribute("data-example"), true);
@@ -375,12 +422,17 @@
     els.forEach(function (el) { observer.observe(el); });
   }
 
+  window.addEventListener("scroll", scheduleNavUpdate, { passive: true });
+  window.addEventListener("resize", scheduleNavUpdate);
+  window.addEventListener("hashchange", scheduleNavUpdate);
+
+  markExternalLinks();
   applyTheme(theme, false);
   applyLanguage(lang, false);
-  renderHero();
   if (DATA) {
     var initial = findExample(currentExample) ? currentExample : (DATA.examples[0] && DATA.examples[0].id);
     if (initial) activateTab(initial, false);
   }
   initReveal();
+  updateCurrentSection();
 })();

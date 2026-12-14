@@ -2,11 +2,6 @@
 window.KRC_EXAMPLES = {
   "version": "0.6.2",
   "engine": "c2baf76cf4cada76",
-  "hero": {
-    "dialect": "siulak",
-    "code": "# dialek: siulak\nbarang buah = [\"pisang\", \"apel\", \"jeruk\"]\nuntuk b alem buah {\n    nyetak \"Halo, \" + b\n}\n",
-    "output": "Halo, pisang\nHalo, apel\nHalo, jeruk\n"
-  },
   "dialects": {
     "siulak": {
       "name": "Siulak",

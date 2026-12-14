@@ -265,15 +265,47 @@
     }, RUN_TIMEOUT);
   }
 
-  startBtn.addEventListener("click", function () {
+  var runner = document.getElementById("runner");
+  var startTriggers = Array.prototype.slice.call(
+    document.querySelectorAll("[data-runner-start]"));
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function openEditor(fromTrigger) {
+    var wasHidden = app.hidden;
     launch.hidden = true;
     app.hidden = false;
-    showMessage("loadingDetail");
-    boot();
-    if (!supported) {
-      setState("error");
-      showMessage("unsupported", "", true);
+    if (wasHidden) {
+      showMessage("loadingDetail");
+      if (!supported) {
+        setState("error");
+        showMessage("unsupported", "", true);
+      } else {
+        boot();
+      }
     }
+    if (fromTrigger && runner) {
+      runner.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start"
+      });
+    }
+    try {
+      codeArea.focus({ preventScroll: true });
+    } catch (err) {
+      codeArea.focus();
+    }
+  }
+
+  startBtn.addEventListener("click", function () {
+    openEditor(false);
+  });
+
+  startTriggers.forEach(function (trigger) {
+    trigger.addEventListener("click", function (event) {
+      event.preventDefault();
+      openEditor(true);
+    });
   });
 
   runBtn.addEventListener("click", run);

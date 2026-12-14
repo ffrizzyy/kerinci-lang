@@ -29,13 +29,6 @@ EXAMPLES = (
     ("contoh-teks", "contoh-teks.krc", "Text", "Teks"),
 )
 TONES = {"siulak": "gold", "koto-payang": "nila", "rawang": "moss"}
-HERO_CODE = """\
-# dialek: siulak
-barang buah = ["pisang", "apel", "jeruk"]
-untuk b alem buah {
-    nyetak "Halo, " + b
-}
-"""
 
 
 def _env():
@@ -169,14 +162,9 @@ def main():
         snippets["%s:code" % example_id] = variants["siulak"]["code"]
         snippets["%s:output" % example_id] = variants["siulak"]["output"]
 
-    hero_output = _execute(HERO_CODE, "hero.krc")
-    snippets["hero:code"] = HERO_CODE
-    snippets["hero:output"] = hero_output
-
     data = {
         "version": version,
         "engine": _engine_digest(),
-        "hero": {"dialect": "siulak", "code": HERO_CODE, "output": hero_output},
         "dialects": _dialect_data(),
         "examples": examples,
     }

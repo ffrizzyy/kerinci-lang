@@ -119,7 +119,8 @@ def test_files_and_metadata():
           "responsive viewport is declared")
     check("http://" not in text, "no insecure http:// URLs")
     check(len(re.findall(r"<h1\b", text)) == 1, "exactly one h1")
-    check('<main id="main">' in text, "main landmark exists")
+    check('<main id="main" tabindex="-1">' in text,
+          "main landmark is the skip-link focus target")
     check('class="skip"' in text and 'href="#main"' in text,
           "skip link points at main")
     check(not re.search(r"\son[a-z]+\s*=", text),
@@ -179,11 +180,15 @@ def test_structure_and_accessibility():
     ids = re.findall(r'\sid="([^"]+)"', text)
     duplicates = sorted({item for item in ids if ids.count(item) > 1})
     check(not duplicates, "element ids are unique", duplicates)
-    for anchor in ("kata", "coba", "dialek", "mulai", "belajar", "kredit"):
+    for anchor in ("compiler", "kata", "dialek", "mulai", "belajar", "kredit"):
         check('id="%s"' % anchor in text, "section #%s exists" % anchor)
+    order = [text.index('id="%s"' % anchor)
+             for anchor in ("compiler", "kata", "dialek", "mulai", "belajar")]
+    check(order == sorted(order), "compiler comes before supporting sections")
     for target in re.findall(r'class="nav".*?</nav>', text, re.S)[:1]:
         for href in re.findall(r'<a[^>]*href="#([^"]+)"', target):
             check('id="%s"' % href in text, "nav target #%s exists" % href)
+        check('href="#compiler"' in target, "navigation starts with the compiler")
 
     tablist = re.search(r'role="tablist".*?</div>', text, re.S)
     check(tablist is not None, "tablist exists")
@@ -215,6 +220,30 @@ def test_structure_and_accessibility():
           "theme button has an accessible label")
     check('id="copy-status"' in text and 'role="status"' in text,
           "copy feedback is a live status")
+    check('id="compiler"' in text and 'id="compiler-title"' in text,
+          "the compiler is a named page section")
+    check('data-runner-start' in text and 'href="#runner"' in text,
+          "the hero action starts the compiler")
+    nav = re.search(r'<nav class="nav".*?</nav>', text, re.S)
+    check(nav is not None and
+          re.search(r'<a href="#compiler" data-runner-start>', nav.group(0)),
+          "the Compiler nav link opens the live compiler")
+    check(text.index('id="runner"') < text.index('class="viewer"'),
+          "the live compiler comes before the static examples")
+    check('<details class="examples" id="examples">' in text,
+          "static examples live in a collapsed details block")
+    check('data-en="Open compiler"' in text and
+          'data-id="Buka kompiler"' in text,
+          "the compiler launch button is clearly labelled")
+    check('aria-orientation="horizontal"' in text,
+          "the example tablist declares its orientation")
+    check(text.count('class="code" tabindex="0"') == 4,
+          "example code blocks are keyboard-scrollable")
+    check(text.count('class="output" tabindex="0"') == 4,
+          "example output blocks are keyboard-scrollable")
+    check('id="runner-keyhint"' in text and
+          'aria-keyshortcuts="Control+Enter"' in text,
+          "the runner documents its keyboard shortcut")
 
 
 def test_bilingual_parity():
@@ -343,21 +372,7 @@ def test_examples(data):
                       html.unescape(static_out) == variant["output"].rstrip("\n"),
                       "%s static output matches examples.js" % example_id)
 
-    hero = data.get("hero", {})
-    code = hero.get("code", "")
-    check(code.splitlines() and
-          code.splitlines()[0].strip() == "# dialek: " + hero.get("dialect", ""),
-          "hero sample names its dialect")
-    result = execute(code, "hero")
-    check(result.returncode == 0 and result.stdout == hero.get("output"),
-          "hero sample runs and output is real",
-          (result.returncode, result.stdout[:100], result.stderr[:200]))
-    check(snippets(index_text, "hero:code") is not None and
-          html.unescape(snippets(index_text, "hero:code")) == code.rstrip("\n"),
-          "hero static code matches examples.js")
-    check(html.unescape(snippets(index_text, "hero:output") or "") ==
-          hero.get("output", "").rstrip("\n"),
-          "hero static output matches examples.js")
+    check("hero" not in data, "the retired decorative hero sample is gone")
 
 
 def test_runner(data):
@@ -384,7 +399,9 @@ def test_runner(data):
 
     js = (SITE / "runner.js").read_text(encoding="utf-8")
     for token in ("RUN_TIMEOUT = 5000", "forceDialect", "runner-worker.js?v=",
-                  "kerincilang:language", "Ctrl+Enter", "aria-busy"):
+                  "kerincilang:language", "Ctrl+Enter", "aria-busy",
+                  "data-runner-start", "startTriggers", "openEditor",
+                  "codeArea.focus"):
         check(token in js, "runner.js contains " + token)
     check("fetch(" not in js and "XMLHttpRequest" not in js,
           "runner.js makes no network requests")
@@ -490,7 +507,10 @@ def test_css_and_js():
                   '[data-theme="dark"]', "prefers-reduced-motion:reduce",
                   ".js .reveal", ".js .tabs", "html:not(.js)",
                   "html:not(.js) .runner", ".runner-launch[hidden]",
-                  ".runner-grid", ".runner-out"):
+                  ".runner-grid", ".runner-out", ".hero-top", ".compiler-head",
+                  '.nav a[aria-current="location"]', "@media(max-width:60rem)",
+                  ".block>.head", ".to-top .i", ".examples[open]",
+                  ".examples .code", "max-height:22rem"):
         check(token in css, "CSS defines " + token)
     check("scroll-behavior:smooth" in css, "CSS enables smooth anchor scrolling")
     js = (SITE / "app.js").read_text(encoding="utf-8")
@@ -498,7 +518,9 @@ def test_css_and_js():
                   'STORAGE_THEME = "kerincilang-theme"',
                   'browserLang.indexOf("id") === 0',
                   "IntersectionObserver", "navigator.clipboard",
-                  "data-dialect", "data-en-placeholder"):
+                  "data-dialect", "data-en-placeholder", "updateCurrentSection",
+                  'setAttribute("aria-current", "location")', "labelScrollables",
+                  "markExternalLinks"):
         check(token in js, "app.js contains " + token)
     node = shutil.which("node")
     if not node:

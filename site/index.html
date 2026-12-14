@@ -84,9 +84,10 @@
       <span class="vtag">v0.6.2</span>
     </a>
     <nav class="nav" aria-label="Page sections" data-en-aria="Page sections" data-id-aria="Bagian halaman">
-      <a href="#coba"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Try it" data-id="Coba">Try it</span></a>
+      <a href="#compiler" data-runner-start><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Compiler" data-id="Kompiler">Compiler</span></a>
+      <a href="#kata"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span data-en="Words" data-id="Kata">Words</span></a>
       <a href="#dialek"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="Dialects" data-id="Dialek">Dialects</span></a>
-      <a href="#mulai"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Get started" data-id="Mulai">Get started</span></a>
+      <a href="#mulai"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Get app" data-id="Aplikasi">Get app</span></a>
       <a href="#belajar"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Learn" data-id="Belajar">Learn</span></a>
     </nav>
     <div class="hactions">
@@ -105,89 +106,133 @@
   </div>
 </header>
 
-<main id="main">
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <h1>KerinciLang</h1>
-      <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
-      <p class="lede" data-en="A programming language with words from the Kerinci language, built to help preserve and promote it." data-id="Bahasa pemrograman dengan kata-kata bahasa Kerinci, dibuat untuk membantu melestarikan dan mempromosikannya.">A programming language with words from the Kerinci language, built to help preserve and promote it.</p>
-      <div class="facts">
-        <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg>MIT</span>
-        <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Python 3.9+</span>
-        <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="3 dialects" data-id="3 dialek">3 dialects</span></span>
-      </div>
-      <div class="cta-row">
-        <a class="btn primary" href="#coba"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Try it" data-id="Coba">Try it</span></a>
-        <a class="btn secondary" href="#mulai"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Get started" data-id="Mulai">Get started</span></a>
-        <a class="btn icon" href="https://github.com/ffrizzyy/kerinci-lang" aria-label="KerinciLang on GitHub" data-en-aria="KerinciLang on GitHub" data-id-aria="KerinciLang di GitHub" rel="noopener" target="_blank"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
-      </div>
-    </div>
-
-    <div class="hero-visual" aria-label="Example program and output" data-en-aria="Example program and output" data-id-aria="Contoh program dan hasilnya">
-      <div class="editor-card">
-        <div class="editor-top">
-          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="file-tag">sapa.krc</span>
-          <span class="dbadge tone-gold" id="hero-badge">Siulak</span>
+<main id="main" tabindex="-1">
+  <section class="hero wrap" id="compiler" aria-labelledby="compiler-title">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <h1>KerinciLang</h1>
+        <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
+        <p class="lede" data-en="Write in Kerinci words, run it in your browser, and see the result instantly." data-id="Tulis dengan kata-kata Kerinci, jalankan di peramban, dan lihat hasilnya langsung.">Write in Kerinci words, run it in your browser, and see the result instantly.</p>
+        <div class="facts">
+          <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg>MIT</span>
+          <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Python 3.9+</span>
+          <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="3 dialects" data-id="3 dialek">3 dialects</span></span>
         </div>
-        <pre class="code hero-code"><code id="hero-code"><!-- data:hero:code:start --># dialek: siulak
-barang buah = ["pisang", "apel", "jeruk"]
-untuk b alem buah {
-    nyetak "Halo, " + b
-}<!-- data:hero:code:end --></code></pre>
       </div>
-      <div class="output-card">
-        <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span><span class="status-dot" aria-hidden="true"></span></div>
-        <pre class="output" id="hero-out"><!-- data:hero:output:start -->Halo, pisang
-Halo, apel
-Halo, jeruk<!-- data:hero:output:end --></pre>
+      <div class="hero-actions">
+        <a class="btn primary" href="#runner" data-runner-start>
+          <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
+          <span data-en="Start compiler" data-id="Mulai kompiler">Start compiler</span>
+        </a>
+        <a class="btn secondary" href="#mulai">
+          <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
+          <span data-en="Get started" data-id="Mulai">Get started</span>
+        </a>
+        <a class="btn icon" href="https://github.com/ffrizzyy/kerinci-lang" aria-label="KerinciLang on GitHub" data-en-aria="KerinciLang on GitHub" data-id-aria="KerinciLang di GitHub" rel="noopener" target="_blank">
+          <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>
+        </a>
       </div>
     </div>
-  </section>
 
-  <section class="block wrap reveal" id="kata">
-    <div class="head">
-      <span class="ico-badge tone-gold" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
-      <h2 data-en="Reads like Kerinci" data-id="Terbaca seperti Kerinci">Reads like Kerinci</h2>
-      <a class="ghost-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-en-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-id-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/glosarium.md" target="_blank" rel="noopener">
-        <svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Glossary" data-id="Glosarium">Glossary</span>
-      </a>
+    <div class="compiler-head">
+      <span class="ico-badge tone-coral" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span>
+      <h2 id="compiler-title" data-en="Compiler" data-id="Kompiler">Compiler</h2>
+      <span class="privacy-badge">
+        <svg class="i" aria-hidden="true"><use href="#i-shield"/></svg>
+        <span data-en="Runs locally" data-id="Berjalan lokal">Runs locally</span>
+      </span>
     </div>
-    <div class="word-grid">
-      <article class="word-card">
-        <span class="word-ic tone-gold" aria-hidden="true"><svg><use href="#i-variable"/></svg></span>
-        <div class="word-body"><span class="word" data-word-ids="kw.var">barang</span><span class="meaning" data-en="variable" data-id="variabel">variable</span></div>
-      </article>
-      <article class="word-card">
-        <span class="word-ic tone-nila" aria-hidden="true"><svg><use href="#i-braces"/></svg></span>
-        <div class="word-body"><span class="word" data-word-ids="kw.func">artikah</span><span class="meaning" data-en="function" data-id="fungsi">function</span></div>
-      </article>
-      <article class="word-card">
-        <span class="word-ic tone-coral" aria-hidden="true"><svg><use href="#i-branch"/></svg></span>
-        <div class="word-body"><span class="word" data-word-ids="kw.if">kalu</span><span class="meaning" data-en="if" data-id="jika">if</span></div>
-      </article>
-      <article class="word-card">
-        <span class="word-ic tone-moss" aria-hidden="true"><svg><use href="#i-loop"/></svg></span>
-        <div class="word-body"><span class="word" data-word-ids="kw.while">selamo</span><span class="meaning" data-en="while" data-id="selama">while</span></div>
-      </article>
-      <article class="word-card">
-        <span class="word-ic tone-gold" aria-hidden="true"><svg><use href="#i-print"/></svg></span>
-        <div class="word-body"><span class="word" data-word-ids="kw.print">nyetak</span><span class="meaning" data-en="print" data-id="cetak">print</span></div>
-      </article>
-      <article class="word-card">
-        <span class="word-ic tone-coral" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
-        <div class="word-body"><span class="word word-pair" data-word-ids="kw.try kw.catch">nyubo · nangkap</span><span class="meaning" data-en="try / catch" data-id="coba / tangkap">try / catch</span></div>
-      </article>
-    </div>
-  </section>
 
-  <section class="block wrap reveal" id="coba">
-    <div class="head">
-      <span class="ico-badge tone-coral" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
-      <h2 data-en="Try it" data-id="Coba">Try it</h2>
+    <div class="runner" id="runner">
+      <div class="runner-launch" id="runner-launch">
+        <span class="runner-ic" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span>
+        <div class="runner-copy">
+          <strong data-en="Browser compiler" data-id="Kompiler peramban">Browser compiler</strong>
+          <span data-en="Write KerinciLang, press Run, see output. Code stays in this tab." data-id="Tulis KerinciLang, tekan Jalankan, lihat hasilnya. Kode tetap di tab ini.">Write KerinciLang, press Run, see output. Code stays in this tab.</span>
+        </div>
+        <button class="btn primary" id="runner-start" type="button">
+          <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
+          <span data-en="Open compiler" data-id="Buka kompiler">Open compiler</span>
+        </button>
+      </div>
+      <div class="runner-app" id="runner-app" hidden>
+        <div class="runner-bar">
+          <span class="runner-pill" role="status" aria-live="polite">
+            <span class="runner-dot" aria-hidden="true"></span>
+            <span id="runner-state">Ready</span>
+          </span>
+          <div class="runner-tools">
+            <label class="runner-select">
+              <span class="sr-only" data-en="Dialect" data-id="Dialek">Dialect</span>
+              <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>
+              <select id="runner-dialect">
+                <option value="auto" data-en="Use header" data-id="Ikuti header">Use header</option>
+                <option value="siulak">Siulak</option>
+                <option value="koto-payang">Koto Payang</option>
+                <option value="rawang">Rawang</option>
+              </select>
+            </label>
+            <label class="runner-select">
+              <span class="sr-only" data-en="Sample" data-id="Contoh">Sample</span>
+              <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>
+              <select id="runner-sample">
+                <option value="contoh" data-en="Basics" data-id="Dasar">Basics</option>
+                <option value="contoh-daftar" data-en="Lists" data-id="Daftar">Lists</option>
+                <option value="contoh-peta" data-en="Maps" data-id="Peta">Maps</option>
+                <option value="contoh-teks" data-en="Text" data-id="Teks">Text</option>
+                <option value="" data-en="Blank" data-id="Kosong">Blank</option>
+              </select>
+            </label>
+            <button class="runner-clear" id="runner-clear" type="button">
+              <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+              <span data-en="Clear" data-id="Bersihkan">Clear</span>
+            </button>
+            <button class="btn primary runner-run" id="runner-run" type="button" disabled>
+              <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
+              <span data-en="Run" data-id="Jalankan">Run</span>
+            </button>
+          </div>
+        </div>
+        <div class="runner-grid">
+          <div class="runner-pane">
+            <label class="runner-pane-head" for="runner-code">
+              <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
+              <span data-en="Code" data-id="Kode">Code</span>
+            </label>
+            <textarea class="runner-code" id="runner-code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-keyshortcuts="Control+Enter" aria-describedby="runner-keyhint" data-en-placeholder="Write KerinciLang code here" data-id-placeholder="Tulis kode KerinciLang di sini" placeholder="Write KerinciLang code here"></textarea>
+          </div>
+          <div class="runner-pane runner-out-pane">
+            <div class="runner-pane-head">
+              <svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>
+              <span id="runner-out-label" data-en="Output" data-id="Hasil">Output</span>
+            </div>
+            <pre class="runner-out" id="runner-out" tabindex="0" aria-live="polite" aria-atomic="true" aria-busy="false" aria-labelledby="runner-out-label"></pre>
+            <span class="sr-only" id="runner-keyhint" data-en="Press Control and Enter to run." data-id="Tekan Control dan Enter untuk menjalankan.">Press Control and Enter to run.</span>
+          </div>
+        </div>
+        <div class="runner-foot">
+          <details class="runner-input">
+            <summary><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Input for tanyo()" data-id="Masukan untuk tanyo()">Input for tanyo()</span></summary>
+            <textarea id="runner-stdin" rows="2" spellcheck="false" data-en-aria="Input for tanyo()" data-id-aria="Masukan untuk tanyo()" aria-label="Input for tanyo()" data-en-placeholder="One answer per line" data-id-placeholder="Satu jawaban per baris" placeholder="One answer per line"></textarea>
+          </details>
+          <p class="runner-privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-en="Code stays in this tab." data-id="Kode tetap di tab ini.">Code stays in this tab.</span></p>
+        </div>
+      </div>
     </div>
-    <div class="viewer">
-      <div class="tabs" role="tablist" aria-label="Examples" data-en-aria="Examples" data-id-aria="Contoh">
+
+    <p class="hint"><span data-en="Want to run your own program? Download the app in" data-id="Ingin menjalankan program sendiri? Unduh aplikasinya di">Want to run your own program? Download the app in</span> <a href="#mulai" data-en="Get started" data-id="Mulai">Get started</a>.</p>
+
+    <details class="examples" id="examples">
+      <summary>
+        <span class="ico-badge tone-gold" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+        <span class="examples-copy">
+          <strong data-en="Example library" data-id="Pustaka contoh">Example library</strong>
+          <span data-en="Inspect verified sample code and output." data-id="Lihat kode contoh terverifikasi dan hasilnya.">Inspect verified sample code and output.</span>
+        </span>
+        <svg class="i examples-chevron" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </summary>
+      <div class="viewer">
+        <div class="tabs" role="tablist" aria-label="Examples" aria-orientation="horizontal" data-en-aria="Examples" data-id-aria="Contoh">
         <button class="tab" type="button" role="tab" id="tab-contoh" aria-controls="panel-contoh" aria-selected="true" tabindex="0" data-example="contoh">
           <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span data-en="Basics" data-id="Dasar">Basics</span>
         </button>
@@ -227,7 +272,7 @@ Halo, jeruk<!-- data:hero:output:end --></pre>
           <div class="panes">
             <div class="pane code-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
-              <pre class="code"><code id="code-contoh"><!-- data:contoh:code:start --># dialek: siulak
+              <pre class="code" tabindex="0"><code id="code-contoh"><!-- data:contoh:code:start --># dialek: siulak
 # contoh.krc: program contoh KerinciLang
 barang umur = 20
 tetap sapaan = "Halo, "
@@ -270,7 +315,7 @@ nyetak kosong<!-- data:contoh:code:end --></code></pre>
             </div>
             <div class="pane out-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
-              <pre class="output" id="out-contoh"><!-- data:contoh:output:start -->Halo, Budi
+              <pre class="output" tabindex="0" id="out-contoh"><!-- data:contoh:output:start -->Halo, Budi
 120
 1
 2
@@ -286,7 +331,7 @@ kosong<!-- data:contoh:output:end --></pre>
           <div class="panes">
             <div class="pane code-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
-              <pre class="code"><code id="code-contoh-daftar"><!-- data:contoh-daftar:code:start --># dialek: siulak
+              <pre class="code" tabindex="0"><code id="code-contoh-daftar"><!-- data:contoh-daftar:code:start --># dialek: siulak
 # contoh-daftar.krc: daftar, indeks, dan perulangan untuk
 
 barang nilai = [80, 65, 90, 55, 75]
@@ -343,7 +388,7 @@ nyetak jarak(1, 10, 3)<!-- data:contoh-daftar:code:end --></code></pre>
             </div>
             <div class="pane out-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
-              <pre class="output" id="out-contoh-daftar"><!-- data:contoh-daftar:output:start -->Jumlah nilai: 5
+              <pre class="output" tabindex="0" id="out-contoh-daftar"><!-- data:contoh-daftar:output:start -->Jumlah nilai: 5
 Total: 365
 Rata-rata: 73
 Terbesar: 90
@@ -368,7 +413,7 @@ betul
           <div class="panes">
             <div class="pane code-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
-              <pre class="code"><code id="code-contoh-peta"><!-- data:contoh-peta:code:start --># dialek: siulak
+              <pre class="code" tabindex="0"><code id="code-contoh-peta"><!-- data:contoh-peta:code:start --># dialek: siulak
 # contoh-peta.krc: peta, cocokkah, dan mengubah tipe
 
 barang siswa = {"Budi": 80, "Sari": 92, "Dewi": 65}
@@ -415,7 +460,7 @@ nyetak murid["alamat"]["kota"]<!-- data:contoh-peta:code:end --></code></pre>
             </div>
             <div class="pane out-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
-              <pre class="output" id="out-contoh-peta"><!-- data:contoh-peta:output:start -->Budi: 80 (B)
+              <pre class="output" tabindex="0" id="out-contoh-peta"><!-- data:contoh-peta:output:start -->Budi: 80 (B)
 Sari: 92 (A)
 Dewi: 65 (D)
 Rudi: 58 (D)
@@ -436,7 +481,7 @@ Sungai Penuh<!-- data:contoh-peta:output:end --></pre>
           <div class="panes">
             <div class="pane code-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
-              <pre class="code"><code id="code-contoh-teks"><!-- data:contoh-teks:code:start --># dialek: siulak
+              <pre class="code" tabindex="0"><code id="code-contoh-teks"><!-- data:contoh-teks:code:start --># dialek: siulak
 # contoh-teks.krc: pecah, disatu, dan mengolah teks
 
 barang kalimat = "belajar bahasa pemrograman kerinci"
@@ -469,7 +514,7 @@ apus("buah.txt")<!-- data:contoh-teks:code:end --></code></pre>
             </div>
             <div class="pane out-pane">
               <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
-              <pre class="output" id="out-contoh-teks"><!-- data:contoh-teks:output:start -->["belajar", "bahasa", "pemrograman", "kerinci"]
+              <pre class="output" tabindex="0" id="out-contoh-teks"><!-- data:contoh-teks:output:start -->["belajar", "bahasa", "pemrograman", "kerinci"]
 Jumlah kata: 4
 Terurut: bahasa, belajar, kerinci, pemrograman
 Terbalik: kerinci pemrograman bahasa belajar
@@ -482,83 +527,43 @@ icnirek
         </section>
       </div>
 
-      <div class="runner" id="runner">
-        <div class="runner-launch" id="runner-launch">
-          <span class="runner-ic" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span>
-          <div class="runner-copy">
-            <strong data-en="Run in your browser" data-id="Jalankan di peramban">Run in your browser</strong>
-            <span data-en="Python loads once; code stays in this tab." data-id="Python dimuat sekali; kode tetap di tab ini.">Python loads once; code stays in this tab.</span>
-          </div>
-          <button class="btn primary" id="runner-start" type="button">
-            <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
-            <span data-en="Start" data-id="Mulai">Start</span>
-          </button>
-        </div>
-        <div class="runner-app" id="runner-app" hidden>
-          <div class="runner-bar">
-            <span class="runner-pill" role="status" aria-live="polite">
-              <span class="runner-dot" aria-hidden="true"></span>
-              <span id="runner-state">Ready</span>
-            </span>
-            <div class="runner-tools">
-              <label class="runner-select">
-                <span class="sr-only" data-en="Dialect" data-id="Dialek">Dialect</span>
-                <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>
-                <select id="runner-dialect">
-                  <option value="auto" data-en="Use header" data-id="Ikuti header">Use header</option>
-                  <option value="siulak">Siulak</option>
-                  <option value="koto-payang">Koto Payang</option>
-                  <option value="rawang">Rawang</option>
-                </select>
-              </label>
-              <label class="runner-select">
-                <span class="sr-only" data-en="Sample" data-id="Contoh">Sample</span>
-                <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>
-                <select id="runner-sample">
-                  <option value="contoh" data-en="Basics" data-id="Dasar">Basics</option>
-                  <option value="contoh-daftar" data-en="Lists" data-id="Daftar">Lists</option>
-                  <option value="contoh-peta" data-en="Maps" data-id="Peta">Maps</option>
-                  <option value="contoh-teks" data-en="Text" data-id="Teks">Text</option>
-                  <option value="" data-en="Blank" data-id="Kosong">Blank</option>
-                </select>
-              </label>
-              <button class="runner-clear" id="runner-clear" type="button">
-                <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
-                <span data-en="Clear" data-id="Bersihkan">Clear</span>
-              </button>
-              <button class="btn primary runner-run" id="runner-run" type="button" disabled>
-                <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
-                <span data-en="Run" data-id="Jalankan">Run</span>
-              </button>
-            </div>
-          </div>
-          <div class="runner-grid">
-            <div class="runner-pane">
-              <label class="runner-pane-head" for="runner-code">
-                <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
-                <span data-en="Code" data-id="Kode">Code</span>
-              </label>
-              <textarea class="runner-code" id="runner-code" spellcheck="false" autocapitalize="off" autocomplete="off" data-en-placeholder="Write KerinciLang code here" data-id-placeholder="Tulis kode KerinciLang di sini" placeholder="Write KerinciLang code here"></textarea>
-            </div>
-            <div class="runner-pane runner-out-pane">
-              <div class="runner-pane-head">
-                <svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>
-                <span data-en="Output" data-id="Hasil">Output</span>
-              </div>
-              <pre class="runner-out" id="runner-out" aria-live="polite" aria-busy="false"></pre>
-            </div>
-          </div>
-          <div class="runner-foot">
-            <details class="runner-input">
-              <summary><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Input for tanyo()" data-id="Masukan untuk tanyo()">Input for tanyo()</span></summary>
-              <textarea id="runner-stdin" rows="2" spellcheck="false" data-en-aria="Input for tanyo()" data-id-aria="Masukan untuk tanyo()" aria-label="Input for tanyo()" data-en-placeholder="One answer per line" data-id-placeholder="Satu jawaban per baris" placeholder="One answer per line"></textarea>
-            </details>
-            <p class="runner-privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-en="Code stays in this tab." data-id="Kode tetap di tab ini.">Code stays in this tab.</span></p>
-          </div>
-        </div>
       </div>
+    </details>
+  </section>
 
-      <p class="hint"><span data-en="Want to run your own program? Download the app in" data-id="Ingin menjalankan program sendiri? Unduh aplikasinya di">Want to run your own program? Download the app in</span> <a href="#mulai" data-en="Get started" data-id="Mulai">Get started</a>.</p>
+  <section class="block wrap reveal" id="kata">
+    <div class="head">
+      <span class="ico-badge tone-gold" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+      <h2 data-en="Reads like Kerinci" data-id="Terbaca seperti Kerinci">Reads like Kerinci</h2>
+      <a class="ghost-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-en-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-id-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/glosarium.md" target="_blank" rel="noopener">
+        <svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Glossary" data-id="Glosarium">Glossary</span>
+      </a>
+    </div>
+    <div class="word-grid">
+      <article class="word-card">
+        <span class="word-ic tone-gold" aria-hidden="true"><svg><use href="#i-variable"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.var">barang</span><span class="meaning" data-en="variable" data-id="variabel">variable</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-nila" aria-hidden="true"><svg><use href="#i-braces"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.func">artikah</span><span class="meaning" data-en="function" data-id="fungsi">function</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-coral" aria-hidden="true"><svg><use href="#i-branch"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.if">kalu</span><span class="meaning" data-en="if" data-id="jika">if</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-moss" aria-hidden="true"><svg><use href="#i-loop"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.while">selamo</span><span class="meaning" data-en="while" data-id="selama">while</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-gold" aria-hidden="true"><svg><use href="#i-print"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.print">nyetak</span><span class="meaning" data-en="print" data-id="cetak">print</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-coral" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+        <div class="word-body"><span class="word word-pair" data-word-ids="kw.try kw.catch">nyubo · nangkap</span><span class="meaning" data-en="try / catch" data-id="coba / tangkap">try / catch</span></div>
+      </article>
     </div>
   </section>
 
@@ -763,6 +768,7 @@ icnirek
       <span class="vtag">v0.6.2</span>
     </a>
     <div class="foot-links">
+      <a class="ibtn small to-top" href="#top" aria-label="Back to top" data-en-aria="Back to top" data-id-aria="Kembali ke atas" title="Back to top" data-en-title="Back to top" data-id-title="Kembali ke atas"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a class="ibtn small" href="https://github.com/ffrizzyy/kerinci-lang" aria-label="GitHub repository" data-en-aria="GitHub repository" data-id-aria="Repositori GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
       <a class="ibtn small" href="https://github.com/ffrizzyy/kerinci-lang/releases/latest" aria-label="Releases" data-en-aria="Releases" data-id-aria="Rilis" title="Releases" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></a>
       <a class="ibtn small" href="https://github.com/ffrizzyy/kerinci-lang/issues" aria-label="Issues" data-en-aria="Issues" data-id-aria="Masalah" title="Issues" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg></a>
