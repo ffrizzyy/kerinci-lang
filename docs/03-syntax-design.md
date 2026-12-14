@@ -58,9 +58,9 @@ under that header; see **Migrating old programs** below.
   header, or the run default when it has none.
 
 The lessons in `tutorial/` are written in the frozen v0.5 Siulak vocabulary. The
-same course is generated with Koto Payang code in `tutorial/en/koto-payang/` and
-`tutorial/id/koto-payang/`. Koto Payang is `approved` and owns every ID, so the
-generated indexes use its own words (`meriksu`, `betiu_salah`) with no English
+same course is generated with Koto Payang, Siulak, and Rawang code in
+`tutorial/{en,id}/<dialect>/`. All three are `approved` and own every ID, so the
+generated indexes use their own words (`meriksu`, `betiu_salah`) with no English
 fallback.
 
 To add a dialect, follow [`09-adding-a-dialect.md`](09-adding-a-dialect.md).

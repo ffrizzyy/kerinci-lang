@@ -86,8 +86,9 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
 - [x] `SPEC-translator.md` approved; `translator` implemented and green
       (`krc terjemah`, `tests/test_translator.py`, 173 checks).
 - [x] `SPEC-tutorial-multidialect.md` approved; `tutorial-multidialect`
-      implemented and green (`tools/sinkron_tutorial.py --bangun`,
-      `tutorial/{en,id}/koto-payang/`, `tests/test_tutorial_dialects.py`).
+      implemented and green (`tools/sinkron_tutorial.py`,
+      `tutorial/{en,id}/{koto-payang,rawang,siulak}/`,
+      `tests/test_tutorial_dialects.py`).
 - [x] `SPEC-docs-release.md` approved; `docs-release` implemented and green
       (`docs/09-adding-a-dialect.md`, `RELEASING.md`, the union grammar,
       `tests/test_docs_release.py`, `tests/test_release.py`).
@@ -96,7 +97,9 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
       (`dialects/src/siulak.csv`, `dialects/siulak.json`, `tests/test_siulak.py`);
       the release shipped all rows `draft`, legacy v0.5 remains the default.
 - [x] Released `v0.6.2` with Siulak revision 2 as a draft.
-- [x] Siulak speaker confirmation (2026-11-24): 134 rows `reviewed`;
-      `type.bool`, `fn.range`, and `reserved.error` stay `draft` placeholders,
-      so the dialect is `review`, not `approved` (unreleased).
-- [ ] Settle the three Siulak placeholders and promote the dialect to `approved`.
+- [x] Siulak speaker confirmation (2026-11-24): all 137 rows `reviewed`;
+      `type.bool`, `fn.range`, and `reserved.error` had been left `draft` in
+      revision 2 by mistake and are now `reviewed`, so revision 3 is `approved`
+      (unreleased).
+- [x] Correct the three former Siulak placeholders and promote the dialect to
+      `approved`.

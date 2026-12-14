@@ -220,6 +220,41 @@ def test_siulak_build():
                "problems": problems[:5], "missing": missing})
 
 
+# ---- 4b. every committed dialect tree matches a fresh build --------------
+def test_all_committed_trees():
+    codes = ("koto-payang", "rawang", "siulak")
+    with tempdir() as tmp:
+        repo = copy_baseline(pathlib.Path(tmp) / "repo")
+        problems, total = [], 0
+        for code in codes:
+            sinkron_tutorial.build(code, out_root=repo / "tutorial",
+                                   source_root=repo / "tutorial")
+            for axis in ("en", "id"):
+                committed = pathlib.Path(ROOT) / "tutorial" / axis / code
+                fresh = repo / "tutorial" / axis / code
+                left, right = tree_files(committed), tree_files(fresh)
+                differing = [name for name in sorted(set(left) & set(right))
+                             if left[name] != right[name]]
+                if not left or left != right:
+                    problems.append({
+                        "tree": "%s/%s" % (axis, code),
+                        "only committed": sorted(set(left) - set(right))[:5],
+                        "only fresh": sorted(set(right) - set(left))[:5],
+                        "differing": differing[:5],
+                    })
+        for code in codes:
+            for axis in ("en", "id"):
+                root = pathlib.Path(ROOT) / "tutorial" / axis / code
+                for path in sorted(root.glob("*.md")):
+                    with contextlib.redirect_stderr(io.StringIO()):
+                        found, count = sinkron_tutorial.process(path, write=False)
+                    problems += found
+                    total += count
+        check(not problems and total == 1650,
+              "every committed dialect tree matches a fresh build and runs",
+              {"problems": problems[:5], "blocks": total})
+
+
 # ---- 5. every generated block really runs --------------------------------
 def test_generated_blocks_run():
     problems, total = [], 0
@@ -623,9 +658,10 @@ def test_usage_errors():
         for axis in ("en", "id"):
             found = sorted(p.name for p in (all_out / axis).iterdir()
                            if p.is_dir()) if (all_out / axis).exists() else []
-            if found != ["koto-payang"]:
+            if found != ["koto-payang", "rawang"]:
                 problems.append("--semua-dialek %s built %s" % (axis, found))
-    check(not problems, "bad usage exits 2 and --semua-dialek builds only Koto Payang",
+    check(not problems,
+          "bad usage exits 2 and --semua-dialek builds Koto Payang and Rawang",
           problems[:8])
 
 
@@ -675,6 +711,7 @@ def main_test():
     test_committed_tree()
     test_baseline_untouched()
     test_siulak_build()
+    test_all_committed_trees()
     test_generated_blocks_run()
     test_helper_files()
     test_normalized_equivalence()

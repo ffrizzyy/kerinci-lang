@@ -100,7 +100,7 @@
 - [x] Generated English and Indonesian tutorial trees use the dialect's own words
 - [x] Tag and publish `v0.6.1`
 
-## Milestone 10: v0.6.2, Siulak revision 2 (released 2026-11-24, now `review`)
+## Milestone 10: v0.6.2, Siulak revision 2 (released 2026-11-24, now `approved` as revision 3)
 
 - [x] Map the 2026-11-21 worksheet (287 rows, no ID column) onto all 137 IDs
 - [x] `dialects/src/siulak.csv` holds the canonical answers; the release shipped
@@ -109,11 +109,12 @@
 - [x] `LegacySiulak` stays the headerless default, missing-file shim, and tutorial baseline
 - [x] Regenerate the union and per-dialect grammars and the extension catalogue
 - [x] Translate `examples/*.krc` to revision 2
-- [x] Siulak speaker review: the worksheet speaker confirmed 134 rows on
-      2026-11-24; the dialect is now `review` (unreleased)
-- [ ] Settle `type.bool`, `fn.range`, and the reserved error word; they stay
-      `draft` placeholders and block `approved`
-- [x] Tag and publish `v0.6.2` (revision 2 as a draft; the `review` promotion is
+- [x] Siulak speaker review: the worksheet speaker confirmed all 137 rows on
+      2026-11-24
+- [x] Correct the three rows left `draft` in revision 2 (`type.bool`,
+      `fn.range`, `reserved.error`); revision 3 marks them `reviewed` and
+      `approved`
+- [x] Tag and publish `v0.6.2` (revision 2 as a draft; revision 3 is `approved`
       after the release)
 
 ## Known limitations

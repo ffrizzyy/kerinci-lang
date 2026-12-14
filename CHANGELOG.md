@@ -4,18 +4,28 @@ All notable changes to KerinciLang. Versions below 1.0 may still change vocabula
 
 ## Unreleased
 
-Siulak revision 2 is now `review`: the worksheet speaker confirmed 134 of the
-137 rows. Three rows stay `draft` as placeholders: `type.bool` (`boolean`),
-`fn.range` (`jarak`), and `reserved.error` (`kelihu`). `approved` still needs
-the two Tier 2 placeholders settled.
+Siulak is now `approved`, revision 3: the 2026-11-24 speaker confirmation covers
+all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
+(`jarak`), and `reserved.error` (`kelihu`) as `draft` by mistake; all three are
+`reviewed` now.
 
 **Changed**
-- `dialects/src/siulak.csv` has 134 `reviewed` rows and 3 `draft` placeholder
-  rows, each with the reason in its note.
-- `dialects/siulak.json` is `status: review`, revision 2, with the same 69 words
-  and 68 messages. `approved` is not claimed.
-- The README, dialect notes, and roadmap record the speaker confirmation and the
-  three open placeholders.
+- `dialects/src/siulak.csv` has 137 `reviewed` rows; the three former
+  placeholders carry the confirmed v0.5 answers.
+- `dialects/siulak.json` is `status: approved`, revision 3, with the same 69
+  words and 68 messages.
+- The README, dialect notes, and roadmap record the correction and the new
+  status.
+- The `teks` parameter in the errors lesson and answer is now `masukan`, so
+  Rawang's `teks` type word does not collide with a user name.
+
+**Added**
+- `dialects/rawang.json` and `dialects/rawang.md`: Rawang is `approved`,
+  revision 2. All 137 IDs are answered from Muhammad Adjie Alfarisi's worksheet
+  and every row is reviewed.
+- Generated Siulak and Rawang tutorial trees in `tutorial/en/{siulak,rawang}/`
+  and `tutorial/id/{siulak,rawang}/`; the Koto Payang trees were regenerated.
+- The VS Code extension ships a Rawang grammar and adds Rawang to the picker.
 
 ## 0.6.2 (2026-11-24)
 

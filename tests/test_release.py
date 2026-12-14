@@ -30,6 +30,8 @@ EXPECTED_MEMBERS = (
     "dialects/siulak.md",
     "dialects/koto-payang.json",
     "dialects/koto-payang.md",
+    "dialects/rawang.json",
+    "dialects/rawang.md",
 )
 
 
@@ -136,8 +138,9 @@ def run_installed(target, work):
                  "from dialects.loader import available_dialects; "
                  "print(','.join(sorted(available_dialects())))", env=env)
     codes = sorted(result.stdout.strip().split(","))
-    check(result.returncode == 0 and codes == ["koto-payang", "siulak"],
-          "the installed package finds both dialects", codes)
+    check(result.returncode == 0 and
+          codes == ["koto-payang", "rawang", "siulak"],
+          "the installed package finds all three dialects", codes)
 
     result = run(outside, "-c",
                  "import kerincilang; print(kerincilang.__version__)", env=env)

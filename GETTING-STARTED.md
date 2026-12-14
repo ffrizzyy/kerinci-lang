@@ -109,8 +109,9 @@ python3 dist/krc.pyz --dialek koto-payang halo.krc
 
 The header wins over `--dialek`. A dialect that does not own a word uses the
 neutral English base and prints one warning per missing ID on stderr, so the
-program still runs. The dialects included in this release are `siulak` (the
-default, frozen at v0.5) and `koto-payang` (approved).
+program still runs. The dialects included in this release are `siulak`
+(revision 3, approved; a headerless file still uses the frozen v0.5 words),
+`koto-payang` (approved), and `rawang` (approved, revision 2).
 
 ## 8. Learn the language
 
@@ -172,7 +173,7 @@ dist/krc.pyz           the same interpreter, ready to run
 examples/              example programs
 tutorial/              the 13-lesson tutorial (English; Indonesian copy in tutorial/id/)
 docs/                  design documents; docs/02 is the Siulak vocabulary and docs/09 adds a dialect
-dialects/              the dialect data; siulak and koto-payang are included
+dialects/              the dialect data; siulak, koto-payang and rawang are included
 tests/                 automated tests
 tools/                 helpers that keep the tutorial, glossary and worksheets correct
 vscode-extension/      syntax highlighting for VS Code

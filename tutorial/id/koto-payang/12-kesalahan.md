@@ -79,9 +79,9 @@ Umurmu 25
 
 ```krc
 # dialek: koto-payang
-jeloehka ke_bilangan(teks) {
+jeloehka ke_bilangan(masukan) {
     cubea {
-        baluikka bilangan_buluak(teks)
+        baluikka bilangan_buluak(masukan)
     } kecuali {
         baluikka kusao
     }

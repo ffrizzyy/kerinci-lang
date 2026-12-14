@@ -1,9 +1,9 @@
 # 02. Vocabulary
 
-Status (2026-11-24): this page records the **v0.5 decision history** and the
-mapping decisions for **Siulak revision 2**. The v0.5 words remain the frozen
-`LegacySiulak` default and the tutorial baseline; revision 2 is the current
-`dialects/siulak.json`, now `review`. To add a new dialect, start at
+Status (2026-12-14): this page records the **v0.5 decision history** and the
+mapping decisions for **Siulak revision 3**. The v0.5 words remain the frozen
+`LegacySiulak` default and the tutorial baseline; revision 3 is the current
+`dialects/siulak.json`, now `approved`. To add a new dialect, start at
 [`09-adding-a-dialect.md`](09-adding-a-dialect.md), not here. A dialect never
 borrows these words to fill a gap.
 
@@ -135,7 +135,7 @@ Design choices: only `nambahkah` changes a list in place. `milih` and `pulang` r
 | function | `guno` |
 | null | `kosong` |
 | open file | `berkas` |
-| true / false | `boolean` ⚠️ **placeholder**: the neutral base still uses the English word for this type name; a Siulak word is one of the questions still open below. |
+| true / false | `boolean` (confirmed; the English word is the type name) |
 
 ## Error handling: `cubo`, `tangkap`, `ngangkat`
 
@@ -173,7 +173,7 @@ guno periksa(x) {
 | rename / copy a file | not available | |
 | keys / values of a map | `untuk k alem p` gives keys; `p[k]` gives a value | words would allow `kunci(p)`, `nilai(p)` |
 | remove from a list or map | not available | `hapus` is taken by files |
-| boolean (type name) | placeholder `boolean` | see the `mecem` table |
+| boolean (type name) | `boolean` (confirmed) | see the `mecem` table |
 | maximum / minimum / sum | not available | easy to add once there are words |
 | random number | not available | needed for games |
 | current date and time | not available | |
@@ -215,28 +215,27 @@ Words and design choices that were put to Kerinci speakers, grouped by when they
 - [x] `cubo { } tangkap pesan { }` and `ngangkat "pesan"`: do these read naturally? Is `tangkap` the word speakers would pick for "catch"?
 - [x] `pisah(teks, pemisah)` and `disatu(daftar, pemisah)`: natural names and argument order?
 
-**Still open**
-- [ ] A Kerinci word for "boolean". `mecem(betul)` still returns the temporary English word `boolean`; the Siulak word is still open.
-- [ ] What should `kelihu` ("error") be used for, now that it is reserved? (For example, error values that carry more than a message.)
+**Resolved**
+- The boolean type name stays the English word `boolean`; the speaker confirmed it.
+- `kelihu` stays reserved for "error"; the speaker confirmed it. Its future use (for example, error values that carry more than a message) remains a design topic, not a vocabulary gap.
 
 ## Revision 2 (2026-11-21 worksheet)
 
 `Translation Worksheet (Siulak).docx` (speaker: Daynafasa Mahasti, 2026-11-21)
 has 287 rows and no ID column. It was mapped by hand onto the 137 catalogue IDs;
 `dialects/src/siulak.csv` holds the canonical answers and a note recording every
-decision. On 2026-11-24 the worksheet speaker confirmed 134 rows; `type.bool`,
-`fn.range`, and `reserved.error` stay `draft` placeholders. The dialect is
-`review`, not `approved`.
+decision. The worksheet speaker confirmed all 137 rows on 2026-11-24, so
+revision 3 is `approved`.
 
 - A blank worksheet row, or no matching row, keeps the v0.5 word.
-- `type.bool` stays `boolean`: row 37 was an open question, not an answer. Its
-  row stays `draft` as a placeholder.
-- `reserved.error` stays `kelihu`: row 210 offers `salah`, which is already
-  `kw.false`. Its row stays `draft` as a placeholder.
+- `type.bool` is `boolean`: row 37 offered no Kerinci answer, and the speaker
+  confirmed the English word.
+- `reserved.error` is `kelihu`: row 210 offers `salah`, which is already
+  `kw.false`; the speaker confirmed keeping `kelihu`.
 - Alternatives were resolved explicitly: `kw.break` = `menti` (row 7,
   `Menti/lah sudah`) and `kw.in` = `alem` (row 6, `Alem/lalem`).
-- `fn.range` keeps v0.5 `jarak`: row 48 supplied only `()`. Its row stays
-  `draft` as a placeholder.
+- `fn.range` is `jarak`: row 48 supplied only `()`, and the speaker confirmed
+  the v0.5 word.
 - A trailing `()` is removed; multi-word answers use underscores
   (`lebih_gedang_dari_pado`, `kato_kato`); final `-u` is kept (`kalu`,
   `selamo`); `lain kalu` stays two words.
@@ -250,7 +249,7 @@ and words agree. The tutorial was not: it remains the v0.5 baseline.
 
 ## Changing a word
 
-This page records the v0.5 decision history and the revision 2 mapping
+This page records the v0.5 decision history and the revision 3 mapping
 decisions. Do not edit a word to make a new dialect pass.
 
 A new dialect starts from its own worksheet, not from Siulak. Follow

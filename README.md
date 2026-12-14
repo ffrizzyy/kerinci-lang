@@ -95,7 +95,7 @@ Python change.
 
 ## Learn
 
-The **[tutorial](tutorial/README.md)** has 13 lessons, from "Hello, world" to a gradebook project, with exercises, answers and a [glossary](tutorial/glossary.md). The explanations are in English and the code uses Kerinci. Every code example is run automatically by the tests. An [Indonesian version](tutorial/id/README.md) is included. The same course is generated with Koto Payang code in [English](tutorial/en/koto-payang/README.md) and [Indonesian](tutorial/id/koto-payang/README.md); Koto Payang is approved.
+The **[tutorial](tutorial/README.md)** has 13 lessons, from "Hello, world" to a gradebook project, with exercises, answers and a [glossary](tutorial/glossary.md). The explanations are in English and the code uses Kerinci. Every code example is run automatically by the tests. An [Indonesian version](tutorial/id/README.md) is included. The same course is generated with Koto Payang, Siulak, and Rawang code in `tutorial/en/<dialect>/` and `tutorial/id/<dialect>/`; all three dialects are `approved`.
 
 More example programs are in [`examples/`](examples/). The full language reference is [`docs/03-syntax-design.md`](docs/03-syntax-design.md).
 
@@ -111,17 +111,18 @@ speaker-gated axis.
 
 | Dialect | Code | Status | Tier 1 | Tier 2 | Tier 3 |
 |---|---|---|---|---|---|
-| Siulak | `siulak` | `review` (revision 2) | 32/32 | 104/104 | 1/1 |
+| Siulak | `siulak` | `approved` (revision 3) | 32/32 | 104/104 | 1/1 |
 | Koto Payang | `koto-payang` | `approved` | 32/32 | 104/104 | 1/1 |
+| Rawang | `rawang` | `approved` (revision 2) | 32/32 | 104/104 | 1/1 |
 
-Siulak owns every ID and is now revision 2, mapped by hand from the 2026-11-21
-speaker worksheet and confirmed by speaker Daynafasa Mahasti on 2026-11-24.
-134 of the 137 answers are `reviewed`; `type.bool`, `fn.range`, and
-`reserved.error` stay `draft` placeholders, so the dialect is `review`, not
-`approved`. The frozen v0.5 vocabulary remains the headerless default and the
-compatibility oracle: its 271 language tests and 550 tutorial blocks still use
-it. An explicit `# dialek: siulak` or `--dialek siulak` selects revision 2, so a
-v0.5 program under that header is an intentional compatibility break.
+Siulak owns every ID and is revision 3, `approved`, mapped by hand from the
+2026-11-21 speaker worksheet and confirmed by speaker Daynafasa Mahasti on
+2026-11-24. All 137 answers are `reviewed`; revision 2 had left `type.bool`,
+`fn.range`, and `reserved.error` as `draft` by mistake. The frozen v0.5
+vocabulary remains the headerless default and the compatibility oracle: its 271
+language tests and 550 tutorial blocks still use it. An explicit
+`# dialek: siulak` or `--dialek siulak` selects revision 3, so a v0.5 program
+under that header is an intentional compatibility break.
 
 Koto Payang owns all 137 neutral IDs and names Rizka Hanifa Khairany as its
 reviewer. Every Tier 1, Tier 2, and Tier 3 row is `reviewed`, so the dialect is
@@ -131,8 +132,10 @@ type) instead of borrowing the base. The checklist Siulak speakers worked
 through is in [`docs/02-vocabulary-worksheet.md`](docs/02-vocabulary-worksheet.md);
 the Koto Payang record is in [`dialects/koto-payang.md`](dialects/koto-payang.md).
 
-Semurup, Sungai Liuk, and Rawang are **not in this release**. No
-speaker-approved file exists for them. The guide for adding one is
+Semurup and Sungai Liuk are **not in this release**: no speaker-approved file
+exists for them. Rawang is `approved`, revision 2: all 137 IDs are answered from
+Muhammad Adjie Alfarisi's worksheet and every row is reviewed. Its record is in
+[`dialects/rawang.md`](dialects/rawang.md). The guide for adding a dialect is
 [`docs/09-adding-a-dialect.md`](docs/09-adding-a-dialect.md).
 
 Most Siulak messages (for example `Kesalahan: Pembagian dengan nol`) are still

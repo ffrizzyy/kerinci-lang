@@ -37,7 +37,8 @@ not the package version. A patch release does not change it.
 ```bash
 python3 tools/buat_glosarium.py
 python3 make_highlight.py
-python3 tools/sinkron_tutorial.py --bangun koto-payang
+python3 tools/sinkron_tutorial.py --semua-dialek
+python3 tools/sinkron_tutorial.py --bangun siulak
 git diff --exit-code
 ```
 

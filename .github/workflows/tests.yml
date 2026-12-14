@@ -71,7 +71,8 @@ jobs:
         run: |
           python tools/buat_glosarium.py
           python make_highlight.py
-          python tools/sinkron_tutorial.py --bangun koto-payang
+          python tools/sinkron_tutorial.py --semua-dialek
+          python tools/sinkron_tutorial.py --bangun siulak
           git diff --exit-code
       - name: Wheel smoke
         run: python tests/test_release.py

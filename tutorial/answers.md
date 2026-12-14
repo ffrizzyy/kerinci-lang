@@ -359,9 +359,9 @@ nyetak terbesar([3, 9, 4])
 **Exercise 8.3: The function `balik_kata` without `pulang`.**
 
 ```krc
-guno balik_kata(teks) {
+guno balik_kata(masukan) {
     barang hasil = ""
-    untuk huruf alem teks {
+    untuk huruf alem masukan {
         hasil = huruf + hasil
     }
     balik hasil

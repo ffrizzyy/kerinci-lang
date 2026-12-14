@@ -1,6 +1,6 @@
-"""Tests for the Siulak revision 2 dialect.
+"""Tests for the Siulak revision 3 dialect.
 
-`dialects/siulak.json` is the speaker-reviewed revision 2, not the frozen v0.5
+`dialects/siulak.json` is the speaker-reviewed revision 3, not the frozen v0.5
 table. `LegacySiulak` stays the default for a headerless program and for the
 committed tutorial; an explicit `# dialek: siulak` or `--dialek siulak`
 selects the revised data.
@@ -35,10 +35,11 @@ SIULAK_MD = os.path.join(DIALECTS, "siulak.md")
 SIULAK_CSV = os.path.join(DIALECTS, "src", "siulak.csv")
 
 EXPECTED_NAME = "Siulak"
-EXPECTED_NOTES = ("Revision 2 answers from the 2026-11-21 Siulak worksheet, "
+EXPECTED_NOTES = ("Revision 3 answers from the 2026-11-21 Siulak worksheet, "
                   "confirmed by speaker Daynafasa Mahasti on 2026-11-24. "
-                  "134 rows are reviewed; type.bool, fn.range, and "
-                  "reserved.error stay draft placeholders.")
+                  "All 137 rows are reviewed; type.bool, fn.range, and "
+                  "reserved.error are confirmed and had been left as draft in "
+                  "revision 2 by mistake.")
 EXPECTED_ORTHOGRAPHY = (
     "2026-11-21 Siulak worksheet spelling. Final -u is kept (kalu, selamo); "
     "multi-word concepts use underscores (lebih_gedang_dari_pado, "
@@ -139,9 +140,9 @@ def test_file_and_load():
           dialect.report.problems)
     check(dialect.code == "siulak", "the loaded code is siulak", dialect.code)
     check(dialect.name == EXPECTED_NAME, "the display name is exact", dialect.name)
-    check(dialect.status == "review", "the status is review", dialect.status)
+    check(dialect.status == "approved", "the status is approved", dialect.status)
     check(dialect.core == "0.6", "core is 0.6", dialect.core)
-    check(dialect.revision == 2, "revision is 2", dialect.revision)
+    check(dialect.revision == 3, "revision is 3", dialect.revision)
 
     check(data.get("parent") is None, "parent is null", data.get("parent"))
     check(data.get("reviewer") == "Daynafasa Mahasti",
@@ -194,19 +195,13 @@ def test_review_state():
                       if status == "reviewed")
     draft = sorted(id for id, status in statuses.items() if status == "draft")
     check(len(statuses) == 137, "the CSV has 137 rows", len(statuses))
-    check(len(reviewed) == 134, "134 rows are reviewed", len(reviewed))
-    check(draft == ["fn.range", "reserved.error", "type.bool"],
-          "the three placeholder rows stay draft", draft)
-    check(set(statuses.values()) <= {"reviewed", "draft"},
-          "the CSV has no other status", sorted(set(statuses.values())))
-    for row in rows:
-        if row["id"] in draft:
-            check("placeholder" in row["notes"]
-                  and "not speaker-confirmed" in row["notes"],
-                  "%s has a placeholder note" % row["id"], row["notes"])
+    check(len(reviewed) == 137, "137 rows are reviewed", len(reviewed))
+    check(draft == [], "no row is left draft", draft)
+    check(set(statuses.values()) == {"reviewed"},
+          "every CSV row is reviewed", sorted(set(statuses.values())))
 
     dialect = loader.load_dialect("siulak", root=DIALECTS)
-    check(dialect.status == "review", "the JSON status is review",
+    check(dialect.status == "approved", "the JSON status is approved",
           dialect.status)
 
 
@@ -228,7 +223,7 @@ def test_word_mapping():
         check(words.get(id) == word, "%s is %s" % (id, word), words.get(id))
 
     check(words.get("type.bool") == "boolean",
-          "type.bool keeps the v0.5 placeholder boolean", words.get("type.bool"))
+          "type.bool is the confirmed boolean word", words.get("type.bool"))
     check(words.get("reserved.error") == "kelihu",
           "the reserved word is kelihu", words.get("reserved.error"))
     check(words.get("kw.in") == "alem",
@@ -280,7 +275,7 @@ def test_selection():
     env, out, err = capture(run_source, "# dialek: siulak\n" + NEW_BODY,
                             dialect_root=DIALECTS)
     check(out == NEW_OUTPUT and err == "",
-          "a header runs the revision 2 vocabulary", (out, err))
+          "a header runs the revision 3 vocabulary", (out, err))
     check(type(env.vocab) is loader.DialectVocabulary,
           "the header uses the file, not LegacySiulak", type(env.vocab).__name__)
     check(env.vocab.code == "siulak", "the header run is Siulak", env.vocab.code)
@@ -291,7 +286,7 @@ def test_selection():
         code, out, err = capture(main, ["--dialek", "siulak", str(program)],
                                  dialect_root=DIALECTS)
         check(code == 0 and out == NEW_OUTPUT,
-              "--dialek siulak runs the revision 2 program", (code, out, err))
+              "--dialek siulak runs the revision 3 program", (code, out, err))
         check(err == "", "--dialek siulak prints no fallback warning", repr(err))
 
         legacy_program = pathlib.Path(tmp) / "legacy.krc"
@@ -300,7 +295,7 @@ def test_selection():
         code, out, err = capture(main, ["--dialek", "siulak", str(legacy_program)],
                                  dialect_root=DIALECTS)
         check(code == 1,
-              "the v0.5 word guno is not a revision 2 keyword", (code, out, err))
+              "the v0.5 word guno is not a revision 3 keyword", (code, out, err))
 
 
 def test_missing_file_falls_back():

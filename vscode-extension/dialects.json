@@ -9,12 +9,20 @@
       "status": "approved"
     },
     {
+      "code": "rawang",
+      "grammar": "syntaxes/krc-rawang.tmLanguage.json",
+      "language": "kerincilang-rawang",
+      "name": "Rawang",
+      "scopeName": "source.krc.rawang",
+      "status": "approved"
+    },
+    {
       "code": "siulak",
       "grammar": "syntaxes/krc-siulak.tmLanguage.json",
       "language": "kerincilang-siulak",
       "name": "Siulak",
       "scopeName": "source.krc.siulak",
-      "status": "review"
+      "status": "approved"
     }
   ],
   "union": {

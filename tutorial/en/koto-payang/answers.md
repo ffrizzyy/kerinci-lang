@@ -383,9 +383,9 @@ nytak terbesar([3, 9, 4])
 
 ```krc
 # dialek: koto-payang
-jeloehka balik_kata(teks) {
+jeloehka balik_kata(masukan) {
     netakka_variabel hasil = ""
-    ndik huruf daling teks {
+    ndik huruf daling masukan {
         hasil = huruf + hasil
     }
     baluikka hasil

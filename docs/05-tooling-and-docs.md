@@ -73,7 +73,7 @@ the generated files. To publish it, package it with `vsce`.
 | `README.md` (front page) | English | done |
 | Tutorial: 13 lessons, answers, glossary (`tutorial/`) | English, Kerinci code | done; every sample is tested |
 | The same tutorial in Indonesian (`tutorial/id/`) | Indonesian, Kerinci code | done; every sample is tested |
-| Generated Koto Payang tutorial (`tutorial/en/koto-payang/`, `tutorial/id/koto-payang/`) | English / Indonesian prose, Koto Payang code | done; approved status, every block tested |
+| Generated approved-dialect tutorials (`tutorial/{en,id}/{koto-payang,rawang,siulak}/`) | English / Indonesian prose, that dialect's code | done; approved status, every block tested |
 | Tutorial prose in Kerinci | Kerinci | **needs speakers** (guide in `tutorial/kerinci/README.md`) |
 | Language reference (`docs/03-syntax-design.md`) | English | done |
 | Keyword glossary (`tutorial/glossary.md`, Indonesian: `tutorial/id/glosarium.md`) | Kerinci, English, Indonesian | done; checked against the language |
@@ -90,33 +90,35 @@ Every code sample in the tutorial is run by `tests/test_tutorial.py`, and the ou
 python3 tools/sinkron_tutorial.py --tulis   # refresh the printed outputs
 python3 tools/buat_glosarium.py             # rewrites both glossaries; fails if a new word is missing
 python3 tests/test_tutorial.py
-python3 tools/sinkron_tutorial.py --bangun koto-payang   # regenerate both generated trees
+python3 tools/sinkron_tutorial.py --semua-dialek           # regenerate Koto Payang and Rawang trees
+python3 tools/sinkron_tutorial.py --bangun siulak          # regenerate the Siulak tree
 python3 tests/test_tutorial_dialects.py
 ```
 
-`--bangun koto-payang` reads the baseline lessons, maps words by neutral ID,
-runs every generated block, and rewrites the committed
-`tutorial/{en,id}/koto-payang/` trees. The generated index names any English
-base fallback the dialect still needs. Koto Payang owns every ID, so its build
-reports no fallback and prints no warning. A future dialect that lacks a
+`--bangun <code>` reads the baseline lessons, maps words by neutral ID, runs
+every generated block, and rewrites the committed `tutorial/{en,id}/<code>/`
+trees. `--semua-dialek` covers every `review`/`approved` dialect except Siulak,
+whose tree is built explicitly because the baseline prose is already Siulak. The
+generated index names any English base fallback the dialect still needs. All
+three approved dialects own every ID, so their builds report no fallback and
+print no warning. A future dialect that lacks a
 permitted word still gets one warning per ID on stderr and exit 0. A `.krc`
 helper gets a dialect header; raw-data helpers such as `nilai.txt` keep their
 bytes.
 
-## Siulak: legacy v0.5 and revision 2
+## Siulak: legacy v0.5 and revision 3
 
 `LegacySiulak` in `kerincilang.py` is the frozen v0.5 vocabulary: it is the
 headerless default, the tutorial baseline, and the missing-file shim. It is not
 edited to "fix" a v0.5 quirk.
 
-`dialects/siulak.json` is now revision 2, mapped by hand from the 2026-11-21
-speaker worksheet. `dialects/src/siulak.csv` is the canonical 137-row answer
-file and `dialects/siulak.md` holds the provenance, the grouped word table, the
-mapping decisions, and the change policy. The worksheet speaker, Daynafasa
-Mahasti, confirmed 134 rows on 2026-11-24, so the dialect is `review`.
-`type.bool`, `fn.range`, and `reserved.error` stay `draft` placeholders: the
-English `boolean`, the retained `jarak`, and the retained `kelihu` are not
-speaker-confirmed, and the two Tier 2 rows block `approved`.
+`dialects/siulak.json` is revision 3, `approved`, mapped by hand from the
+2026-11-21 speaker worksheet. `dialects/src/siulak.csv` is the canonical
+137-row answer file and `dialects/siulak.md` holds the provenance, the grouped
+word table, the mapping decisions, and the change policy. The worksheet speaker,
+Daynafasa Mahasti, confirmed all 137 rows on 2026-11-24. `type.bool`
+(`boolean`), `fn.range` (`jarak`), and `reserved.error` (`kelihu`) had been left
+`draft` in revision 2 by mistake; revision 3 marks them `reviewed`.
 
 `tests/test_siulak.py` locks the JSON to the CSV, proves `LegacySiulak` still
 matches `LEGACY_WORDS`, `LEGACY_OPERATORS`, and `id_gloss`, and covers explicit

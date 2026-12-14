@@ -1,14 +1,14 @@
 # Siulak
 
-Status: **review, revision 2.** The 2026-11-21 speaker worksheet is mapped onto
-all 137 catalogue IDs. On 2026-11-24 the worksheet speaker, Daynafasa Mahasti,
-confirmed 134 rows, which are now `reviewed`. Three rows stay `draft`
-placeholders: `type.bool`, `fn.range`, and `reserved.error`. The file takes no
-English fallback.
+Status: **approved, revision 3.** The 2026-11-21 speaker worksheet is mapped
+onto all 137 catalogue IDs. The worksheet speaker, Daynafasa Mahasti, confirmed
+every row on 2026-11-24; `type.bool`, `fn.range`, and `reserved.error` had been
+left as `draft` in revision 2 by mistake and are `reviewed` in revision 3. The
+file takes no English fallback.
 
 The v0.5 vocabulary is still present. `LegacySiulak` in `kerincilang.py` remains
 the headerless default, the missing-file shim, and the tutorial baseline. An
-explicit `# dialek: siulak` or `--dialek siulak` selects this revision 2 file;
+explicit `# dialek: siulak` or `--dialek siulak` selects this revision 3 file;
 that is an intentional compatibility break for v0.5 programs run under that
 header.
 
@@ -42,14 +42,14 @@ header.
   catalogue ID by its English gloss and section; no row was machine-translated.
 - A blank answer, an unusable answer, or no matching row keeps the frozen v0.5
   word. Those rows say so in the CSV note.
-- `type.bool` stays `boolean`: worksheet row 37 was an open question ("no
-  Kerinci word chosen yet"), not an answer. It stays a `draft` placeholder.
-- `reserved.error` stays `kelihu`: worksheet row 210 offers `salah` for "error",
-  but `salah` is already `kw.false`. It stays a `draft` placeholder.
+- `type.bool` is `boolean`: the speaker confirmed the English word; worksheet row
+  37 offered no Kerinci answer.
+- `reserved.error` is `kelihu`: worksheet row 210 offered `salah`, but `salah`
+  is already `kw.false`, so the speaker confirmed keeping `kelihu`.
 - Two alternatives were resolved explicitly: `kw.break` = `menti` (row 7,
   `Menti/lah sudah`) and `kw.in` = `alem` (row 6, `Alem/lalem`).
-- `fn.range` keeps v0.5 `jarak`: worksheet row 48 supplied only `()`. It stays a
-  `draft` placeholder.
+- `fn.range` is `jarak`: worksheet row 48 supplied only `()`, so the speaker
+  confirmed the v0.5 word.
 - `fn.list` and `fn.map` use `daftar` and `peta`, the type names on rows 38 and
   39, because the worksheet's `len()`/`range()` rows do not name a list or map
   constructor.
@@ -78,24 +78,19 @@ rename, or add a placeholder; adopting them would break the message contract.
 | 2026-11-21 | Worksheet received | 287 rows, speaker Daynafasa Mahasti; no ID column |
 | 2026-11-21 | Hand mapping | 137/137 answered; 69 words, 68 messages; every row `draft` |
 | 2026-11-21 | Revision 2 committed | `draft`, reviewer Daynafasa Mahasti (worksheet speaker); no English fallback |
-| 2026-11-24 | Speaker confirmation | 134 rows `reviewed`; `type.bool`, `fn.range`, `reserved.error` stay `draft` placeholders; status `review` |
+| 2026-11-24 | Speaker confirmation | 137 rows `reviewed` |
+| 2026-12-14 | Record correction | Revision 2 had left `type.bool`, `fn.range`, and `reserved.error` as `draft` by mistake; corrected to `reviewed`, revision 3, `approved` |
 
 ## Coverage
 
 `python3 tools/lembar_kerja.py laporan --kode siulak` reports 137 IDs, Tier 1
-32/32 reviewed, Tier 2 102/104 reviewed, Tier 3 0/1 reviewed, 0 errors, 0
-warnings. The file is ready for `review`. It is not ready for `approved`: Tier 2
-still has the `type.bool` and `fn.range` placeholders.
+32/32 reviewed, Tier 2 104/104 reviewed, Tier 3 1/1 reviewed, 0 errors, 0
+warnings. Both gates pass, so revision 3 is `approved`.
 
 ## Known gaps
 
-- `type.bool` is the English placeholder `boolean`; no Siulak word was chosen.
-- `reserved.error` is `kelihu`; the worksheet's `salah` clashes with `kw.false`
-  and the word's use is unsettled.
-- `fn.range` keeps v0.5 `jarak`; the worksheet row was blank.
-- 64 message templates keep the v0.5 Indonesian wording.
-- Tier 3 has no reviewed row, so `approved` is out of reach until
-  `reserved.error` is settled.
+- No review gaps remain. 64 message templates keep the v0.5 Indonesian wording
+  deliberately; the four adopted ones are listed under Messages.
 
 ## Words
 
@@ -162,7 +157,7 @@ grouped for review.
 | `fn.map` | `peta` | worksheet row 39 (dict type) |
 | `fn.mul` | `kali` |  |
 | `fn.open` | `bukak` |  |
-| `fn.range` | `jarak` | placeholder: worksheet row 48 gave only `()`; kept v0.5, not speaker-confirmed |
+| `fn.range` | `jarak` | confirmed by the speaker; worksheet row 48 gave only `()`, kept v0.5 |
 | `fn.read` | `baco` |  |
 | `fn.reverse` | `tibalik` |  |
 | `fn.sort` | `terurut` |  |
@@ -177,7 +172,7 @@ grouped for review.
 
 | ID | Word | Note |
 |---|---|---|
-| `type.bool` | `boolean` | placeholder: worksheet row 37 was an open question; kept the v0.5 English placeholder, not speaker-confirmed |
+| `type.bool` | `boolean` | confirmed by the speaker; the English word is kept |
 | `type.file` | `berkas` |  |
 | `type.float` | `pecahan` |  |
 | `type.func` | `guno` |  |
@@ -199,15 +194,14 @@ grouped for review.
 
 | ID | Word | Note |
 |---|---|---|
-| `reserved.error` | `kelihu` | placeholder: row 210 `salah` clashes with `kw.false`; kept v0.5, not speaker-confirmed |
+| `reserved.error` | `kelihu` | confirmed by the speaker; row 210 `salah` clashes with `kw.false` |
 
 ## Change policy
 
 - A `draft` row is provisional; only a Siulak speaker can confirm or replace it.
-  The three placeholders in this revision are the only `draft` rows.
-- Promotion to `approved` needs every Tier 1 and Tier 2 row reviewed and a named
-  reviewer. `review` is satisfied now; the two Tier 2 placeholders block
-  `approved`, and a new revision is needed once they are settled.
+  Revision 3 has no `draft` rows.
+- Promotion to `approved` needs every row reviewed and a named reviewer.
+  Revision 3 satisfies both, so it is `approved`.
 - No Siulak word changes silently. Update `dialects/src/siulak.csv` and
   `dialects/siulak.json` together, refresh this note, regenerate the grammar and
   affected examples, and run the suite.

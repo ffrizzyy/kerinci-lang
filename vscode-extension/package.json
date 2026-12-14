@@ -1,7 +1,7 @@
 {
   "name": "kerincilang",
   "displayName": "KerinciLang",
-  "description": "Syntax highlighting and a per-file dialect picker for KerinciLang (.krc): Siulak and Koto Payang",
+  "description": "Syntax highlighting and a per-file dialect picker for KerinciLang (.krc): Siulak, Koto Payang and Rawang",
   "version": "0.6.2",
   "engines": {
     "vscode": "^1.70.0"
@@ -14,6 +14,7 @@
     "onLanguage:kerincilang",
     "onLanguage:kerincilang-siulak",
     "onLanguage:kerincilang-koto-payang",
+    "onLanguage:kerincilang-rawang",
     "onCommand:kerincilang.pilihDialek"
   ],
   "contributes": {
@@ -44,6 +45,14 @@
           "krc (Koto Payang)"
         ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "kerincilang-rawang",
+        "aliases": [
+          "KerinciLang (Rawang)",
+          "krc (Rawang)"
+        ],
+        "configuration": "./language-configuration.json"
       }
     ],
     "grammars": [
@@ -61,6 +70,11 @@
         "language": "kerincilang-koto-payang",
         "scopeName": "source.krc.koto_payang",
         "path": "./syntaxes/krc-koto-payang.tmLanguage.json"
+      },
+      {
+        "language": "kerincilang-rawang",
+        "scopeName": "source.krc.rawang",
+        "path": "./syntaxes/krc-rawang.tmLanguage.json"
       }
     ],
     "commands": [

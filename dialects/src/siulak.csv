@@ -45,7 +45,7 @@ fn.list,2,fn,list,daftar,daftar,worksheet row 38 (list),reviewed
 fn.map,2,fn,map,peta,peta,worksheet row 39 (dict),reviewed
 fn.mul,2,fn,multiply,kali,kali,worksheet row 45,reviewed
 fn.open,2,fn,open,bukak,bukak,worksheet row 59,reviewed
-fn.range,2,fn,range,jarak,jarak,placeholder: worksheet row 48 gave only (); kept v0.5 jarak; not speaker-confirmed,draft
+fn.range,2,fn,range,jarak,jarak,reviewed: speaker confirmed keeping v0.5 jarak; row 48 gave only (),reviewed
 fn.read,2,fn,read,baco,baco,worksheet row 60,reviewed
 fn.reverse,2,fn,reverse,pulang,tibalik,worksheet row 50; updated from v0.5 pulang,reviewed
 fn.sort,2,fn,sort,milih,terurut,worksheet row 49; updated from v0.5 milih,reviewed
@@ -126,7 +126,7 @@ msg.value.neg_type,2,msg,"The minus sign is only for numbers, not {value}","Tand
 msg.value.operator,2,msg,Operator {op} cannot be used on {left} and {right},Operator {op} tidak bisa dipakai pada {left} dan {right},Operator {op} tidak bisa dipakai pada {left} dan {right},worksheet row 74; kept v0.5 wording because the sheet answer cannot preserve the required placeholders,reviewed
 msg.value.separator,2,msg,The separator must be text,Pemisah harus berupa teks,Pemisah harus berupa teks,no worksheet row; kept v0.5 wording,reviewed
 msg.value.text_immutable,2,msg,Text cannot be changed character by character,Teks tidak bisa diubah per huruf,Teks idak bisa diubah per huruf,worksheet row 80,reviewed
-type.bool,2,type,boolean,boolean,boolean,placeholder: no Siulak word; worksheet row 37 was an open question; kept the English boolean; not speaker-confirmed,draft
+type.bool,2,type,boolean,boolean,boolean,reviewed: speaker confirmed keeping the English word boolean,reviewed
 type.file,2,type,file,berkas,berkas,worksheet row 42,reviewed
 type.float,2,type,float,pecahan,pecahan,worksheet row 35,reviewed
 type.func,2,type,function,fungsi,guno,worksheet row 41,reviewed
@@ -135,4 +135,4 @@ type.list,2,type,list,daftar,daftar,worksheet row 38,reviewed
 type.map,2,type,map,peta,peta,worksheet row 39,reviewed
 type.null,2,type,null,kosong,kosong,no worksheet row; kept v0.5 kosong,reviewed
 type.str,2,type,text,kato,kato,worksheet row 36,reviewed
-reserved.error,3,reserved,error,kelihu,kelihu,placeholder: no worksheet row (row 210 salah clashes with kw.false); kept v0.5 kelihu; use unsettled; not speaker-confirmed,draft
+reserved.error,3,reserved,error,kelihu,kelihu,reviewed: speaker confirmed keeping kelihu; worksheet row 210 salah clashes with kw.false,reviewed

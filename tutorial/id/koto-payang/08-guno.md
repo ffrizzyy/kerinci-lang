@@ -200,7 +200,7 @@ Kesalahan: Panggilan pungsi daling nia (lebih dari 400)
 
 1. Buat fungsi `genap(n)` yang mengembalikan `betiu` kalau `n` genap.
 2. Buat fungsi `terbesar(daftar)` yang mengembalikan anggota terbesar.
-3. Buat fungsi `balik_kata(teks)` yang mengembalikan teks terbalik tanpa memakai `tebaluik` (petunjuk: perulangan).
+3. Buat fungsi `balik_kata(masukan)` yang mengembalikan teks terbalik tanpa memakai `tebaluik` (petunjuk: perulangan).
 
 Jawaban: [jawaban.md](jawaban.md#pelajaran-8). Lanjut ke [Pelajaran 9](09-peta-dan-pilih.md).
 

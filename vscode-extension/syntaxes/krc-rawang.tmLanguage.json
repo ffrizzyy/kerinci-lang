@@ -1,0 +1,49 @@
+{
+  "name": "KerinciLang (Rawang)",
+  "patterns": [
+    {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.krc"
+    },
+    {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.krc",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.krc"
+        }
+      ]
+    },
+    {
+      "match": "\\b\\d+(\\.\\d+)?\\b",
+      "name": "constant.numeric.krc"
+    },
+    {
+      "match": "\\b(anu_laing|bageuh_baluik|bape_lamiw|bukek_blok|cube|cuceukkan|dali|impor|kalew|ndek|nto|selaing|terauh|tuok|tutangk_blok)\\b",
+      "name": "keyword.control.krc"
+    },
+    {
+      "match": "\\b(artui|mendeklerasikan_konstanta|mendeklerasikan_ubeh)\\b",
+      "name": "storage.type.krc"
+    },
+    {
+      "match": "\\b(atau|idok|idok_samiw_jangi|jangi|lebuih_gedo_atau_samiu_jangi|lebuih_gedo_jangi|lebuih_nek_atau_samiu_jangi|lebuih_nek_jangi|samiw_janggi)\\b",
+      "name": "keyword.operator.word.krc"
+    },
+    {
+      "match": "\\b(nyitek|tamek)\\b",
+      "name": "support.function.krc"
+    },
+    {
+      "match": "\\b(betoi|kusau|salauh)\\b",
+      "name": "constant.language.krc"
+    },
+    {
+      "match": "\\b(baco|bagui|bilange_bulauk|bukek|daftar|decimal|kalui|kurang|meriseuh|ngapuih_berkas|panjau|pecauh|pemetaan|rentang|selumpok|tambeh|tambeh_baluik|tantok_bento|tebaleuk|teks|tesusang|tipe|tuloh|tutangk)(?=\\()\\b",
+      "name": "support.function.builtin.krc"
+    }
+  ],
+  "scopeName": "source.krc.rawang"
+}
