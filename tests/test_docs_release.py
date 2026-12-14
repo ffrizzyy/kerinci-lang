@@ -245,8 +245,8 @@ def test_versions():
     readme = read(os.path.join(ROOT, "README.md"))
     check("Version **0.6.2**" in readme, "README says Version 0.6.2")
     getting = read(os.path.join(ROOT, "GETTING-STARTED.md"))
-    for text in ("KerinciLang 0.6.2", "kerincilang-0.6.2",
-                 "kerincilang.kerincilang-0.6.2", "v0.6.2"):
+    for text in ("KerinciLang 0.6.2", "kerinci-lang-0.6.2",
+                 "kerincilang.kerincilang-0.6.2", "krc.pyz", "v0.6.2"):
         check(text in getting, "GETTING-STARTED mentions %s" % text)
     changelog = read(os.path.join(ROOT, "CHANGELOG.md"))
     check("## 0.6.2 (2026-11-24)" in changelog, "CHANGELOG has the 0.6.2 heading")

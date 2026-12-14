@@ -25,7 +25,7 @@ Also: [answers to the exercises](answers.md) and the [glossary](glossary.md) (ev
 
 **Indonesian version:** the same lessons are available in Indonesian in [id/](id/README.md).
 
-**Koto Payang edition:** the same lessons are generated with Koto Payang code in `tutorial/en/koto-payang/` and `tutorial/id/koto-payang/`. Koto Payang is `approved` and owns every ID, so the generated indexes use its own words with no base fallback.
+**Generated editions:** the same lessons are generated for every approved dialect in `tutorial/en/` and `tutorial/id/`, one folder per dialect code. Each generated index uses that dialect's own words and names any base fallback it still needs.
 
 ## Every example has been tested
 

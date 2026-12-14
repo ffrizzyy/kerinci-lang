@@ -260,7 +260,8 @@ nyetak "halo"
 
 `nyetak` is the Siulak spelling of `print`. Replace it with your dialect's own
 word for the print function. Run the file with `krc` (or
-`python3 dist/krc.pyz`) and check the output.
+`python3 kerincilang.py`, or `dist/krc.pyz` after you build it) and check the
+output.
 
 If your dialect does not own a word the program needs, the runtime uses the
 English base and prints one warning per missing ID on stderr. Stdout stays

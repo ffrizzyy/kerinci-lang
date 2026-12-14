@@ -27,10 +27,11 @@ Reserved for later: `kelihu` (error)
 
 Built-in functions: `daftar` `peta` `panjang` `bilangan` `pecahan` `kato` `mecem` `jarak` `nambahkah` `isi` `milih` `pulang` `pisah` `disatu` `bukak` `baco` `tulis` `tutup` `hapus` `nantik` `tambah` `kurang` `kali` `bagi`
 
-An explicit `# dialek: siulak` selects **revision 2**, the 2026-11-21 speaker
-draft, which respells many of these words (`artikah` for `guno`, `balikkah` for
-`balik`, `lebih_gedang_dari_pado` for `lebih_daripado`). The full table, its
-status, and the known gaps are in [`dialects/siulak.md`](../dialects/siulak.md).
+An explicit `# dialek: siulak` selects **revision 3**, the approved revision
+mapped from the 2026-11-21 speaker worksheet and confirmed by the speaker on
+2026-11-24. It respells many of these words (`artikah` for `guno`, `balikkah`
+for `balik`, `lebih_gedang_dari_pado` for `lebih_daripado`). The full table,
+its status, and the known gaps are in [`dialects/siulak.md`](../dialects/siulak.md).
 
 ## Choosing a dialect
 
@@ -42,8 +43,8 @@ choose any dialect on line 1:
 nytak "halo"
 ```
 
-`# dialek: siulak` is not the v0.5 default: it selects Siulak revision 2, the
-speaker-confirmed revision. That is an intentional break for a v0.5 program run
+`# dialek: siulak` is not the v0.5 default: it selects Siulak revision 3, the
+approved revision. That is an intentional break for a v0.5 program run
 under that header; see **Migrating old programs** below.
 
 - The header must be the first line; a `# dialek:` line anywhere else is an
@@ -79,13 +80,13 @@ krc migrasi program.krc --dialek koto-payang
 krc migrasi program.krc --kering
 ```
 
-- The default header is `# dialek: siulak`, which is Siulak revision 2.
+- The default header is `# dialek: siulak`, which is Siulak revision 3.
 - The file must already use the target dialect's words: `migrasi` validates it
   with that vocabulary before adding the header.
 - A v0.5-only program (for example one with `guno`) therefore fails under the
   default header and is left unchanged. This is deliberate: it prevents a v0.5
-  body from being labelled as revision 2.
-- To move a v0.5 program to revision 2, use `krc terjemah program.krc --ke
+  body from being labelled as revision 3.
+- To move a v0.5 program to revision 3, use `krc terjemah program.krc --ke
   siulak --out new.krc`; a headerless input is read as the frozen v0.5
   vocabulary. `migrasi` remains the right tool when the words already match the
   target dialect.
@@ -111,7 +112,7 @@ krc terjemah program.krc --ke koto-payang --out out.krc --kering
 
 - The source is the file's line-1 header, then `--dari`, then the frozen v0.5
   Siulak vocabulary. `--ke` is always required and must name a valid dialect.
-  A headerless v0.5 program translated `--ke siulak` is rewritten to revision 2
+  A headerless v0.5 program translated `--ke siulak` is rewritten to revision 3
   and gains the header.
 - Only keywords, word operators, built-in names, the header, and the direct
   second argument of `bukak` change. User names, comments, strings, numbers,
@@ -122,7 +123,7 @@ krc terjemah program.krc --ke koto-payang --out out.krc --kering
   cannot be translated losslessly. A refusal writes nothing.
 - Same-dialect translation is a validated copy only when the two word tables
   are identical. A headerless file gains one header; a file translated
-  A -> B -> A keeps its original bytes. Legacy Siulak and revision 2 share the
+  A -> B -> A keeps its original bytes. Legacy Siulak and revision 3 share the
   code `siulak` but not their words, so that pair is translated, not copied.
 - Imports are not followed. Each imported file keeps its own header, so a
   translated main file can still import a module in another dialect.

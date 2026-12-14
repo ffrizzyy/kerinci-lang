@@ -45,31 +45,38 @@ flowchart LR
 
 ## Get started
 
-New to this folder? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it takes you from unzipping to running your first program, step by step.
+New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it takes you from downloading the interpreter to running your first program, step by step.
 
-The short version (you need **Python 3.9 or newer**, 3.11+ recommended):
+You need **Python 3.9 or newer** (3.11+ recommended). The release ships one file, `krc.pyz`; download it from the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases):
 
 ```bash
-python3 dist/krc.pyz examples/contoh.krc      # run an example program
-python3 dist/krc.pyz                          # interactive prompt (REPL)
-python3 dist/krc.pyz -c 'nyetak "Halo"'       # run one line
+python3 krc.pyz halo.krc                      # run a program
+python3 krc.pyz                               # interactive prompt (REPL)
+python3 krc.pyz -c 'nyetak "Halo"'            # run one line
 ```
 
-(On Windows, use `python` or `py` instead of `python3`.) You can also install a `krc` command with `pip install .`, or run `python3 kerincilang.py` straight from the source file.
+From a source checkout, the interpreter is `kerincilang.py`:
+
+```bash
+python3 kerincilang.py examples/contoh.krc    # run an example program
+python3 build.py                              # build dist/krc.pyz
+```
+
+(On Windows, use `python` or `py` instead of `python3`.) You can also install a `krc` command with `pip install .`.
 
 Old programs without a dialect header still run. To make their dialect explicit
 and migrate their imports:
 
 ```bash
-python3 dist/krc.pyz migrasi examples --semua
-python3 dist/krc.pyz migrasi program.krc --kering   # preview only
+python3 kerincilang.py migrasi examples --semua
+python3 kerincilang.py migrasi program.krc --kering   # preview only
 ```
 
 To rewrite a program in another dialect without running it:
 
 ```bash
-python3 dist/krc.pyz terjemah program.krc --ke koto-payang --out program.kot
-python3 dist/krc.pyz terjemah program.krc --ke koto-payang   # print to stdout
+python3 kerincilang.py terjemah program.krc --ke koto-payang --out program.kot
+python3 kerincilang.py terjemah program.krc --ke koto-payang   # print to stdout
 ```
 
 The translator changes only dialect words, the header, and the direct mode
@@ -139,9 +146,9 @@ Muhammad Adjie Alfarisi's worksheet and every row is reviewed. Its record is in
 [`docs/09-adding-a-dialect.md`](docs/09-adding-a-dialect.md).
 
 Most Siulak messages (for example `Kesalahan: Pembagian dengan nol`) are still
-written in Indonesian. Revision 2 adopts four Kerinci templates whose
-placeholders match the catalogue; the rest keep the v0.5 wording until a speaker
-supplies a sentence that preserves every placeholder. The
+written in Indonesian. Revision 3 keeps the four Kerinci templates adopted in
+revision 2 whose placeholders match the catalogue; the rest keep the v0.5
+wording until a speaker supplies a sentence that preserves every placeholder. The
 [glossary](tutorial/glossary.md#error-messages) explains the common messages,
 and translating them into Kerinci is a good task for speakers.
 

@@ -6,7 +6,7 @@
 
 Belajar memprogram dengan kata-kata bahasa Kerinci. Tutorial ini ditulis dalam bahasa Indonesia; semua kode memakai kata Kerinci dialek Koto Payang.
 
-**Edisi Koto Payang:** pelajaran yang sama dibuat dengan kode Koto Payang di `tutorial/en/koto-payang/` dan `tutorial/id/koto-payang/`. Koto Payang sudah `approved` dan memiliki semua ID, jadi setiap indeks hasil bangun memakai kata dialek itu sendiri tanpa kata dasar pinjaman.
+**Edisi hasil bangun:** pelajaran yang sama dibuat untuk setiap dialek yang sudah `approved` di `tutorial/en/` dan `tutorial/id/`, satu folder per kode dialek. Setiap indeks hasil bangun memakai kata dialek itu sendiri dan menyebutkan kata dasar yang masih dipinjam, jika ada.
 
 ## Daftar pelajaran
 

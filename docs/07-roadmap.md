@@ -90,7 +90,8 @@
 - [x] Generated English and Indonesian Koto Payang tutorial trees, every block tested
 - [x] One union VS Code grammar, `docs/09-adding-a-dialect.md`, and `RELEASING.md`
 - [x] Tag and publish `v0.6.0`
-- [ ] Semurup, Sungai Liuk, Rawang: speaker-approved files first, then the new-dialect guide
+- [x] Rawang: speaker-approved file, generated tutorial trees, and grammar (approved, revision 2)
+- [ ] Semurup, Sungai Liuk: speaker-approved files first, then the new-dialect guide
 
 ## Milestone 9: v0.6.1, Koto Payang approved (released 2026-11-19)
 

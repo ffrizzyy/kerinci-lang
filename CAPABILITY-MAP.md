@@ -103,3 +103,6 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
       (unreleased).
 - [x] Correct the three former Siulak placeholders and promote the dialect to
       `approved`.
+- [x] Rawang worksheet reviewed; `dialects/rawang.json` and `dialects/rawang.md`
+      approved at revision 2, with generated tutorial trees and its VS Code
+      grammar.

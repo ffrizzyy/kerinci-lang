@@ -176,4 +176,8 @@ if __name__ == "__main__":
     try:
         sys.exit(main())
     finally:
-        TEMP.cleanup()
+        try:
+            TEMP.cleanup()
+        except OSError:
+            # Windows may still hold a handle in the temporary checkout.
+            shutil.rmtree(TEMP.name, ignore_errors=True)
