@@ -1,0 +1,76 @@
+name: standalone
+
+# Builds the KerinciLang launcher with Python bundled, so users do not need to
+# install anything. Every run uploads the apps as artifacts; a tag push also
+# attaches them and the starter pack to the release named by the tag.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  app:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            built: KerinciLang.exe
+            asset: KerinciLang-windows.exe
+          - os: macos-latest
+            built: KerinciLang
+            asset: KerinciLang-macos
+          - os: ubuntu-latest
+            built: KerinciLang
+            asset: KerinciLang-linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip pyinstaller
+      - run: python -m PyInstaller --clean --noconfirm KerinciLang.spec
+      - name: Check that the app starts
+        shell: bash
+        run: 'dist/${{ matrix.built }} --versi'
+      - name: Give the asset its platform name
+        shell: bash
+        run: mv "dist/${{ matrix.built }}" "dist/${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/${{ matrix.asset }}
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --generate-notes || true
+          gh release upload "$GITHUB_REF_NAME" "dist/${{ matrix.asset }}" --clobber
+
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python build.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kerinci-mulai
+          path: dist/kerinci-mulai-*.zip
+      - name: Attach to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --generate-notes || true
+          gh release upload "$GITHUB_REF_NAME" dist/kerinci-mulai-*.zip --clobber

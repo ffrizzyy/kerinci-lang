@@ -1,12 +1,14 @@
-"""Builds a single-file KerinciLang program: dist/krc.pyz
+"""Builds the release files: dist/krc.pyz and the starter pack.
 
     python3 build.py
 
 Every offline suite in `tests/test_*.py` runs first; `tests/test_release.py`
 is the network-dependent wheel smoke and runs separately (CI and
-`RELEASING.md`). The result runs on any computer with Python 3.9+:
+`RELEASING.md`). `krc.pyz` runs on any computer with Python 3.9+:
 `python3 krc.pyz contoh.krc`. On macOS/Linux you can also `chmod +x krc.pyz`
-and run `./krc.pyz contoh.krc`.
+and run `./krc.pyz contoh.krc`. The last step packs `krc.pyz`, the launcher,
+the double-click wrappers, and the tutorial into
+`dist/kerinci-mulai-<version>.zip` for people who do not use a terminal.
 """
 import pathlib
 import shutil
@@ -18,7 +20,7 @@ import zipapp
 root = pathlib.Path(__file__).parent
 dist = root / "dist"
 
-print("1/3 Running offline suites...")
+print("1/4 Running offline suites...")
 suites = [path for path in sorted((root / "tests").glob("test_*.py"))
           if path.name != "test_release.py"]
 if not suites:
@@ -37,7 +39,7 @@ for suite in suites:
     print("ok")
 print("  wheel smoke: python3 tests/test_release.py (runs separately)")
 
-print("2/3 Building krc.pyz...")
+print("2/4 Building krc.pyz...")
 dist.mkdir(exist_ok=True)
 
 
@@ -57,8 +59,14 @@ with tempfile.TemporaryDirectory() as tmp:
     zipapp.create_archive(tmp, dist / "krc.pyz", interpreter="/usr/bin/env python3")
 (dist / "krc.pyz").chmod(0o755)
 
-print("3/3 Copying the examples...")
+print("3/4 Copying the examples...")
 for example in (root / "examples").glob("*.krc"):
     shutil.copy(example, dist / example.name)
+
+print("4/4 Packing the starter pack...")
+result = subprocess.run([sys.executable, str(root / "tools" / "buat_paket_mulai.py")],
+                        cwd=str(root))
+if result.returncode != 0:
+    sys.exit("Starter pack failed. Build cancelled.")
 
 print(f"Done: {dist / 'krc.pyz'}  ({(dist / 'krc.pyz').stat().st_size} bytes)")

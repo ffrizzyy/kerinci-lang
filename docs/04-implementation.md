@@ -6,19 +6,23 @@
 README.md                  front page (English)
 GETTING-STARTED.md         step-by-step guide for a newly unzipped copy
 kerincilang.py             the whole interpreter (one file, no dependencies)
+launcher.py                Indonesian menu for people who do not use a terminal (run a program, REPL, tutorial, version)
+Mulai.bat, Mulai.command, mulai.sh  double-click wrappers that find Python and run launcher.py
+BACA-SAYA.txt              short Indonesian start note packed into the starter pack
+KerinciLang.spec           PyInstaller recipe for the standalone apps (Python bundled)
 core/ids.json              neutral ID catalogue: the language's contract (data)
 dialects/                  dialect JSON files (data) + loader.py (validation only); dialects/src/ holds worksheet CSVs
 pyproject.toml             packaging: provides the `krc` command
-build.py                   runs every offline suite, then builds dist/krc.pyz
+build.py                   runs every offline suite, builds dist/krc.pyz, then packs dist/kerinci-mulai-<version>.zip
 make_highlight.py          generates one union VS Code grammar from every dialect's resolved words
 examples/                  example programs (.krc)
 tutorial/                  13 lessons, answers, glossary in English; tutorial/id/ is the Indonesian copy; tutorial/{en,id}/{koto-payang,rawang,siulak}/ are generated approved-dialect trees (every code sample is tested)
-tests/                     test_kerincilang.py (language), test_tutorial.py (baseline tutorial + glossary), test_tutorial_dialects.py (generated trees), test_ids.py (catalogue + seam + packaging), test_dialects.py (dialect files), test_runtime_selection.py (selection), test_worksheet.py (worksheet pipeline), test_migration.py, test_translator.py, test_docs_release.py (offline docs/release gate); test_release.py is the separate wheel smoke
-tools/                     sinkron_tutorial.py, buat_glosarium.py, cek_dialek.py (dialect CI gate), lembar_kerja.py (worksheet pipeline and `rangka` scaffolds)
+tests/                     test_kerincilang.py (language), test_tutorial.py (baseline tutorial + glossary), test_tutorial_dialects.py (generated trees), test_ids.py (catalogue + seam + packaging), test_dialects.py (dialect files), test_runtime_selection.py (selection), test_worksheet.py (worksheet pipeline), test_migration.py, test_translator.py, test_launcher.py (launcher + starter pack), test_docs_release.py (offline docs/release gate); test_release.py is the separate wheel smoke
+tools/                     sinkron_tutorial.py, buat_glosarium.py, cek_dialek.py (dialect CI gate), lembar_kerja.py (worksheet pipeline and `rangka` scaffolds), buat_paket_mulai.py (starter pack)
 docs/                      design documents (this folder)
 tasks/                     plan.md / todo.md for a working module
 vscode-extension/          syntax highlighting for .krc files
-.github/                   CI workflow and issue templates
+.github/                   CI workflows (tests, standalone) and issue templates
 ```
 
 The full source of the interpreter is `kerincilang.py` (read it top to bottom: the legacy vocabulary, lexer, parser, built-ins, interpreter, command line).
@@ -342,6 +346,7 @@ python3 tests/test_ids.py           # catalogue, vocabulary seam, packaging
 python3 tests/test_dialects.py      # dialect files, inheritance, the CLI
 python3 tests/test_runtime_selection.py  # header, precedence, imports, --ketat
 python3 tools/cek_dialek.py --semua # dialect CI gate (exit 0 / 1 / 2)
+python3 launcher.py                 # menu for non-terminal users (or double-click Mulai.bat)
 ```
 
 Python 3.9 or newer (3.11 or newer recommended: it allows function calls to nest 400 deep instead of 80); no packages needed.
@@ -366,9 +371,16 @@ Closed pipes (`krc program.krc | head`) and Ctrl+C are handled without a traceba
 | File | Role |
 |---|---|
 | `pyproject.toml` | Declares the package and the `krc` command (`krc = kerincilang:main`), and ships `core/` + `dialects/` as package data |
-| `build.py` | Runs the test suite, then builds `dist/krc.pyz` (a Python zipapp) and copies the examples into `dist/` |
+| `build.py` | Runs the test suite, builds `dist/krc.pyz` (a Python zipapp), copies the examples into `dist/`, then packs the starter pack |
+| `launcher.py` | Indonesian menu: run a `.krc` program, open the REPL, open the tutorial, show the version; works from a checkout, next to `krc.pyz`, and inside the standalone app |
+| `Mulai.bat`, `Mulai.command`, `mulai.sh` | Find Python 3.9+, run `launcher.py`, and stay open so the user can read the output |
+| `tools/buat_paket_mulai.py` | Builds `dist/kerinci-mulai-<version>.zip`: `krc.pyz`, the launcher, the wrappers, `BACA-SAYA.txt`, `halo.krc`, `examples/`, and the baseline tutorial in English and Indonesian |
+| `KerinciLang.spec` | PyInstaller one-file recipe: entry `launcher.py`, data `core/ids.json`, `dialects/*.json`, `dialects/*.md`, hidden import `dialects.loader` |
+| `.github/workflows/standalone.yml` | Builds the Windows, macOS, and Linux apps with PyInstaller and the starter pack on tags, and attaches them to the release |
 
 The zipapp and the wheel must contain `core/ids.json`, because the engine loads it at import time. `build.py` copies `core/` and `dialects/` into the archive; `pyproject.toml` declares them under `packages` and `package-data`. `tests/test_ids.py` builds a zipapp in a temporary folder and runs it from a directory with no checkout, so a missing data file fails CI instead of a release.
+
+The standalone app is a PyInstaller one-file build of `launcher.py`. `kerincilang.py` already loads `core/ids.json` from `importlib.resources` with a fallback to `os.path.dirname(__file__)`, and `dialects/loader.py` falls back to `Path(__file__).parent`, so the bundled data is found under `sys._MEIPASS` without code changes. The starter pack is for users who have Python but do not use a terminal: `launcher.py --versi`, `--jalankan FILE`, and `--perintah CODE` are the non-interactive forms the tests and wrappers use.
 
 To release a new version, follow [`RELEASING.md`](../RELEASING.md): change
 `__version__` in `kerincilang.py`, `version` in `pyproject.toml`, the extension
@@ -408,7 +420,7 @@ the wheel smoke. To publish on PyPI later, run `python3 -m build` and
 
 ## Test suite
 
-`tests/test_kerincilang.py` has 151 valid-program tests, 84 error tests, 9 import tests that build temporary multi-file projects, and 27 file tests that work in a temporary folder. `tests/test_tutorial.py` runs all 550 code blocks in `tutorial/` (English and Indonesian) (comparing real output with the output printed in the lesson) and checks that the glossary mentions every keyword and built-in (precedence, string joining, logic operators, `lain kalu` chains, comparison words, `mulai/habih`, loops, break/continue, recursion, closures, constants, Unicode names, and every error message). `tests/test_ids.py` checks the catalogue, the namespace clash matrix, message placeholders, two synthetic dialects that prove the engine is neutral, that every internal error comes from a catalogue message, and that a zipapp built without a checkout still loads its data. `tests/test_dialects.py` checks the synthesized base, parent chains, every validation code, the clash matrix (including the full Siulak word table), the `--ketat` exit codes, and loading a dialect from a zipapp. `tests/test_runtime_selection.py` covers the line-1 header, the header > `--dialek` > Siulak precedence, per-module and per-call vocabulary, imports, fallback warnings, and the `--ketat` exit codes. `tests/test_worksheet.py` covers the CSV contract, `buat`/`perbarui`, every worksheet code, normalization, the synthetic validator, DOCX determinism and round trips, export, readiness, and usage errors. `tests/test_siulak.py` checks the revision 3 file and its CSV mapping, the unchanged `LegacySiulak` default, header and `--dialek` selection, the missing-file shim, and the `cek_dialek` gate. `tests/test_migration.py` covers single-file and recursive import migration, idempotence, `--semua`, `--dialek`, `--kering`, BOM/malformed-header/parse/dynamic-import refusals, CRLF and byte preservation, usage exits, the zipapp, the examples, and the CLI precedence table. `tests/test_translator.py` has 173 checks covering word/operator/built-in rewriting, user-name preservation, comments and strings, the five round-tripping examples, same-dialect copies, target-owned-ID and symbol refusals, mode/type strings, headers, CRLF and byte preservation, the CLI exit table, mixed-dialect imports, and the zipapp. `tests/test_docs_release.py` is the offline docs/release gate: it walks the contributor guide in a temporary repo, checks links and stale strings, compares the committed union and per-dialect grammars and the extension catalogue with a fresh generation, checks every dialect word is highlighted in its own grammar with no other dialect's word leaking in, checks the picker metadata and header rule, and checks the version, changelog, packaging configuration, and release document. `tests/test_release.py` is the separate network-dependent wheel smoke; `build.py` skips it and prints one line pointing at it.
+`tests/test_kerincilang.py` has 151 valid-program tests, 84 error tests, 9 import tests that build temporary multi-file projects, and 27 file tests that work in a temporary folder. `tests/test_tutorial.py` runs all 550 code blocks in `tutorial/` (English and Indonesian) (comparing real output with the output printed in the lesson) and checks that the glossary mentions every keyword and built-in (precedence, string joining, logic operators, `lain kalu` chains, comparison words, `mulai/habih`, loops, break/continue, recursion, closures, constants, Unicode names, and every error message). `tests/test_ids.py` checks the catalogue, the namespace clash matrix, message placeholders, two synthetic dialects that prove the engine is neutral, that every internal error comes from a catalogue message, and that a zipapp built without a checkout still loads its data. `tests/test_dialects.py` checks the synthesized base, parent chains, every validation code, the clash matrix (including the full Siulak word table), the `--ketat` exit codes, and loading a dialect from a zipapp. `tests/test_runtime_selection.py` covers the line-1 header, the header > `--dialek` > Siulak precedence, per-module and per-call vocabulary, imports, fallback warnings, and the `--ketat` exit codes. `tests/test_worksheet.py` covers the CSV contract, `buat`/`perbarui`, every worksheet code, normalization, the synthetic validator, DOCX determinism and round trips, export, readiness, and usage errors. `tests/test_siulak.py` checks the revision 3 file and its CSV mapping, the unchanged `LegacySiulak` default, header and `--dialek` selection, the missing-file shim, and the `cek_dialek` gate. `tests/test_migration.py` covers single-file and recursive import migration, idempotence, `--semua`, `--dialek`, `--kering`, BOM/malformed-header/parse/dynamic-import refusals, CRLF and byte preservation, usage exits, the zipapp, the examples, and the CLI precedence table. `tests/test_translator.py` has 173 checks covering word/operator/built-in rewriting, user-name preservation, comments and strings, the five round-tripping examples, same-dialect copies, target-owned-ID and symbol refusals, mode/type strings, headers, CRLF and byte preservation, the CLI exit table, mixed-dialect imports, and the zipapp. `tests/test_docs_release.py` is the offline docs/release gate: it walks the contributor guide in a temporary repo, checks links and stale strings, compares the committed union and per-dialect grammars and the extension catalogue with a fresh generation, checks every dialect word is highlighted in its own grammar with no other dialect's word leaking in, checks the picker metadata and header rule, and checks the version, changelog, packaging configuration, and release document. `tests/test_release.py` is the separate network-dependent wheel smoke; `build.py` skips it and prints one line pointing at it. `tests/test_launcher.py` covers the launcher flags, the wrappers, and the starter pack.
 
 Fixtures for the dialect tests are written into `tempfile.TemporaryDirectory()` roots. The committed `dialects/` holds `__init__.py`, `loader.py`, the approved `siulak.json` (revision 3), the approved `koto-payang.json`, and the approved `rawang.json`; every other test dialect is temporary.
 

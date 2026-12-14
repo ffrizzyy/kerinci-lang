@@ -4,17 +4,27 @@ A step-by-step guide for Windows, macOS, and Linux. Each step says what to do an
 
 ## 1. Get KerinciLang
 
-You have two choices. Both use the same interpreter.
+You have four choices. All use the same interpreter.
 
-**Fastest — one file.** On the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases) download `krc.pyz`. Create a new folder (for example `kerincilang`), put `krc.pyz` inside it, and work there. This is all you need to run programs.
+**A. Standalone app — no Python, no terminal.** On the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases) download the app for your computer, put it in a new folder (for example `kerincilang`), and start it:
 
-**Full course — the source folder.** On the same Releases page, download **Source code (zip)** (`kerinci-lang-0.6.2.zip`) and unzip it. You get one folder, `kerinci-lang-0.6.2`, with the examples, the 13-lesson tutorial, and the tests. In that folder the interpreter is the file `kerincilang.py`, and you can build `dist/krc.pyz` with `python3 build.py` (step 11).
+- **Windows:** `KerinciLang-windows.exe`. Double-click it. On first launch Windows may show a SmartScreen notice: click **More info**, then **Run anyway**.
+- **macOS:** `KerinciLang-macos`. Run `chmod +x KerinciLang-macos` once; if macOS then blocks it, run `xattr -d com.apple.quarantine KerinciLang-macos` or right-click it in Finder and choose **Open**. Start it with `./KerinciLang-macos`.
+- **Linux:** `KerinciLang-linux`. Run `chmod +x KerinciLang-linux` once, then `./KerinciLang-linux`.
+
+You get a menu: press `2` to type commands, press `1` to run a program. No installation is needed; Python is bundled inside the app.
+
+**B. Starter pack — double-click, needs Python.** On the same page download `kerinci-mulai-0.6.2.zip` and unzip it. You get one folder, `kerinci-mulai-0.6.2`, holding `krc.pyz`, the menu, `halo.krc`, the examples, and the 13-lesson tutorial in English and Indonesian. Open `BACA-SAYA.txt`, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS, right-click → Open the first time), or run `./mulai.sh` (Linux). If Python is missing, the launcher opens the Python download page; see step 2 for what to tick.
+
+**C. Fastest, command line — one file.** On the same page download `krc.pyz`, put it in a new folder, and run it with Python (step 2).
+
+**D. Full source — for reading and changing the code.** On the same page download **Source code (zip)** (`kerinci-lang-0.6.2.zip`) and unzip it. You get one folder, `kerinci-lang-0.6.2`, with the examples, the tutorial, and the tests. In that folder the interpreter is `kerincilang.py`, and `python3 build.py` creates `dist/krc.pyz` and the starter pack (step 11).
 
 The commands below use `krc.pyz`. If you downloaded the source folder, type `python3 kerincilang.py` wherever this guide says `python3 krc.pyz`; it is the same program.
 
 ## 2. Check that Python is installed
 
-KerinciLang needs **Python 3.9 or newer** (3.11 or newer is recommended). Open a terminal and type:
+Skip this step if the standalone app (choice A) already works. Choices B and C need **Python 3.9 or newer** (3.11 or newer is recommended). Open a terminal and type:
 
 ```bash
 python3 --version
@@ -64,6 +74,8 @@ kosong
 That program uses `barang` (variables), `guno` (functions), `kalu` / `lain` (decisions), and `selamo` (a loop). Running `python3 build.py` once creates `dist/krc.pyz`, the same interpreter in a single file that you can copy anywhere.
 
 ## 5. Try the interactive prompt (REPL)
+
+In the launcher (standalone app or starter pack) choose option `2`. With `krc.pyz` directly:
 
 ```bash
 python3 krc.pyz
@@ -165,11 +177,13 @@ python3 build.py
 python3 tests/test_release.py
 ```
 
-`build.py` runs every offline suite, then rebuilds `dist/krc.pyz`. It prints
-`ALL PASSED` for each suite; the first language suite has 271 checks and the
-baseline tutorial suite has 550 code blocks. The wheel smoke,
-`tests/test_release.py`, builds and installs a wheel and needs `pip` and the
-network; it runs in CI and before a release, not on every edit.
+`build.py` runs every offline suite, then rebuilds `dist/krc.pyz` and packs the
+starter pack `dist/kerinci-mulai-0.6.2.zip`. It prints `ok` for each suite; the
+first language suite has 271 checks and the baseline tutorial suite has 550 code
+blocks. The wheel smoke, `tests/test_release.py`, builds and installs a wheel
+and needs `pip` and the network; it runs in CI and before a release, not on
+every edit. The standalone apps are built by
+`.github/workflows/standalone.yml` with `KerinciLang.spec`.
 
 ## 12. What is in the folder
 
@@ -177,7 +191,14 @@ network; it runs in CI and before a release, not on every edit.
 README.md              what KerinciLang is
 GETTING-STARTED.md     this guide
 kerincilang.py         the whole interpreter (one file, no dependencies)
+launcher.py            the menu behind Mulai.bat, Mulai.command, mulai.sh and the standalone apps
+Mulai.bat              double-click launcher for Windows (starter pack)
+Mulai.command          double-click launcher for macOS (starter pack)
+mulai.sh               launcher for Linux (starter pack)
+BACA-SAYA.txt          short Indonesian start note inside the starter pack
+KerinciLang.spec       PyInstaller recipe for the standalone apps
 dist/krc.pyz           the same interpreter after you run python3 build.py; the release publishes it as krc.pyz
+dist/kerinci-mulai-0.6.2.zip  the starter pack built by python3 build.py
 examples/              example programs
 tutorial/              the 13-lesson tutorial (English; Indonesian copy in tutorial/id/)
 docs/                  design documents; docs/02 is the Siulak vocabulary and docs/09 adds a dialect
@@ -210,7 +231,7 @@ Everything works, but a few things need your input first:
    ```
 
    The automated tests in `.github/workflows/tests.yml` then run on Python 3.9 to 3.13 (and on Windows and macOS).
-4. **Publish a release.** On the repository's Releases page, create `v0.6.2` and attach `dist/krc.pyz` so people can download the single file.
+4. **Publish a release.** Push the tag (for example `v0.6.3`). The `standalone` workflow builds `KerinciLang-windows.exe`, `KerinciLang-macos`, `KerinciLang-linux`, and `kerinci-mulai-<version>.zip`, and attaches them to a draft release. On the Releases page, attach `dist/krc.pyz` as well, paste the notes, and publish. `RELEASING.md` has the details.
 
 ## Troubleshooting
 

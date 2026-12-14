@@ -32,7 +32,7 @@ The sample above is **Siulak**, the first dialect. Programs are written with wor
 
 ```mermaid
 flowchart LR
-  SRC["program.krc<br/>line 1: # dialek: siulak | koto-payang"] --> LEX["lexer"]
+  SRC["program.krc<br/>line 1: # dialek: siulak | koto-payang | rawang"] --> LEX["lexer"]
   LEX --> PAR["parser"]
   PAR --> AST["AST"]
   AST --> INT["interpreter<br/>kerincilang.py"]
@@ -47,7 +47,14 @@ flowchart LR
 
 New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it takes you from downloading the interpreter to running your first program, step by step.
 
-You need **Python 3.9 or newer** (3.11+ recommended). The release ships one file, `krc.pyz`; download it from the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases):
+If you do not use a terminal, download one of these from the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases) and double-click it:
+
+- **`KerinciLang-windows.exe`** (Windows): the launcher with Python bundled, so there is nothing else to install. Choose option 2 to type commands and option 1 to run a program. On first launch Windows may show a SmartScreen notice; choose **More info → Run anyway**.
+- **`kerinci-mulai-0.6.2.zip`** (Windows, macOS, Linux): unzip it, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS), or run `./mulai.sh` (Linux). It needs **Python 3.9 or newer** and opens the same menu, with `halo.krc`, the examples, and the tutorial inside.
+
+The menu can run a `.krc` program, open the interactive prompt, open the tutorial, and show the version.
+
+If you prefer the command line, the release also ships one file, `krc.pyz`, which needs **Python 3.9 or newer** (3.11+ recommended):
 
 ```bash
 python3 krc.pyz halo.krc                      # run a program
@@ -59,7 +66,8 @@ From a source checkout, the interpreter is `kerincilang.py`:
 
 ```bash
 python3 kerincilang.py examples/contoh.krc    # run an example program
-python3 build.py                              # build dist/krc.pyz
+python3 launcher.py                           # the double-click menu, from the terminal
+python3 build.py                              # build dist/krc.pyz and the starter pack
 ```
 
 (On Windows, use `python` or `py` instead of `python3`.) You can also install a `krc` command with `pip install .`.

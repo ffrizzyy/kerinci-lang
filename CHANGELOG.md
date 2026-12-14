@@ -26,6 +26,21 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
 - Generated Siulak and Rawang tutorial trees in `tutorial/en/{siulak,rawang}/`
   and `tutorial/id/{siulak,rawang}/`; the Koto Payang trees were regenerated.
 - The VS Code extension ships a Rawang grammar and adds Rawang to the picker.
+- `launcher.py` and the double-click wrappers `Mulai.bat`, `Mulai.command`, and
+  `mulai.sh`: an Indonesian menu that runs a `.krc` program, opens the REPL,
+  opens the tutorial, and shows the version, for people who do not use a
+  terminal.
+- `tools/buat_paket_mulai.py` and the starter pack
+  `dist/kerinci-mulai-<version>.zip` built by `build.py`: `krc.pyz`, the
+  launcher, the wrappers, `halo.krc`, the examples, and the baseline tutorial
+  in English and Indonesian.
+- `KerinciLang.spec` and `.github/workflows/standalone.yml`: standalone
+  `KerinciLang` apps for Windows, macOS, and Linux built with PyInstaller
+  (Python bundled), attached to tagged releases together with the starter
+  pack.
+- `README.md` and `GETTING-STARTED.md` now lead with the double-click paths
+  (standalone app, starter pack) before `krc.pyz` and the source checkout; the
+  `pyproject.toml` description names Rawang.
 
 ## 0.6.2 (2026-11-24)
 

@@ -479,6 +479,30 @@ def test_releasing_document():
           "RELEASING records the excluded dialects")
 
 
+def test_launcher_documentation():
+    for relative in ("launcher.py", "Mulai.bat", "Mulai.command", "mulai.sh",
+                     "BACA-SAYA.txt", "KerinciLang.spec",
+                     "tools/buat_paket_mulai.py",
+                     ".github/workflows/standalone.yml"):
+        check(os.path.isfile(os.path.join(ROOT, relative)),
+              "non-terminal entry point exists: %s" % relative)
+
+    getting = read(os.path.join(ROOT, "GETTING-STARTED.md"))
+    for text in ("KerinciLang-windows.exe", "kerinci-mulai-0.6.2.zip",
+                 "Mulai.bat", "Mulai.command", "mulai.sh", "BACA-SAYA.txt"):
+        check(text in getting, "GETTING-STARTED mentions %s" % text)
+
+    readme = read(os.path.join(ROOT, "README.md"))
+    for text in ("KerinciLang-windows.exe", "kerinci-mulai-0.6.2.zip"):
+        check(text in readme, "README mentions %s" % text)
+
+    releasing = read(os.path.join(ROOT, "RELEASING.md"))
+    for text in ("PyInstaller", "KerinciLang.spec", "standalone.yml",
+                 "kerinci-mulai", "KerinciLang-windows.exe",
+                 "KerinciLang-macos", "KerinciLang-linux"):
+        check(text in releasing, "RELEASING mentions %s" % text)
+
+
 def test_no_collateral_change():
     total = 0
     problems = []
@@ -518,6 +542,7 @@ def main():
         test_extension_metadata,
         test_packaging_configuration,
         test_releasing_document,
+        test_launcher_documentation,
         test_no_collateral_change,
     ]
     for test in tests:

@@ -23,8 +23,8 @@ These locations must all say `0.6.2`:
 | `kerincilang.py` | `__version__` |
 | `pyproject.toml` | `version` |
 | `vscode-extension/package.json` | `version` |
-| `README.md` | `Version **0.6.2**` |
-| `GETTING-STARTED.md` | folder, banner, extension folder, tag, release name |
+| `README.md` | `Version **0.6.2**`, starter pack name `kerinci-mulai-0.6.2.zip` |
+| `GETTING-STARTED.md` | folder and starter pack names, banner, extension folder, tag, release name |
 | `CHANGELOG.md` | top heading `## 0.6.2 (YYYY-MM-DD)` |
 | `RELEASING.md` | the tag in step 7 |
 | `docs/07-roadmap.md` | the `v0.6.2` milestone |
@@ -54,9 +54,9 @@ python3 -m compileall -q .
 ```
 
 `build.py` runs every offline suite, includes `tests/test_docs_release.py`,
-skips the network-dependent wheel smoke with one line, and rebuilds
-`dist/krc.pyz`. `cek_dialek --semua` must exit 0. Repeat this step after any
-fix.
+skips the network-dependent wheel smoke with one line, rebuilds `dist/krc.pyz`,
+and packs `dist/kerinci-mulai-<version>.zip`. `cek_dialek --semua` must exit 0.
+Repeat this step after any fix.
 
 ## 5. Run the wheel smoke
 
@@ -67,15 +67,16 @@ python3 tests/test_release.py
 This copies the repository without `.git`, `build`, `dist`, `*.egg-info`,
 `__pycache__`, and `*.pyc`; builds a wheel with `python -m pip wheel . --no-deps`;
 checks that the wheel contains `core/ids.json`, `dialects/siulak.json`,
-`dialects/siulak.md`, `dialects/koto-payang.json`, and
-`dialects/koto-payang.md`; checks that it contains no `dialects/src/*.csv`, no
-`__pycache__`, and no `.pyc`; installs it into a target directory; and runs both
-dialects from a cwd outside the checkout.
+`dialects/siulak.md`, `dialects/koto-payang.json`,
+`dialects/koto-payang.md`, `dialects/rawang.json`, and `dialects/rawang.md`;
+checks that it contains no `dialects/src/*.csv`, no `__pycache__`, and no
+`.pyc`; installs it into a target directory; and runs all three dialects from a
+cwd outside the checkout.
 
 CI runs this suite on Ubuntu with Python 3.12. The other matrix jobs and the
 Windows/macOS smoke jobs run the offline suites only.
 
-## 6. Smoke the zipapp
+## 6. Smoke the zipapp and the starter pack
 
 From a temporary directory, with no checkout on the path:
 
@@ -83,13 +84,43 @@ From a temporary directory, with no checkout on the path:
 python3 /path/to/kerinci-lang/dist/krc.pyz --version
 python3 /path/to/kerinci-lang/dist/krc.pyz program-siulak.krc
 python3 /path/to/kerinci-lang/dist/krc.pyz program-koto-payang.krc
+python3 /path/to/kerinci-lang/dist/krc.pyz program-rawang.krc
 ```
 
-Use one program per dialect; the Koto Payang program needs a
-`# dialek: koto-payang` header. Both must print the expected output and exit 0.
-A missing word warning belongs on stderr, never in stdout.
+Use one program per dialect; the Koto Payang and Rawang programs need a
+`# dialek: koto-payang` or `# dialek: rawang` header. All must print the
+expected output and exit 0. A missing word warning belongs on stderr, never in
+stdout.
 
-## 7. Commit, tag, push, publish
+Unzip `dist/kerinci-mulai-<version>.zip` into an empty directory and, from
+there, run:
+
+```bash
+python3 launcher.py --versi
+python3 launcher.py --jalankan halo.krc
+```
+
+`launcher.py --versi` must print `KerinciLang 0.6.2` and `halo.krc` must print
+`Halo, dunia`. On Windows, `Mulai.bat --versi` must print the same line.
+`tests/test_launcher.py` covers these checks offline.
+
+## 7. Build the standalone apps
+
+Pushing the tag starts `.github/workflows/standalone.yml`. It runs
+`python -m PyInstaller --clean --noconfirm KerinciLang.spec` on Windows, macOS,
+and Linux with Python 3.12, checks that each app answers `--versi`, uploads the
+three apps and the starter pack as artifacts, and attaches them to the release
+named by the tag (creating it as a draft if it does not exist). Wait for that
+workflow to finish before publishing the release. To build the Windows app
+locally:
+
+```bash
+python3 -m pip install pyinstaller
+python3 -m PyInstaller --clean --noconfirm KerinciLang.spec
+dist/KerinciLang.exe --versi
+```
+
+## 8. Commit, tag, push, publish
 
 ```bash
 git add -A
@@ -99,12 +130,18 @@ git push
 git push origin v0.6.2
 ```
 
-On the GitHub Releases page, create `v0.6.2` from the tag and attach
-`dist/krc.pyz`. Paste the dialect status table from `CHANGELOG.md` into the
-release notes. Do not attach a dialect file separately; it is inside the
-zipapp.
+The tag push triggers the `standalone` workflow, which attaches
+`KerinciLang-windows.exe`, `KerinciLang-macos`, `KerinciLang-linux`, and
+`kerinci-mulai-<version>.zip` to the release. On the GitHub Releases page,
+attach `dist/krc.pyz` to the same release, paste the dialect status table from
+`CHANGELOG.md` into the release notes, and publish. Do not attach a dialect
+file separately; it is inside the zipapp.
 
-## 8. After the release
+The release should end up with five assets: `krc.pyz`,
+`kerinci-mulai-<version>.zip`, `KerinciLang-windows.exe`, `KerinciLang-macos`,
+and `KerinciLang-linux`.
+
+## 9. After the release
 
 Install the wheel in a clean environment and run:
 

@@ -66,6 +66,23 @@ Files ending in `.krc` get colors for keywords, strings, numbers and comments,
 plus bracket matching and `#` comment toggling. The extension README explains
 the generated files. To publish it, package it with `vsce`.
 
+## Starting without a terminal
+
+`launcher.py` is an Indonesian menu for people who do not use a terminal. It
+runs a `.krc` program, opens the REPL, opens the tutorial (`tutorial/id/README.md`
+if present, otherwise the GitHub URL), and shows the version. Three wrappers
+find Python 3.9+ and stay open so the output can be read: `Mulai.bat`
+(Windows), `Mulai.command` (macOS), `mulai.sh` (Linux). If Python is missing,
+they explain it in Indonesian and open the download page.
+
+`tools/buat_paket_mulai.py` (run by `build.py`) packs `dist/kerinci-mulai-<version>.zip`
+with `krc.pyz`, the launcher, the wrappers, `BACA-SAYA.txt`, `halo.krc`, the
+examples, and the baseline tutorial (`tutorial/*.md` and `tutorial/id/*.md`; the
+generated per-dialect trees stay in the repository). `KerinciLang.spec` builds
+the same menu as a standalone app with Python bundled for users who do not want
+to install Python at all; `.github/workflows/standalone.yml` runs that build on
+Windows, macOS, and Linux and attaches the results to tagged releases.
+
 ## Documentation set
 
 | Document | Language | Status |

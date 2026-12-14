@@ -16,3 +16,9 @@ core/*.json text eol=lf
 dialects/*.json text eol=lf
 dialects/*.md text eol=lf
 dialects/src/*.csv text eol=lf
+
+# The shell launchers must stay LF so macOS and Linux can run them; the
+# Windows batch file is checked out with CRLF for cmd.exe.
+mulai.sh text eol=lf
+Mulai.command text eol=lf
+Mulai.bat text eol=crlf

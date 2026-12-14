@@ -1,0 +1,23 @@
+KERINCILANG - MULAI DI SINI
+
+Cara paling mudah (Windows):
+  1. Klik dua kali pada Mulai.bat.
+  2. Pilih nomor 2 untuk mencoba menulis perintah.
+  3. Pilih nomor 1 untuk menjalankan program.
+
+macOS: klik dua kali Mulai.command.
+Linux: jalankan ./mulai.sh
+
+Kalau muncul pesan bahwa Python belum ada:
+  - Unduh Python 3.9 atau lebih baru dari https://www.python.org/downloads/
+  - Windows: centang "Add python.exe to PATH" saat memasang.
+
+Isi paket:
+  krc.pyz          mesin KerinciLang
+  launcher.py      menu sederhana
+  halo.krc         program pertama
+  examples/        contoh program lain
+  tutorial/        pelajaran (English) dan tutorial/id/ (Indonesia)
+
+Tidak ingin memasang Python? Gunakan aplikasi mandiri KerinciLang
+dari halaman Releases GitHub.
