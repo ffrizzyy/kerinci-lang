@@ -51,9 +51,12 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
   [ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/)
   with the launcher screenshot, dialect cards, downloads, and a code viewer
   that switches between the Siulak, Koto Payang, and Rawang versions of four
-  examples. `tools/buat_data_situs.py` generates the data from the real
-  interpreter, `tests/test_website.py` verifies every shown output, and
-  `.github/workflows/pages.yml` publishes the site.
+  examples. A click-gated live runner loads Pyodide 0.29.5 and the real engine
+  in a Web Worker, with a 5-second limit, 64 KB output cap, stdin textarea,
+  dialect picker, and static fallback. `tools/buat_data_situs.py` generates
+  the data from the real interpreter, `tools/siapkan_engine.py` stages the
+  engine at deploy time, `tests/test_website.py` verifies every shown output,
+  and `.github/workflows/pages.yml` publishes the site.
 - `README.md` and `GETTING-STARTED.md` now lead with the double-click paths
   (standalone app, starter pack) before `krc.pyz` and the source checkout; the
   `pyproject.toml` description names Rawang.

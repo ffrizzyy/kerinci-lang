@@ -18,7 +18,7 @@ Give KerinciLang a public home that:
    words from the Kerinci language, across approved dialects, to help preserve
    and promote it.
 2. Lets visitors see real KerinciLang code and real output in Siulak, Koto
-   Payang, and Rawang, plus (Phase 3, optional) run snippets in the browser.
+   Payang, and Rawang, plus run snippets in the browser.
 3. Sends people to the right next step: download the app or starter pack, read
    the tutorial, browse the source, or check dialect status.
 
@@ -35,7 +35,7 @@ at most one concise definition line in the hero.
 | Site folder / deploy | `site/` + official GitHub Actions Pages workflow; `docs/` design Markdown untouched. |
 | URL | `https://ffrizzyy.github.io/kerinci-lang/` (no custom domain for now). |
 | Go live | Build, test, and show light/dark + mobile + EN/ID previews first; enable Pages only after explicit approval. |
-| Live runner | Phase 3 after launch (Pyodide, lazy-loaded, only after a spike proves acceptable load time/size). Launch uses static, test-verified examples. |
+| Live runner | Phase 3 implemented: Pyodide 0.29.5 in a click-gated Web Worker, with same-origin engine copies, 5-second limit, 64 KB output cap, stdin textarea, dialect picker, and static fallback. |
 | Visual style | Playful + editorial mix: shared palette and Incung mark, subtle floating glyphs and card motion, calm readable layout. |
 | Default theme | Always start in light parchment (like the launcher); dark only after the visitor toggles; choice saved in `localStorage` key `kerincilang-theme`. |
 | Visuals | Hero uses a CSS/HTML code + output card; `#mulai` uses a clean screenshot of the redesigned launcher window (`site/img/launcher.png`). |
@@ -75,13 +75,17 @@ site/
   index.html
   styles.css
   app.js
+  runner.js                       (lazy live runner UI)
+  runner-worker.js                (Pyodide worker, loaded only on demand)
+  examples.js                     (generated code/output translations)
   fonts/Incung-Regular.ttf        (or .woff2; copied from assets/incung)
   fonts/OFL.txt
   img/icon.png, favicon.ico, favicon.svg, apple-touch-icon.png,
       og.png, launcher.png
-  data/examples.js  (optional extracted code/output translations)
-  runtime/          (Phase 3 only: engine files for Pyodide)
+  engine/                         (generated at deploy: engine files for Pyodide)
 .github/workflows/pages.yml       (upload-pages-artifact + deploy-pages)
+tools/buat_data_situs.py
+tools/siapkan_engine.py
 tests/test_website.py
 ```
 
@@ -97,9 +101,10 @@ Workflow outline (`.github/workflows/pages.yml`):
   `workflow_dispatch`
 - permissions: `contents: read`, `pages: write`, `id-token: write`
 - environment: `github-pages`
-- steps: checkout, set up Python, `python tests/test_website.py`,
-  `actions/configure-pages`, `actions/upload-pages-artifact` with `path: site`,
-  `actions/deploy-pages`
+- steps: checkout, set up Python, regenerate the site data, check the committed
+  site is current, `python tests/test_website.py`, stage `site/engine` with
+  `python tools/siapkan_engine.py site/engine`, `actions/configure-pages`,
+  `actions/upload-pages-artifact` with `path: site`, `actions/deploy-pages`
 
 One-time setup **after preview approval**: enable Pages for
 `ffrizzyy/kerinci-lang` with source **GitHub Actions** (repo Settings → Pages,
@@ -238,27 +243,35 @@ checked for parity in tests.
   Mulai." (localized). Keyboard-accessible tabs (`role="tablist"`, arrow keys,
   Home/End); without JS, show all example panels stacked.
 
-**Phase 3 (optional) — live in-browser runner**
+**Phase 3 (implemented) — live in-browser runner**
+
+Implemented in `site/runner.js` + `site/runner-worker.js`. The spike ran the
+real engine under Pyodide 0.29.5 in a headless Chrome Web Worker; a cold load
+took about 10–19 seconds on the CDN, so the control is click-gated and the
+static examples remain the default.
 
 - A "Jalankan di peramban" button loads the real `kerincilang.py` in a Web
   Worker through Pyodide only on demand. No Python runtime on initial page
   load; show a short loading state and fall back to static examples if the CDN
   is blocked or the browser is unsupported.
 - Runtime files served from the site's own origin, generated at deploy time
-  from the repository (no hand copies): copy `kerincilang.py`,
-  `core/ids.json`, `dialects/*.json`, `dialects/*.md` (or verify loading
-  `krc.pyz` via zipimport) in the Pages workflow after `build.py`, so the
-  browser engine matches the repo version. A spike must confirm Pyodide can
-  import the engine before this phase is scheduled.
+  from the repository (no hand copies): `tools/siapkan_engine.py` copies
+  `kerincilang.py`, `core/__init__.py`, `core/ids.json`,
+  `dialects/__init__.py`, `dialects/loader.py`, and `dialects/*.json|md` to
+  `site/engine/` (gitignored) before `upload-pages-artifact`, so the browser
+  engine matches the repo version.
 - Editor: plain `<textarea>` monospace, `Ctrl+Enter`/`Cmd+Enter` to run,
   **Jalankan** primary button, **Bersihkan** link, sample picker.
 - Input (`tanyo()`): small "Masukan" textarea, one line per call, fed as
   stdin; no blocking dialogs.
 - Limits: terminate worker after 5 seconds (infinite loops), cap output
-  (for example 64 KB) with a truncation notice, show interpreter errors as-is.
+  at 64 KB with a truncation notice, show interpreter errors as-is. The worker
+  restarts automatically after a timeout.
 - Dialect picker (`Ikuti header` / `Siulak` / `Koto Payang` / `Rawang`)
   prepending/replacing the `# dialek:` header, same as `launcher.py`.
-- Privacy: no code leaves the browser; no analytics; no cookies.
+- Privacy: no code leaves the browser; Pyodide and the engine files are the
+  only network requests, and only after the visitor starts the runner. No
+  analytics; no cookies.
 
 ### 7.5 `#dialek` — Dialects
 
@@ -368,7 +381,7 @@ Icon link grid, one short label per item, no long descriptions:
 ## 10. Performance budget
 
 - Initial page: HTML + CSS + JS + font + images under ~250 KB transferred
-  (excluding optional Pyodide runtime). Font: 29 KB TTF or converted WOFF2
+  (excluding the click-gated Pyodide runtime). Font: 29 KB TTF or converted WOFF2
   (~7 KB) with `OFL.txt`; preload only if it is above the fold.
 - No external requests on initial load (fonts, scripts, styles, icons all
   local; links only).
@@ -403,8 +416,10 @@ Icon link grid, one short label per item, no long descriptions:
   `assets/incung/`; CSS defines the shared light/dark palette tokens; reduced
   motion CSS is present; `localStorage` keys are `kerincilang-theme` and
   `kerincilang-lang`.
-- JS syntax check when Node is available; optional Phase 3 runtime hash/version
-  checks if that folder exists.
+- JS syntax check when Node is available; runner UI/worker constants, the
+  pinned Pyodide version, the same-origin worker file list, the `site/engine/`
+  staging tool, and a smoke run of the staged engine are checked offline. The
+  network Pyodide pass stays a manual browser check.
 
 ### Manual browser pass (before publishing)
 
@@ -413,7 +428,9 @@ Icon link grid, one short label per item, no long descriptions:
 - Check EN/ID toggle (including browser-language default), light/dark toggle
   and persistence, mobile (~375px) and desktop, example tabs + copy + animated
   reveal + dialect comparison, keyboard navigation, reduced-motion emulation,
-  no console errors, all links, `og.png` renders.
+  no console errors, all links, `og.png` renders. For the live runner, check
+  cold load, run, stdin, forced dialect, error color, 5-second timeout and
+  restart, and the 64 KB cap.
 - Capture screenshots (EN/ID, light/dark, mobile) for approval **before**
   enabling Pages.
 
@@ -435,7 +452,7 @@ Icon link grid, one short label per item, no long descriptions:
    `.github/workflows/pages.yml`, update README/RELEASING/CHANGELOG, enable
    Pages (only with confirmation), verify
    `https://ffrizzyy.github.io/kerinci-lang/`, set repository Website field.
-3. **Phase 3 — Optional live runner**: Pyodide spike in a Web Worker; if load
-   size/time and engine compatibility are acceptable, add the lazy runner with
-   timeout/output caps/input textarea and static fallback. If the spike fails,
-   keep the static example tabs.
+3. **Phase 3 — Live runner (implemented)**: Pyodide 0.29.5 in a Web Worker;
+   the lazy runner uses a 5-second timeout, 64 KB output cap, stdin textarea,
+   forced-dialect picker, and static fallback, with the engine staged from the
+   repository at deploy time.

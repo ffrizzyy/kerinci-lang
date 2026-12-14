@@ -8,6 +8,7 @@ and that local links/assets resolve without network access. `build.py` runs it
 with the other offline suites.
 """
 import html
+import hashlib
 import json
 import os
 import pathlib
@@ -24,6 +25,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 
 from dialects import loader  # noqa: E402
+import siapkan_engine  # noqa: E402
 
 SITE = pathlib.Path(ROOT) / "site"
 INDEX = SITE / "index.html"
@@ -33,8 +35,8 @@ DIALECTS = ("siulak", "koto-payang", "rawang")
 SHOWN_EXAMPLES = ("contoh", "contoh-daftar", "contoh-peta", "contoh-teks")
 TONES = {"siulak": "gold", "koto-payang": "nila", "rawang": "moss"}
 LOCAL_FILES = (
-    "index.html", "styles.css", "app.js", "examples.js",
-    "fonts/Incung-Regular.ttf", "fonts/OFL.txt", "img/icon.png",
+    "index.html", "styles.css", "app.js", "runner.js", "runner-worker.js",
+    "examples.js", "fonts/Incung-Regular.ttf", "fonts/OFL.txt", "img/icon.png",
     "img/favicon.svg", "img/favicon.ico", "img/apple-touch-icon.png",
     "img/og.png", "img/launcher.png",
 )
@@ -221,7 +223,8 @@ def test_bilingual_parity():
     for en_attr, id_attr in (("data-en", "data-id"),
                              ("data-en-aria", "data-id-aria"),
                              ("data-en-alt", "data-id-alt"),
-                             ("data-en-href", "data-id-href")):
+                             ("data-en-href", "data-id-href"),
+                             ("data-en-placeholder", "data-id-placeholder")):
         ens = re.findall(en_attr + r'="([^"]*)"', text)
         ias = re.findall(id_attr + r'="([^"]*)"', text)
         check(len(ens) > 0 and len(ens) == len(ias),
@@ -294,7 +297,8 @@ def execute(code, name):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
         path = tmp / (name + ".krc")
-        path.write_text(code, encoding="utf-8", newline="\n")
+        with open(path, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(code)
         return run(pathlib.Path(ROOT) / "kerincilang.py", path, cwd=tmp)
 
 
@@ -356,6 +360,80 @@ def test_examples(data):
           "hero static output matches examples.js")
 
 
+def test_runner(data):
+    text = INDEX.read_text(encoding="utf-8")
+    for element_id in ("runner", "runner-start", "runner-app", "runner-run",
+                       "runner-code", "runner-out", "runner-stdin",
+                       "runner-dialect", "runner-sample", "runner-clear"):
+        check('id="%s"' % element_id in text, "runner has #" + element_id)
+    check('role="status"' in text and "runner-pill" in text,
+          "runner status is live")
+    check('id="runner-app" hidden' in text,
+          "runner editor starts hidden behind the launch button")
+    check('data-en-placeholder="Write KerinciLang code here"' in text and
+          'data-id-placeholder="Tulis kode KerinciLang di sini"' in text,
+          "runner editor placeholder is bilingual")
+    check('id="runner-code" spellcheck="false"' in text,
+          "runner editor disables spellcheck")
+    sample = re.search(r'<select id="runner-sample">(.*?)</select>', text, re.S)
+    check(sample is not None, "sample picker exists")
+    if sample:
+        for example_id in SHOWN_EXAMPLES:
+            check('value="%s"' % example_id in sample.group(1),
+                  "sample picker offers " + example_id)
+
+    js = (SITE / "runner.js").read_text(encoding="utf-8")
+    for token in ("RUN_TIMEOUT = 5000", "forceDialect", "runner-worker.js?v=",
+                  "kerincilang:language", "Ctrl+Enter", "aria-busy"):
+        check(token in js, "runner.js contains " + token)
+    check("fetch(" not in js and "XMLHttpRequest" not in js,
+          "runner.js makes no network requests")
+    worker = (SITE / "runner-worker.js").read_text(encoding="utf-8")
+    check(re.search(r'PYODIDE_VERSION = "0\.\d+\.\d+"', worker) is not None,
+          "Pyodide version is pinned")
+    for token in ("importScripts", "loadPyodide", "OUTPUT_LIMIT = 64 * 1024",
+                  "engineUrl", "krc_source", "krc_input", "kerincilang.main"):
+        check(token in worker, "runner-worker.js contains " + token)
+    check(worker.count("fetch(") == 1,
+          "worker fetches only the same-origin engine files")
+
+    listed = re.search(r"var FILES = \[(.*?)\];", worker, re.S)
+    worker_files = re.findall(r'"([^"]+)"', listed.group(1)) if listed else []
+    check(set(worker_files) == set(siapkan_engine.FILES),
+          "worker file list matches the staging tool", worker_files)
+    digest = hashlib.sha256()
+    for rel in siapkan_engine.FILES:
+        digest.update(rel.encode("utf-8") + b"\0")
+        digest.update((pathlib.Path(ROOT) / rel).read_bytes().replace(b"\r\n", b"\n"))
+    check(data.get("engine") == digest.hexdigest()[:16],
+          "examples.js cache-busts the exact engine bytes", data.get("engine"))
+
+    staged = BASE / "engine"
+    result = run(pathlib.Path(ROOT) / "tools" / "siapkan_engine.py", staged)
+    check(result.returncode == 0 and staged.is_dir(),
+          "engine staging runs", result.stderr[:300])
+    for rel in siapkan_engine.FILES:
+        source = pathlib.Path(ROOT) / rel
+        target = staged / rel
+        check(target.is_file() and source.read_bytes() == target.read_bytes(),
+              "staged engine matches " + rel)
+    sample_path = BASE / "runner-smoke.krc"
+    with open(sample_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write('# dialek: siulak\nnyetak "Hai"\n')
+    smoke = run(staged / "kerincilang.py", sample_path, cwd=BASE)
+    check(smoke.returncode == 0 and smoke.stdout == "Hai\n" and
+          not smoke.stderr.strip(),
+          "staged engine runs", (smoke.returncode, smoke.stdout, smoke.stderr))
+
+    workflow = (pathlib.Path(ROOT) / ".github" / "workflows" /
+                "pages.yml").read_text(encoding="utf-8")
+    check("python tools/siapkan_engine.py site/engine" in workflow,
+          "Pages workflow stages the engine")
+    check("path: site" in workflow, "Pages uploads the whole site directory")
+    ignore = (pathlib.Path(ROOT) / ".gitignore").read_text(encoding="utf-8")
+    check("site/engine/" in ignore, "staged engine files stay untracked")
+
+
 def test_links():
     text = INDEX.read_text(encoding="utf-8")
     urls = re.findall(r'\s(?:href|src)="([^"]+)"', text)
@@ -410,7 +488,9 @@ def test_css_and_js():
     css = (SITE / "styles.css").read_text(encoding="utf-8")
     for token in ("--paper:#F7F1E1", "--ink:#211E15", "--accent:#A8492A",
                   '[data-theme="dark"]', "prefers-reduced-motion:reduce",
-                  ".js .reveal", ".js .tabs", "html:not(.js)"):
+                  ".js .reveal", ".js .tabs", "html:not(.js)",
+                  "html:not(.js) .runner", ".runner-launch[hidden]",
+                  ".runner-grid", ".runner-out"):
         check(token in css, "CSS defines " + token)
     check("scroll-behavior:smooth" in css, "CSS enables smooth anchor scrolling")
     js = (SITE / "app.js").read_text(encoding="utf-8")
@@ -418,13 +498,13 @@ def test_css_and_js():
                   'STORAGE_THEME = "kerincilang-theme"',
                   'browserLang.indexOf("id") === 0',
                   "IntersectionObserver", "navigator.clipboard",
-                  "data-dialect"):
+                  "data-dialect", "data-en-placeholder"):
         check(token in js, "app.js contains " + token)
     node = shutil.which("node")
     if not node:
         print("SKIP node syntax check (node not installed)")
         return
-    for name in ("app.js", "examples.js"):
+    for name in ("app.js", "runner.js", "runner-worker.js", "examples.js"):
         result = subprocess.run([node, "--check", str(SITE / name)],
                                 capture_output=True, text=True)
         check(result.returncode == 0, "node --check site/" + name, result.stderr[:300])
@@ -458,6 +538,8 @@ def main():
     test_dialect_cards(data)
     print("== examples ==")
     test_examples(data)
+    print("== live runner ==")
+    test_runner(data)
     print("== links ==")
     test_links()
     print("== css and js ==")

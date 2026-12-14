@@ -46,7 +46,7 @@ flowchart LR
 
 ## Get started
 
-Visit **[ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/)** to read KerinciLang in English or Indonesian, compare the Siulak, Koto Payang, and Rawang versions of the examples, and download the app.
+Visit **[ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/)** to read KerinciLang in English or Indonesian, compare the Siulak, Koto Payang, and Rawang versions of the examples, run snippets in the browser (Python loads on demand), and download the app.
 
 New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it takes you from downloading the interpreter to running your first program, step by step.
 

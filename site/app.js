@@ -124,12 +124,21 @@
       var value = el.getAttribute("data-" + lang + "-href");
       if (value !== null) el.setAttribute("href", value);
     });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-en-placeholder][data-id-placeholder]"), function (el) {
+      var value = el.getAttribute("data-" + lang + "-placeholder");
+      if (value !== null) el.setAttribute("placeholder", value);
+    });
     langBtns.forEach(function (btn) {
       btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === lang ? "true" : "false");
     });
     updateThemeButton();
     updateCopyLabel();
     if (persist) writeStore(STORAGE_LANG, lang);
+    try {
+      html.dispatchEvent(new CustomEvent("kerincilang:language", {
+        detail: { lang: lang }, bubbles: true
+      }));
+    } catch (err) { /* very old browsers */ }
   }
 
   function escapeHtml(text) {

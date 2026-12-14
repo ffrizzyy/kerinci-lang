@@ -8,6 +8,7 @@ directory. The Koto Payang and Rawang versions come from `kerincilang.py
 terjemah`; nothing is typed by hand. `tests/test_website.py` checks the result.
 """
 import html
+import hashlib
 import json
 import os
 import pathlib
@@ -15,6 +16,8 @@ import re
 import subprocess
 import sys
 import tempfile
+
+from siapkan_engine import FILES as ENGINE_FILES
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -55,6 +58,14 @@ def _version():
     if not match:
         raise SystemExit("__version__ not found in kerincilang.py")
     return match.group(1)
+
+
+def _engine_digest():
+    digest = hashlib.sha256()
+    for rel in ENGINE_FILES:
+        digest.update(rel.encode("utf-8") + b"\0")
+        digest.update((ROOT / rel).read_bytes().replace(b"\r\n", b"\n"))
+    return digest.hexdigest()[:16]
 
 
 def _translate(source_path, target):
@@ -120,6 +131,12 @@ def _dialect_data():
     return result
 
 
+def _write(path, text):
+    # Path.write_text(newline=...) only exists on Python 3.10+.
+    with open(path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(text)
+
+
 def _update_html(data, snippets):
     path = SITE / "index.html"
     if not path.is_file():
@@ -133,7 +150,7 @@ def _update_html(data, snippets):
             raise SystemExit("missing marker for %s in site/index.html" % key)
         replacement = start + html.escape(value.rstrip("\n"), quote=False) + end
         text = pattern.sub(lambda _m: replacement, text, count=1)
-    path.write_text(text, encoding="utf-8", newline="\n")
+    _write(path, text)
 
 
 def main():
@@ -158,6 +175,7 @@ def main():
 
     data = {
         "version": version,
+        "engine": _engine_digest(),
         "hero": {"dialect": "siulak", "code": HERO_CODE, "output": hero_output},
         "dialects": _dialect_data(),
         "examples": examples,
@@ -166,7 +184,7 @@ def main():
           "window.KRC_EXAMPLES = "
           + json.dumps(data, ensure_ascii=False, indent=2)
           + ";\n")
-    (SITE / "examples.js").write_text(js, encoding="utf-8", newline="\n")
+    _write(SITE / "examples.js", js)
     _update_html(data, snippets)
     print("Wrote site/examples.js (%d bytes) and refreshed site/index.html"
           % len(js.encode("utf-8")))

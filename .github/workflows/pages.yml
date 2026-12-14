@@ -10,6 +10,7 @@ on:
       - "core/**"
       - "kerincilang.py"
       - "tools/buat_data_situs.py"
+      - "tools/siapkan_engine.py"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -39,6 +40,8 @@ jobs:
         run: git diff --exit-code -- site examples
       - name: Run the website acceptance suite
         run: python tests/test_website.py
+      - name: Stage the in-browser engine
+        run: python tools/siapkan_engine.py site/engine
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

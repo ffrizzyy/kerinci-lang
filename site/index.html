@@ -27,6 +27,7 @@
 <script>document.documentElement.classList.add("js");</script>
 <script src="examples.js" defer></script>
 <script src="app.js" defer></script>
+<script src="runner.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main"><span data-en="Skip to content" data-id="Lewati ke konten">Skip to content</span></a>
@@ -63,6 +64,7 @@
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
     <symbol id="i-windows" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></symbol>
   </defs>
 </svg>
 
@@ -478,6 +480,82 @@ icnirek
             </div>
           </div>
         </section>
+      </div>
+
+      <div class="runner" id="runner">
+        <div class="runner-launch" id="runner-launch">
+          <span class="runner-ic" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span>
+          <div class="runner-copy">
+            <strong data-en="Run in your browser" data-id="Jalankan di peramban">Run in your browser</strong>
+            <span data-en="Python loads once; code stays in this tab." data-id="Python dimuat sekali; kode tetap di tab ini.">Python loads once; code stays in this tab.</span>
+          </div>
+          <button class="btn primary" id="runner-start" type="button">
+            <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
+            <span data-en="Start" data-id="Mulai">Start</span>
+          </button>
+        </div>
+        <div class="runner-app" id="runner-app" hidden>
+          <div class="runner-bar">
+            <span class="runner-pill" role="status" aria-live="polite">
+              <span class="runner-dot" aria-hidden="true"></span>
+              <span id="runner-state">Ready</span>
+            </span>
+            <div class="runner-tools">
+              <label class="runner-select">
+                <span class="sr-only" data-en="Dialect" data-id="Dialek">Dialect</span>
+                <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>
+                <select id="runner-dialect">
+                  <option value="auto" data-en="Use header" data-id="Ikuti header">Use header</option>
+                  <option value="siulak">Siulak</option>
+                  <option value="koto-payang">Koto Payang</option>
+                  <option value="rawang">Rawang</option>
+                </select>
+              </label>
+              <label class="runner-select">
+                <span class="sr-only" data-en="Sample" data-id="Contoh">Sample</span>
+                <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg>
+                <select id="runner-sample">
+                  <option value="contoh" data-en="Basics" data-id="Dasar">Basics</option>
+                  <option value="contoh-daftar" data-en="Lists" data-id="Daftar">Lists</option>
+                  <option value="contoh-peta" data-en="Maps" data-id="Peta">Maps</option>
+                  <option value="contoh-teks" data-en="Text" data-id="Teks">Text</option>
+                  <option value="" data-en="Blank" data-id="Kosong">Blank</option>
+                </select>
+              </label>
+              <button class="runner-clear" id="runner-clear" type="button">
+                <svg class="i" aria-hidden="true"><use href="#i-x"/></svg>
+                <span data-en="Clear" data-id="Bersihkan">Clear</span>
+              </button>
+              <button class="btn primary runner-run" id="runner-run" type="button" disabled>
+                <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
+                <span data-en="Run" data-id="Jalankan">Run</span>
+              </button>
+            </div>
+          </div>
+          <div class="runner-grid">
+            <div class="runner-pane">
+              <label class="runner-pane-head" for="runner-code">
+                <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
+                <span data-en="Code" data-id="Kode">Code</span>
+              </label>
+              <textarea class="runner-code" id="runner-code" spellcheck="false" autocapitalize="off" autocomplete="off" data-en-placeholder="Write KerinciLang code here" data-id-placeholder="Tulis kode KerinciLang di sini" placeholder="Write KerinciLang code here"></textarea>
+            </div>
+            <div class="runner-pane runner-out-pane">
+              <div class="runner-pane-head">
+                <svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>
+                <span data-en="Output" data-id="Hasil">Output</span>
+              </div>
+              <pre class="runner-out" id="runner-out" aria-live="polite" aria-busy="false"></pre>
+            </div>
+          </div>
+          <div class="runner-foot">
+            <details class="runner-input">
+              <summary><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Input for tanyo()" data-id="Masukan untuk tanyo()">Input for tanyo()</span></summary>
+              <textarea id="runner-stdin" rows="2" spellcheck="false" data-en-aria="Input for tanyo()" data-id-aria="Masukan untuk tanyo()" aria-label="Input for tanyo()" data-en-placeholder="One answer per line" data-id-placeholder="Satu jawaban per baris" placeholder="One answer per line"></textarea>
+            </details>
+            <p class="runner-privacy"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-en="Code stays in this tab." data-id="Kode tetap di tab ini.">Code stays in this tab.</span></p>
+          </div>
+        </div>
       </div>
 
       <p class="hint"><span data-en="Want to run your own program? Download the app in" data-id="Ingin menjalankan program sendiri? Unduh aplikasinya di">Want to run your own program? Download the app in</span> <a href="#mulai" data-en="Get started" data-id="Mulai">Get started</a>.</p>

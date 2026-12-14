@@ -158,8 +158,10 @@ do not move the tag: publish a patch release.
 The `pages` workflow publishes `site/` to
 [ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/) on
 every push to `main` that changes the site, its examples, or its dialect data.
-After a release push, confirm that the run is green and that the rendered
-version pill and starter-pack filename show the new version.
+It stages the live-runner engine with `tools/siapkan_engine.py site/engine`
+before upload, so `site/engine/` stays generated and untracked. After a release
+push, confirm that the run is green and that the rendered version pill and
+starter-pack filename show the new version.
 
 ## Changing the release scope
 

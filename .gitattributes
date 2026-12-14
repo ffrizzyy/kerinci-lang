@@ -21,6 +21,12 @@ dialects/*.json text eol=lf
 dialects/*.md text eol=lf
 dialects/src/*.csv text eol=lf
 
+# The website is regenerated and compared byte for byte. Keep its text assets
+# LF so a Windows checkout and a Linux deploy build agree.
+site/*.html text eol=lf
+site/*.css text eol=lf
+site/*.js text eol=lf
+
 # The shell launchers must stay LF so macOS and Linux can run them; the
 # Windows batch file is checked out with CRLF for cmd.exe.
 mulai.sh text eol=lf
