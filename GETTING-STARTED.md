@@ -75,7 +75,7 @@ That program uses `barang` (variables), `guno` (functions), `kalu` / `lain` (dec
 
 ## 5. Try the interactive prompt (REPL)
 
-In the window, pressing **Jalankan** runs the top box as a program; a program that calls `tanyo()` opens a small dialog to type the answer. For the line-by-line prompt, run `python3 launcher.py --terminal` and choose option `2`, or with `krc.pyz` directly:
+In the window, pressing **Jalankan** runs the top box as a program; a program that calls `tanyo()` opens a small dialog to type the answer. **Mode gelap** switches the window between the light parchment theme and a dark theme, and **Tutorial** opens the guide. For the line-by-line prompt, run `python3 launcher.py --terminal` and choose option `2`, or with `krc.pyz` directly:
 
 ```bash
 python3 krc.pyz

@@ -18,6 +18,8 @@ DATA = [
 ]
 DATA += [(str(path), "dialects") for path in sorted(Path("dialects").glob("*.json"))]
 DATA += [(str(path), "dialects") for path in sorted(Path("dialects").glob("*.md"))]
+DATA += [(str(path), "assets/incung") for path in sorted(Path("assets/incung").glob("*"))
+         if path.is_file()]
 
 a = Analysis(
     ["launcher.py"],

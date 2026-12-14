@@ -70,11 +70,17 @@ the generated files. To publish it, package it with `vsce`.
 
 `launcher.py` is the non-terminal front end. Its default is a Tkinter window:
 a code editor, **Jalankan** (F5), a **Hasil** output pane, open/save, an
-examples menu, a dialect picker that prepends the `# dialek:` header, and a
-Tutorial button (`tutorial/id/README.md` if present, otherwise the GitHub URL).
-`tanyo()` in the window opens an input dialog. The interpreter runs in-process
-(it is imported from the checkout, from `krc.pyz` via zipimport, or from the
-PyInstaller bundle), so running a program does not start a second Python.
+examples menu, a dialect picker that prepends the `# dialek:` header, a
+**Mode gelap** theme toggle, and a Tutorial button (`tutorial/id/README.md` if
+present, otherwise the GitHub URL). The window follows the sibling Incung
+projects' visual language: a parchment/paper palette with ink borders, serif
+headings, terracotta primary actions, gold and nila offset card shadows, and
+the Incung `nya` mark drawn from `assets/incung/Incung-Regular.ttf` (SIL OFL
+1.1, with `OFL.txt` and `icon.png` alongside). The font is registered privately
+for the process, with a serif fallback. `tanyo()` in the window opens an input
+dialog. The interpreter runs in-process (it is imported from the checkout, from
+`krc.pyz` via zipimport, or from the PyInstaller bundle), so running a program
+does not start a second Python.
 
 When tkinter or a display is missing, input is piped, or `--terminal` is
 passed, the text menu takes over: run a program, open the REPL, open the
@@ -86,12 +92,13 @@ console-free window on double-click when tkinter is present), `Mulai.command`
 Indonesian and open the download page.
 
 `tools/buat_paket_mulai.py` (run by `build.py`) packs `dist/kerinci-mulai-<version>.zip`
-with `krc.pyz`, the launcher, the wrappers, `BACA-SAYA.txt`, `halo.krc`, the
-examples, and the baseline tutorial (`tutorial/*.md` and `tutorial/id/*.md`; the
-generated per-dialect trees stay in the repository). `KerinciLang.spec` builds
-the same menu as a standalone app with Python bundled for users who do not want
-to install Python at all; `.github/workflows/standalone.yml` runs that build on
-Windows, macOS, and Linux and attaches the results to tagged releases.
+with `krc.pyz`, the launcher, the wrappers, `BACA-SAYA.txt`, `assets/incung/`
+(font, licence, icon), `halo.krc`, the examples, and the baseline tutorial
+(`tutorial/*.md` and `tutorial/id/*.md`; the generated per-dialect trees stay
+in the repository). `KerinciLang.spec` builds the same window as a standalone
+app with Python bundled for users who do not want to install Python at all;
+`.github/workflows/standalone.yml` runs that build on Windows, macOS, and Linux
+and attaches the results to tagged releases.
 
 ## Documentation set
 

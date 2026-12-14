@@ -4,7 +4,8 @@ Cara paling mudah (Windows):
   1. Klik dua kali pada Mulai.bat.
   2. Jendela KerinciLang terbuka. Tulis program di kotak atas.
   3. Tekan F5 atau tombol "Jalankan"; hasilnya muncul di kotak "Hasil".
-  Tombol lain: Buka, Simpan, Contoh, Tutorial, dan pilihan Dialek.
+  Tombol lain: Buka, Simpan, Contoh, pilihan Dialek, Mode gelap (ganti
+  tampilan terang/gelap), dan Tutorial.
 
 macOS: klik dua kali Mulai.command.
 Linux: jalankan ./mulai.sh
@@ -18,7 +19,8 @@ Kalau muncul pesan bahwa Python belum ada:
 
 Isi paket:
   krc.pyz          mesin KerinciLang
-  launcher.py      jendela dan menu sederhana
+  launcher.py      jendela dan menu teks
+  assets/incung/   font Incung (SIL OFL 1.1), lisensi, dan ikon jendela
   halo.krc         program pertama
   examples/        contoh program lain
   tutorial/        pelajaran (English) dan tutorial/id/ (Indonesia)

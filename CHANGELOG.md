@@ -18,6 +18,12 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
   status.
 - The `teks` parameter in the errors lesson and answer is now `masukan`, so
   Rawang's `teks` type word does not collide with a user name.
+- The launcher window shares the sibling Incung projects' look: warm
+  parchment/ink/terracotta palette, serif headings, ink-bordered cards with
+  gold and nila offset shadows, a **Mode gelap** toggle, styled dropdowns,
+  status pills, an Incung brand mark and empty-state watermark. The Incung
+  font (SIL OFL 1.1, from `font-incung`), its licence, and the window icon
+  live in `assets/incung/` and ship in the starter pack and standalone apps.
 
 **Added**
 - `dialects/rawang.json` and `dialects/rawang.md`: Rawang is `approved`,

@@ -22,3 +22,8 @@ dialects/src/*.csv text eol=lf
 mulai.sh text eol=lf
 Mulai.command text eol=lf
 Mulai.bat text eol=crlf
+
+# Incung font assets: the font and the icon are binary; the licence stays LF.
+assets/incung/Incung-Regular.ttf binary
+assets/incung/icon.png binary
+assets/incung/OFL.txt text eol=lf

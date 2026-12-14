@@ -33,6 +33,12 @@ SIMPLE_ITEMS = (
     "BACA-SAYA.txt",
 )
 
+ASSET_ITEMS = (
+    "assets/incung/Incung-Regular.ttf",
+    "assets/incung/OFL.txt",
+    "assets/incung/icon.png",
+)
+
 EXECUTABLE_ITEMS = ("Mulai.command", "mulai.sh")
 
 
@@ -40,6 +46,8 @@ def collect(root):
     """(pack name, source path) pairs, in archive order."""
     items = []
     for name in SIMPLE_ITEMS:
+        items.append((name, root / name))
+    for name in ASSET_ITEMS:
         items.append((name, root / name))
     items.append(("halo.krc", None))
     for example in sorted((root / "examples").glob("*.krc")):

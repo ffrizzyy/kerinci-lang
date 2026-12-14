@@ -101,6 +101,44 @@ def test_launcher_module():
           "_with_dialect leaves the code alone unless a dialect was chosen", repr(code))
 
 
+def test_launcher_assets():
+    sys.path.insert(0, ROOT)
+    import launcher
+
+    check(launcher.BRAND_GLYPH == "\ue02d",
+          "the brand mark is the Incung nya glyph", repr(launcher.BRAND_GLYPH))
+    font = launcher._asset(launcher.FONT_RELATIVE)
+    check(font.is_file() and font.stat().st_size > 10000,
+          "the bundled Incung font is found", str(font))
+    expected = pathlib.Path(ROOT, "assets", "incung", "Incung-Regular.ttf")
+    check(font.resolve() == expected.resolve() and font.read_bytes() == expected.read_bytes(),
+          "the Incung font is the repository copy")
+    licence = launcher._asset("assets/incung/OFL.txt")
+    check(licence.is_file() and "SIL Open Font License" in licence.read_text(encoding="utf-8"),
+          "the Incung font ships with its OFL licence", str(licence))
+    icon = launcher._asset(launcher.ICON_RELATIVE)
+    check(icon.is_file() and icon.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n",
+          "the launcher icon is a bundled PNG", str(icon))
+    check(isinstance(launcher._load_incung_font(), bool),
+          "_load_incung_font reports a bool")
+
+    fake = BASE / "meipass"
+    marker = fake / "assets" / "incung" / "marker.txt"
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text("ok", encoding="utf-8")
+    old = getattr(sys, "_MEIPASS", None)
+    sys._MEIPASS = str(fake)
+    try:
+        found = launcher._asset("assets/incung/marker.txt")
+        check(found.resolve() == marker.resolve(),
+              "_asset falls back to sys._MEIPASS for frozen builds", str(found))
+    finally:
+        if old is None:
+            del sys._MEIPASS
+        else:
+            sys._MEIPASS = old
+
+
 def test_launcher_menu():
     result = subprocess.run([sys.executable, LAUNCHER], cwd=ROOT, input="0\n\n",
                             capture_output=True, text=True, encoding="utf-8",
@@ -150,6 +188,8 @@ def test_pack_contents(pack):
         names = archive.namelist()
         required = ("krc.pyz", "launcher.py", "Mulai.bat", "Mulai.command",
                     "mulai.sh", "BACA-SAYA.txt", "halo.krc",
+                    "assets/incung/Incung-Regular.ttf", "assets/incung/OFL.txt",
+                    "assets/incung/icon.png",
                     "examples/contoh.krc", "examples/perkakas.krc",
                     "tutorial/README.md", "tutorial/01-hello-world.md",
                     "tutorial/id/README.md", "tutorial/id/01-halo-dunia.md")
@@ -236,6 +276,7 @@ def test_wrapper_sources():
 def main():
     test_launcher_flags()
     test_launcher_module()
+    test_launcher_assets()
     test_launcher_menu()
     test_wrapper_sources()
     pack = build_pack()
