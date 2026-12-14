@@ -47,6 +47,13 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
   `KerinciLang` apps for Windows, macOS, and Linux built with PyInstaller
   (Python bundled), attached to tagged releases together with the starter
   pack.
+- `site/`: a bilingual static website at
+  [ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/)
+  with the launcher screenshot, dialect cards, downloads, and a code viewer
+  that switches between the Siulak, Koto Payang, and Rawang versions of four
+  examples. `tools/buat_data_situs.py` generates the data from the real
+  interpreter, `tests/test_website.py` verifies every shown output, and
+  `.github/workflows/pages.yml` publishes the site.
 - `README.md` and `GETTING-STARTED.md` now lead with the double-click paths
   (standalone app, starter pack) before `krc.pyz` and the source checkout; the
   `pyproject.toml` description names Rawang.

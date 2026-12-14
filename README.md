@@ -2,6 +2,7 @@
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![tests](https://github.com/ffrizzyy/kerinci-lang/actions/workflows/tests.yml/badge.svg)](https://github.com/ffrizzyy/kerinci-lang/actions/workflows/tests.yml)
+[![website](https://img.shields.io/badge/website-ffrizzyy.github.io%2Fkerinci--lang-A8492A)](https://ffrizzyy.github.io/kerinci-lang/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 **A programming language with words from the Kerinci language, written in several dialects, built to help preserve and promote it.**
@@ -44,6 +45,8 @@ flowchart LR
 ```
 
 ## Get started
+
+Visit **[ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/)** to read KerinciLang in English or Indonesian, compare the Siulak, Koto Payang, and Rawang versions of the examples, and download the app.
 
 New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it takes you from downloading the interpreter to running your first program, step by step.
 

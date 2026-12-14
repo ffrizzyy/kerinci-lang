@@ -39,6 +39,7 @@ python3 tools/buat_glosarium.py
 python3 make_highlight.py
 python3 tools/sinkron_tutorial.py --semua-dialek
 python3 tools/sinkron_tutorial.py --bangun siulak
+python3 tools/buat_data_situs.py
 git diff --exit-code
 ```
 
@@ -53,10 +54,10 @@ python3 tools/cek_dialek.py --semua
 python3 -m compileall -q .
 ```
 
-`build.py` runs every offline suite, includes `tests/test_docs_release.py`,
-skips the network-dependent wheel smoke with one line, rebuilds `dist/krc.pyz`,
-and packs `dist/kerinci-mulai-<version>.zip`. `cek_dialek --semua` must exit 0.
-Repeat this step after any fix.
+`build.py` runs every offline suite, includes `tests/test_docs_release.py` and
+`tests/test_website.py`, skips the network-dependent wheel smoke with one line,
+rebuilds `dist/krc.pyz`, and packs `dist/kerinci-mulai-<version>.zip`.
+`cek_dialek --semua` must exit 0. Repeat this step after any fix.
 
 ## 5. Run the wheel smoke
 
@@ -153,6 +154,12 @@ krc program-koto-payang.krc
 
 Then confirm the release page shows the asset and the notes. If a check fails,
 do not move the tag: publish a patch release.
+
+The `pages` workflow publishes `site/` to
+[ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/) on
+every push to `main` that changes the site, its examples, or its dialect data.
+After a release push, confirm that the run is green and that the rendered
+version pill and starter-pack filename show the new version.
 
 ## Changing the release scope
 

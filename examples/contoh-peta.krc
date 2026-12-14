@@ -23,9 +23,9 @@ kalu isi(siswa, "Sari") { nyetak "Sari ada" }
 kalu idak isi(siswa, "Andi") { nyetak "Andi tidak ada" }
 
 # mengubah tipe
-barang teks = "42"
-nyetak mecem(teks)
-barang angka = bilangan(teks)
+barang teks_angka = "42"
+nyetak mecem(teks_angka)
+barang angka = bilangan(teks_angka)
 nyetak mecem(angka)
 nyetak angka + 8
 nyetak pecahan("2.5") * 2

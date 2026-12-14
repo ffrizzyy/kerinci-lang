@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KerinciLang — a programming language in Kerinci words</title>
+<meta id="meta-desc" name="description" content="A programming language with words from the Kerinci language, written in Siulak, Koto Payang, and Rawang. Download the app, read the tutorial, and try verified examples.">
+<meta name="color-scheme" content="light dark">
+<meta id="theme-meta" name="theme-color" content="#F7F1E1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ffrizzyy.github.io/kerinci-lang/">
+<meta property="og:title" content="KerinciLang — a programming language in Kerinci words">
+<meta property="og:description" content="A programming language with words from the Kerinci language, written in Siulak, Koto Payang, and Rawang.">
+<meta property="og:image" content="https://ffrizzyy.github.io/kerinci-lang/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KerinciLang — a programming language in Kerinci words">
+<meta name="twitter:description" content="A programming language with words from the Kerinci language, written in Siulak, Koto Payang, and Rawang.">
+<meta name="twitter:image" content="https://ffrizzyy.github.io/kerinci-lang/img/og.png">
+<link rel="canonical" href="https://ffrizzyy.github.io/kerinci-lang/">
+<link rel="icon" href="img/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/Incung-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js");</script>
+<script src="examples.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-en="Skip to content" data-id="Lewati ke konten">Skip to content</span></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20 7 4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18"/><path d="M12 3a14 14 0 0 0 0 18"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5"/><path d="M12 19h8"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77 5.44 5.44 0 0 0 3.5 8.55c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2l2.3 6.7L21 11l-6.7 2.3L12 20l-2.3-6.7L3 11l6.7-2.3z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M10 14L20 4"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/><path d="M13.5 4l-3 16"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h14"/></symbol>
+    <symbol id="i-variable" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9l8 6M16 9l-8 6"/></symbol>
+    <symbol id="i-braces" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9"/><path d="M18 10.5c0 4-6 3-11 6"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/></symbol>
+    <symbol id="i-package" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-scales" viewBox="0 0 24 24"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/><path d="M8 21h8"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  </defs>
+</svg>
+
+<div class="floaties" aria-hidden="true">
+  <span class="f" style="top:10%;left:70%;--r:-10deg;--d:17s;--dx:26px;--dy:-34px">&#xe02d;</span>
+  <span class="f" style="top:46%;left:3%;--r:6deg;--d:19s;--dx:-20px;--dy:-26px">&#xe010;</span>
+  <span class="f" style="top:72%;left:80%;--r:-5deg;--d:15s;--dx:18px;--dy:-38px">&#xe040;</span>
+  <span class="f" style="top:24%;left:12%;--r:9deg;--d:21s;--dx:28px;--dy:-22px">&#xe020;</span>
+  <span class="f" style="top:90%;left:42%;--r:-7deg;--d:18s;--dx:-22px;--dy:-28px">&#xe02d;</span>
+</div>
+
+<header id="top">
+  <div class="headin wrap">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true">&#xe02d;</span>
+      <b>KerinciLang</b>
+      <span class="vtag">v0.6.2</span>
+    </a>
+    <nav class="nav" aria-label="Page sections" data-en-aria="Page sections" data-id-aria="Bagian halaman">
+      <a href="#coba"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Try it" data-id="Coba">Try it</span></a>
+      <a href="#dialek"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="Dialects" data-id="Dialek">Dialects</span></a>
+      <a href="#mulai"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Get started" data-id="Mulai">Get started</span></a>
+      <a href="#belajar"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Learn" data-id="Belajar">Learn</span></a>
+    </nav>
+    <div class="hactions">
+      <div class="langseg" role="group" aria-label="Language" data-en-aria="Language" data-id-aria="Bahasa">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
+      </div>
+      <button class="ibtn theme-btn" id="theme-btn" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+        <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <a class="ibtn" href="https://github.com/ffrizzyy/kerinci-lang" aria-label="KerinciLang on GitHub" title="GitHub" rel="noopener" target="_blank">
+        <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <h1>KerinciLang</h1>
+      <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
+      <p class="lede" data-en="A programming language with words from the Kerinci language, built to help preserve and promote it." data-id="Bahasa pemrograman dengan kata-kata bahasa Kerinci, dibuat untuk membantu melestarikan dan mempromosikannya.">A programming language with words from the Kerinci language, built to help preserve and promote it.</p>
+      <div class="facts">
+        <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg>MIT</span>
+        <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Python 3.9+</span>
+        <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="3 dialects" data-id="3 dialek">3 dialects</span></span>
+      </div>
+      <div class="cta-row">
+        <a class="btn primary" href="#coba"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span data-en="Try it" data-id="Coba">Try it</span></a>
+        <a class="btn secondary" href="#mulai"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Get started" data-id="Mulai">Get started</span></a>
+        <a class="btn icon" href="https://github.com/ffrizzyy/kerinci-lang" aria-label="KerinciLang on GitHub" data-en-aria="KerinciLang on GitHub" data-id-aria="KerinciLang di GitHub" rel="noopener" target="_blank"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-label="Example program and output" data-en-aria="Example program and output" data-id-aria="Contoh program dan hasilnya">
+      <div class="editor-card">
+        <div class="editor-top">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="file-tag">sapa.krc</span>
+          <span class="dbadge tone-gold" id="hero-badge">Siulak</span>
+        </div>
+        <pre class="code hero-code"><code id="hero-code"><!-- data:hero:code:start --># dialek: siulak
+barang buah = ["pisang", "apel", "jeruk"]
+untuk b alem buah {
+    nyetak "Halo, " + b
+}<!-- data:hero:code:end --></code></pre>
+      </div>
+      <div class="output-card">
+        <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span><span class="status-dot" aria-hidden="true"></span></div>
+        <pre class="output" id="hero-out"><!-- data:hero:output:start -->Halo, pisang
+Halo, apel
+Halo, jeruk<!-- data:hero:output:end --></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="kata">
+    <div class="head">
+      <span class="ico-badge tone-gold" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+      <h2 data-en="Reads like Kerinci" data-id="Terbaca seperti Kerinci">Reads like Kerinci</h2>
+      <a class="ghost-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-en-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-id-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/glosarium.md" target="_blank" rel="noopener">
+        <svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Glossary" data-id="Glosarium">Glossary</span>
+      </a>
+    </div>
+    <div class="word-grid">
+      <article class="word-card">
+        <span class="word-ic tone-gold" aria-hidden="true"><svg><use href="#i-variable"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.var">barang</span><span class="meaning" data-en="variable" data-id="variabel">variable</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-nila" aria-hidden="true"><svg><use href="#i-braces"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.func">artikah</span><span class="meaning" data-en="function" data-id="fungsi">function</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-coral" aria-hidden="true"><svg><use href="#i-branch"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.if">kalu</span><span class="meaning" data-en="if" data-id="jika">if</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-moss" aria-hidden="true"><svg><use href="#i-loop"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.while">selamo</span><span class="meaning" data-en="while" data-id="selama">while</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-gold" aria-hidden="true"><svg><use href="#i-print"/></svg></span>
+        <div class="word-body"><span class="word" data-word-ids="kw.print">nyetak</span><span class="meaning" data-en="print" data-id="cetak">print</span></div>
+      </article>
+      <article class="word-card">
+        <span class="word-ic tone-coral" aria-hidden="true"><svg><use href="#i-shield"/></svg></span>
+        <div class="word-body"><span class="word word-pair" data-word-ids="kw.try kw.catch">nyubo · nangkap</span><span class="meaning" data-en="try / catch" data-id="coba / tangkap">try / catch</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="coba">
+    <div class="head">
+      <span class="ico-badge tone-coral" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+      <h2 data-en="Try it" data-id="Coba">Try it</h2>
+    </div>
+    <div class="viewer">
+      <div class="tabs" role="tablist" aria-label="Examples" data-en-aria="Examples" data-id-aria="Contoh">
+        <button class="tab" type="button" role="tab" id="tab-contoh" aria-controls="panel-contoh" aria-selected="true" tabindex="0" data-example="contoh">
+          <svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span data-en="Basics" data-id="Dasar">Basics</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-contoh-daftar" aria-controls="panel-contoh-daftar" aria-selected="false" tabindex="-1" data-example="contoh-daftar">
+          <svg class="i" aria-hidden="true"><use href="#i-list"/></svg><span data-en="Lists" data-id="Daftar">Lists</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-contoh-peta" aria-controls="panel-contoh-peta" aria-selected="false" tabindex="-1" data-example="contoh-peta">
+          <svg class="i" aria-hidden="true"><use href="#i-map"/></svg><span data-en="Maps" data-id="Peta">Maps</span>
+        </button>
+        <button class="tab" type="button" role="tab" id="tab-contoh-teks" aria-controls="panel-contoh-teks" aria-selected="false" tabindex="-1" data-example="contoh-teks">
+          <svg class="i" aria-hidden="true"><use href="#i-text"/></svg><span data-en="Text" data-id="Teks">Text</span>
+        </button>
+      </div>
+
+      <div class="viewer-bar">
+        <div class="dialect-seg" role="group" aria-label="Dialect" data-en-aria="Dialect" data-id-aria="Dialek">
+          <button type="button" data-dialect="siulak" aria-pressed="true">Siulak</button>
+          <button type="button" data-dialect="koto-payang" aria-pressed="false">Koto Payang</button>
+          <button type="button" data-dialect="rawang" aria-pressed="false">Rawang</button>
+        </div>
+        <div class="bar-right">
+          <code class="file-chip" id="file-chip">contoh.krc</code>
+          <button class="copy-btn" id="copy-btn" type="button">
+            <svg class="i i-copy" aria-hidden="true"><use href="#i-copy"/></svg>
+            <svg class="i i-check" aria-hidden="true"><use href="#i-check"/></svg>
+            <span id="copy-label" data-en="Copy" data-id="Salin">Copy</span>
+          </button>
+          <a class="ibtn small" id="source-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/examples/contoh.krc" aria-label="Source on GitHub" data-en-aria="Source on GitHub" data-id-aria="Sumber di GitHub" target="_blank" rel="noopener">
+            <svg class="i" aria-hidden="true"><use href="#i-code"/></svg>
+          </a>
+          <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <div class="panels">
+        <section class="example-panel is-active" id="panel-contoh" role="tabpanel" aria-labelledby="tab-contoh" tabindex="0" data-example="contoh">
+          <div class="panes">
+            <div class="pane code-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
+              <pre class="code"><code id="code-contoh"><!-- data:contoh:code:start --># dialek: siulak
+# contoh.krc: program contoh KerinciLang
+barang umur = 20
+tetap sapaan = "Halo, "
+
+artikah sapa(nama) {
+    kalu umur lebih_gedang_dari_pado 17 {
+        nyetak sapaan + nama
+    } lain {
+        nyetak "Hai"
+    }
+}
+sapa("Budi")
+
+artikah fakt(n) {
+    kalu n kurang_samo 1 { balikkah 1 }
+    balikkah n * fakt(n - 1)
+}
+nyetak fakt(5)
+
+# perulangan dengan teruskah dan menti
+barang i = 0
+selamo i lebih_kecik_dari_pado 10 {
+    i = i + 1
+    kalu i == 3 { teruskah }
+    kalu i == 6 { menti }
+    nyetak i
+}
+
+barang nilai = 70
+kalu nilai &gt;= 80 {
+    nyetak "Bagus"
+} lain kalu nilai &gt;= 60 {
+    nyetak "Cukup"
+} lain {
+    nyetak "Ulang"
+}
+
+nyetak idak (1 &gt; 2) ngan betul
+nyetak kosong<!-- data:contoh:code:end --></code></pre>
+            </div>
+            <div class="pane out-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
+              <pre class="output" id="out-contoh"><!-- data:contoh:output:start -->Halo, Budi
+120
+1
+2
+4
+5
+Cukup
+betul
+kosong<!-- data:contoh:output:end --></pre>
+            </div>
+          </div>
+        </section>
+        <section class="example-panel" id="panel-contoh-daftar" role="tabpanel" aria-labelledby="tab-contoh-daftar" tabindex="0" data-example="contoh-daftar">
+          <div class="panes">
+            <div class="pane code-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
+              <pre class="code"><code id="code-contoh-daftar"><!-- data:contoh-daftar:code:start --># dialek: siulak
+# contoh-daftar.krc: daftar, indeks, dan perulangan untuk
+
+barang nilai = [80, 65, 90, 55, 75]
+nyetak "Jumlah nilai: " + panjang(nilai)
+
+# menjumlah semua nilai
+barang total = 0
+untuk n alem nilai {
+    total = total + n
+}
+nyetak "Total: " + total
+nyetak "Rata-rata: " + bagi(total, panjang(nilai))
+
+# mencari nilai terbesar
+barang terbesar = nilai[0]
+untuk n alem nilai {
+    kalu n lebih_gedang_dari_pado terbesar { terbesar = n }
+}
+nyetak "Terbesar: " + terbesar
+
+# memakai indeks
+untuk i alem jarak(panjang(nilai)) {
+    kalu nilai[i] lebih_kecik_dari_pado 60 {
+        nyetak "Nilai ke-" + i + " tidak lulus: " + nilai[i]
+    }
+}
+
+# membangun daftar baru
+artikah ganda(xs) {
+    barang hasil = []
+    untuk x alem xs { hasil = hasil + [kali(x, 2)] }
+    balikkah hasil
+}
+nyetak ganda([1, 2, 3])
+
+# mengubah elemen
+nilai[3] = 60
+nyetak nilai
+
+# menghitung mundur
+untuk i alem jarak(5) {
+    nyetak 5 - i
+}
+
+# menambah, mengurutkan, membalik, dan mencari
+barang buah = ["pisang", "apel", "jeruk"]
+nambahkah(buah, "mangga")
+nyetak buah
+nyetak terurut(buah)        # daftar baru; buah tidak berubah
+nyetak tibalik(buah)
+nyetak isi(buah, "apel")
+nyetak isi("halo", "al")
+nyetak jarak(1, 10, 3)<!-- data:contoh-daftar:code:end --></code></pre>
+            </div>
+            <div class="pane out-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
+              <pre class="output" id="out-contoh-daftar"><!-- data:contoh-daftar:output:start -->Jumlah nilai: 5
+Total: 365
+Rata-rata: 73
+Terbesar: 90
+Nilai ke-3 tidak lulus: 55
+[2, 4, 6]
+[80, 65, 90, 60, 75]
+5
+4
+3
+2
+1
+["pisang", "apel", "jeruk", "mangga"]
+["apel", "jeruk", "mangga", "pisang"]
+["mangga", "jeruk", "apel", "pisang"]
+betul
+betul
+[1, 4, 7]<!-- data:contoh-daftar:output:end --></pre>
+            </div>
+          </div>
+        </section>
+        <section class="example-panel" id="panel-contoh-peta" role="tabpanel" aria-labelledby="tab-contoh-peta" tabindex="0" data-example="contoh-peta">
+          <div class="panes">
+            <div class="pane code-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
+              <pre class="code"><code id="code-contoh-peta"><!-- data:contoh-peta:code:start --># dialek: siulak
+# contoh-peta.krc: peta, cocokkah, dan mengubah tipe
+
+barang siswa = {"Budi": 80, "Sari": 92, "Dewi": 65}
+
+artikah huruf(nilai) {
+    barang kelas = bilangan(bagi(nilai, 10))
+    cocokkah kelas {
+        kalu 10, 9 { balikkah "A" }
+        kalu 8 { balikkah "B" }
+        kalu 7 { balikkah "C" }
+        lain { balikkah "D" }
+    }
+}
+
+siswa["Rudi"] = 58
+untuk nama alem siswa {
+    nyetak nama + ": " + siswa[nama] + " (" + huruf(siswa[nama]) + ")"
+}
+nyetak "Jumlah siswa: " + panjang(siswa)
+
+kalu isi(siswa, "Sari") { nyetak "Sari ada" }
+kalu idak isi(siswa, "Andi") { nyetak "Andi tidak ada" }
+
+# mengubah tipe
+barang teks_angka = "42"
+nyetak mecem(teks_angka)
+barang angka = bilangan(teks_angka)
+nyetak mecem(angka)
+nyetak angka + 8
+nyetak pecahan("2.5") * 2
+
+# cocokkah dengan beberapa nilai
+barang hari = "minggu"
+cocokkah hari {
+    kalu "sabtu", "minggu" { nyetak "libur" }
+    lain { nyetak "kerja" }
+}
+
+# peta di dalam peta, daftar di dalam peta
+barang murid = {"nama": "Budi", "nilai": [80, 90], "alamat": {"kota": "Sungai Penuh"}}
+nambahkah(murid["nilai"], 100)
+nyetak murid
+nyetak murid["alamat"]["kota"]<!-- data:contoh-peta:code:end --></code></pre>
+            </div>
+            <div class="pane out-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
+              <pre class="output" id="out-contoh-peta"><!-- data:contoh-peta:output:start -->Budi: 80 (B)
+Sari: 92 (A)
+Dewi: 65 (D)
+Rudi: 58 (D)
+Jumlah siswa: 4
+Sari ada
+Andi tidak ada
+kato
+bilangan
+50
+5.0
+libur
+{"nama": "Budi", "nilai": [80, 90, 100], "alamat": {"kota": "Sungai Penuh"}}
+Sungai Penuh<!-- data:contoh-peta:output:end --></pre>
+            </div>
+          </div>
+        </section>
+        <section class="example-panel" id="panel-contoh-teks" role="tabpanel" aria-labelledby="tab-contoh-teks" tabindex="0" data-example="contoh-teks">
+          <div class="panes">
+            <div class="pane code-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><span data-en="Code" data-id="Kode">Code</span></div>
+              <pre class="code"><code id="code-contoh-teks"><!-- data:contoh-teks:code:start --># dialek: siulak
+# contoh-teks.krc: pecah, disatu, dan mengolah teks
+
+barang kalimat = "belajar bahasa pemrograman kerinci"
+barang kata_kata = pecah(kalimat)
+nyetak kata_kata
+nyetak "Jumlah kata: " + panjang(kata_kata)
+nyetak "Terurut: " + disatu(terurut(kata_kata), ", ")
+nyetak "Terbalik: " + disatu(tibalik(kata_kata), " ")
+
+# data yang dipisah koma menjadi peta
+barang baris = "Budi,80,Sari,92,Dewi,65"
+barang bagian = pecah(baris, ",")
+barang nilai = {}
+barang i = 0
+selamo i lebih_kecik_dari_pado panjang(bagian) {
+    nilai[bagian[i]] = bilangan(bagian[i + 1])
+    i = i + 2
+}
+nyetak nilai
+
+# huruf demi huruf
+nyetak pecah("kerinci", "")
+nyetak tibalik("kerinci")
+
+# menyimpan daftar ke berkas dan membacanya lagi
+barang buah = ["pisang", "apel", "jeruk"]
+tulih("buah.txt", disatu(buah, "\n"))
+nyetak pecah(baco("buah.txt"), "\n")
+apus("buah.txt")<!-- data:contoh-teks:code:end --></code></pre>
+            </div>
+            <div class="pane out-pane">
+              <div class="pane-head"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Output" data-id="Hasil">Output</span></div>
+              <pre class="output" id="out-contoh-teks"><!-- data:contoh-teks:output:start -->["belajar", "bahasa", "pemrograman", "kerinci"]
+Jumlah kata: 4
+Terurut: bahasa, belajar, kerinci, pemrograman
+Terbalik: kerinci pemrograman bahasa belajar
+{"Budi": 80, "Sari": 92, "Dewi": 65}
+["k", "e", "r", "i", "n", "c", "i"]
+icnirek
+["pisang", "apel", "jeruk"]<!-- data:contoh-teks:output:end --></pre>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <p class="hint"><span data-en="Want to run your own program? Download the app in" data-id="Ingin menjalankan program sendiri? Unduh aplikasinya di">Want to run your own program? Download the app in</span> <a href="#mulai" data-en="Get started" data-id="Mulai">Get started</a>.</p>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="dialek">
+    <div class="head">
+      <span class="ico-badge tone-nila" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
+      <h2 data-en="Dialects" data-id="Dialek">Dialects</h2>
+      <a class="ghost-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/docs/09-adding-a-dialect.md" target="_blank" rel="noopener">
+        <svg class="i" aria-hidden="true"><use href="#i-braces"/></svg><span data-en="Add a dialect" data-id="Tambah dialek">Add a dialect</span>
+      </a>
+    </div>
+    <div class="dialect-grid">
+      <article class="dialect-card tone-gold" data-dialect="siulak" data-status="approved">
+        <div class="d-head">
+          <div><h3>Siulak</h3><code class="d-code">siulak</code></div>
+          <span class="pill ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-en="approved" data-id="disetujui">approved</span></span>
+        </div>
+        <div class="d-meta">
+          <span class="pill" data-revision="3"><span data-en="rev 3" data-id="revisi 3">rev 3</span></span>
+          <span class="reviewer"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-en="Reviewer" data-id="Peninjau">Reviewer</span>: Daynafasa Mahasti</span>
+        </div>
+        <div class="tiers">
+          <div class="tier" data-tier="1"><span class="tlab">T1</span><span class="tval">32/32</span></div>
+          <div class="tier" data-tier="2"><span class="tlab">T2</span><span class="tval">104/104</span></div>
+          <div class="tier" data-tier="3"><span class="tlab">T3</span><span class="tval">1/1</span></div>
+        </div>
+        <a class="ghost-link small" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/dialects/siulak.md" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Notes" data-id="Catatan">Notes</span></a>
+      </article>
+      <article class="dialect-card tone-nila" data-dialect="koto-payang" data-status="approved">
+        <div class="d-head">
+          <div><h3>Koto Payang</h3><code class="d-code">koto-payang</code></div>
+          <span class="pill ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-en="approved" data-id="disetujui">approved</span></span>
+        </div>
+        <div class="d-meta">
+          <span class="pill" data-revision="2"><span data-en="rev 2" data-id="revisi 2">rev 2</span></span>
+          <span class="reviewer"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-en="Reviewer" data-id="Peninjau">Reviewer</span>: Rizka Hanifa Khairany</span>
+        </div>
+        <div class="tiers">
+          <div class="tier" data-tier="1"><span class="tlab">T1</span><span class="tval">32/32</span></div>
+          <div class="tier" data-tier="2"><span class="tlab">T2</span><span class="tval">104/104</span></div>
+          <div class="tier" data-tier="3"><span class="tlab">T3</span><span class="tval">1/1</span></div>
+        </div>
+        <a class="ghost-link small" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/dialects/koto-payang.md" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Notes" data-id="Catatan">Notes</span></a>
+      </article>
+      <article class="dialect-card tone-moss" data-dialect="rawang" data-status="approved">
+        <div class="d-head">
+          <div><h3>Rawang</h3><code class="d-code">rawang</code></div>
+          <span class="pill ok"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span data-en="approved" data-id="disetujui">approved</span></span>
+        </div>
+        <div class="d-meta">
+          <span class="pill" data-revision="2"><span data-en="rev 2" data-id="revisi 2">rev 2</span></span>
+          <span class="reviewer"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span data-en="Reviewer" data-id="Peninjau">Reviewer</span>: Muhammad Adjie Alfarisi</span>
+        </div>
+        <div class="tiers">
+          <div class="tier" data-tier="1"><span class="tlab">T1</span><span class="tval">32/32</span></div>
+          <div class="tier" data-tier="2"><span class="tlab">T2</span><span class="tval">104/104</span></div>
+          <div class="tier" data-tier="3"><span class="tlab">T3</span><span class="tval">1/1</span></div>
+        </div>
+        <a class="ghost-link small" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/dialects/rawang.md" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Notes" data-id="Catatan">Notes</span></a>
+      </article>
+    </div>
+    <div class="notes-strip">
+      <p class="note-item"><span class="note-ic tone-nila" aria-hidden="true"><svg><use href="#i-code"/></svg></span><span><code># dialek: &lt;kode&gt;</code> <span data-en="on line 1, or use" data-id="di baris 1, atau pakai">on line 1, or use</span> <code>--dialek</code>.</span></p>
+      <p class="note-item"><span class="note-ic tone-gold" aria-hidden="true"><svg><use href="#i-lock"/></svg></span><span data-en="No header keeps the frozen v0.5 Siulak default." data-id="Tanpa header tetap memakai bawaan Siulak v0.5 yang dibekukan.">No header keeps the frozen v0.5 Siulak default.</span></p>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="mulai">
+    <div class="head">
+      <span class="ico-badge tone-moss" aria-hidden="true"><svg><use href="#i-download"/></svg></span>
+      <h2 data-en="Get started" data-id="Mulai">Get started</h2>
+    </div>
+    <div class="start-layout">
+      <div class="start-cards">
+        <article class="start-card">
+          <div class="card-head">
+            <span class="card-badge tone-gold" aria-hidden="true"><svg><use href="#i-laptop"/></svg></span>
+            <h3 data-en="Standalone app" data-id="Aplikasi mandiri">Standalone app</h3>
+          </div>
+          <div class="os-row">
+            <span class="os-chip"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg>Windows</span>
+            <span class="os-chip"><span class="osglyph" aria-hidden="true">&#8984;</span>macOS</span>
+            <span class="os-chip"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Linux</span>
+          </div>
+          <div class="asset-chips">
+            <code class="mono-chip">KerinciLang-windows.exe</code>
+            <code class="mono-chip">KerinciLang-macos</code>
+            <code class="mono-chip">KerinciLang-linux</code>
+          </div>
+          <p class="card-note"><svg class="i" aria-hidden="true"><use href="#i-shield"/></svg><span data-en="Windows: More info → Run anyway" data-id="Windows: Info selengkapnya → Tetap jalankan">Windows: More info → Run anyway</span></p>
+          <a class="card-link" href="https://github.com/ffrizzyy/kerinci-lang/releases/latest" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download" data-id="Unduh">Download</span></a>
+        </article>
+        <article class="start-card">
+          <div class="card-head">
+            <span class="card-badge tone-nila" aria-hidden="true"><svg><use href="#i-package"/></svg></span>
+            <h3 data-en="Starter pack" data-id="Paket mulai">Starter pack</h3>
+          </div>
+          <div class="asset-chips">
+            <code class="mono-chip">kerinci-mulai-0.6.2.zip</code>
+            <code class="mono-chip">Mulai.bat</code>
+            <code class="mono-chip">Mulai.command</code>
+            <code class="mono-chip">./mulai.sh</code>
+          </div>
+          <div class="tag-row">
+            <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Python 3.9+</span>
+            <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Mode gelap</span>
+          </div>
+          <p class="card-note"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-en="Unzip, then double-click" data-id="Ekstrak, lalu klik dua kali">Unzip, then double-click</span></p>
+          <a class="card-link" href="https://github.com/ffrizzyy/kerinci-lang/releases/latest" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download" data-id="Unduh">Download</span></a>
+        </article>
+        <article class="start-card cli-card">
+          <div class="card-head">
+            <span class="card-badge tone-moss" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span>
+            <h3 data-en="Command line" data-id="Baris perintah">Command line</h3>
+          </div>
+          <code class="cli-line">python3 krc.pyz halo.krc</code>
+          <a class="card-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/GETTING-STARTED.md" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Guide" data-id="Panduan">Guide</span><svg class="i arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+      <div class="shot-col">
+        <figure class="shot-card">
+          <img src="img/launcher.png" width="1120" height="780" loading="lazy" alt="KerinciLang launcher window showing a program and its output" data-en-alt="KerinciLang launcher window showing a program and its output" data-id-alt="Jendela peluncur KerinciLang menampilkan sebuah program dan hasilnya">
+        </figure>
+        <div class="steps" aria-label="Write, run, see output" data-en-aria="Write, run, see output" data-id-aria="Tulis, jalankan, lihat hasil">
+          <span class="step"><span class="step-ic tone-gold" aria-hidden="true"><svg><use href="#i-code"/></svg></span><span data-en="Write" data-id="Tulis">Write</span></span>
+          <span class="step"><span class="step-ic tone-coral" aria-hidden="true"><svg><use href="#i-play"/></svg></span>F5</span>
+          <span class="step"><span class="step-ic tone-moss" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span><span data-en="Output" data-id="Hasil">Output</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="belajar">
+    <div class="head">
+      <span class="ico-badge tone-nila" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
+      <h2 data-en="Learn" data-id="Belajar">Learn</h2>
+    </div>
+    <div class="learn-grid">
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/README.md" target="_blank" rel="noopener">
+        <span class="learn-ic tone-gold" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
+        <span class="learn-label"><span data-en="Tutorial" data-id="Tutorial">Tutorial</span><span class="lang-tag">EN</span></span>
+      </a>
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/README.md" target="_blank" rel="noopener">
+        <span class="learn-ic tone-coral" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
+        <span class="learn-label"><span data-en="Tutorial" data-id="Tutorial">Tutorial</span><span class="lang-tag">ID</span></span>
+      </a>
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-en-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-id-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/glosarium.md" target="_blank" rel="noopener">
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-list"/></svg></span>
+        <span class="learn-label"><span data-en="Glossary" data-id="Glosarium">Glossary</span></span>
+      </a>
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/docs/03-syntax-design.md" target="_blank" rel="noopener">
+        <span class="learn-ic tone-moss" aria-hidden="true"><svg><use href="#i-code"/></svg></span>
+        <span class="learn-label"><span data-en="Reference" data-id="Referensi">Reference</span></span>
+      </a>
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/GETTING-STARTED.md" target="_blank" rel="noopener">
+        <span class="learn-ic tone-gold" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+        <span class="learn-label"><span data-en="Getting started" data-id="Panduan mulai">Getting started</span></span>
+      </a>
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/docs/09-adding-a-dialect.md" target="_blank" rel="noopener">
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
+        <span class="learn-label"><span data-en="Add a dialect" data-id="Tambah dialek">Add a dialect</span></span>
+      </a>
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+        <span class="learn-ic tone-coral" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+        <span class="learn-label"><span data-en="Contributing" data-id="Kontribusi">Contributing</span></span>
+      </a>
+      <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/tree/main/vscode-extension" target="_blank" rel="noopener">
+        <span class="learn-ic tone-moss" aria-hidden="true"><svg><use href="#i-braces"/></svg></span>
+        <span class="learn-label"><span data-en="VS Code extension" data-id="Ekstensi VS Code">VS Code extension</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="kredit">
+    <div class="head">
+      <span class="ico-badge tone-coral" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+      <h2 data-en="Credits" data-id="Kredit">Credits</h2>
+    </div>
+    <div class="credits-card">
+      <p class="credit-row"><span class="note-ic tone-gold" aria-hidden="true"><svg><use href="#i-scales"/></svg></span>
+        <span><span data-en="Code" data-id="Kode">Code</span> <a href="https://github.com/ffrizzyy/kerinci-lang/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a> · <span data-en="Docs" data-id="Dokumen">Docs</span> <a href="https://github.com/ffrizzyy/kerinci-lang/blob/main/LICENSE-DOCS.md" target="_blank" rel="noopener">CC BY-SA 4.0</a></span>
+      </p>
+      <p class="credit-row"><span class="note-ic tone-coral" aria-hidden="true"><svg><use href="#i-text"/></svg></span>
+        <span><span data-en="Incung font by Muhammad Farrel Al-Wafi Frizzy · SIL OFL 1.1" data-id="Fon Incung oleh Muhammad Farrel Al-Wafi Frizzy · SIL OFL 1.1">Incung font by Muhammad Farrel Al-Wafi Frizzy · SIL OFL 1.1</span> <a href="https://ffrizzyy.github.io/incung/" target="_blank" rel="noopener">font-incung</a></span>
+      </p>
+      <p class="credit-row"><span class="note-ic tone-nila" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
+        <span class="credit-links">
+          <a href="https://ffrizzyy.github.io/incung/" target="_blank" rel="noopener">Incung</a>
+          <a href="https://github.com/ffrizzyy/incung-transliterator" target="_blank" rel="noopener">incung-transliterator</a>
+          <a href="https://github.com/ffrizzyy" target="_blank" rel="noopener">github.com/ffrizzyy</a>
+        </span>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footin">
+    <a class="brand foot-brand" href="#top">
+      <span class="logo small" aria-hidden="true">&#xe02d;</span>
+      <b>KerinciLang</b>
+      <span class="vtag">v0.6.2</span>
+    </a>
+    <div class="foot-links">
+      <a class="ibtn small" href="https://github.com/ffrizzyy/kerinci-lang" aria-label="GitHub repository" data-en-aria="GitHub repository" data-id-aria="Repositori GitHub" title="GitHub" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="ibtn small" href="https://github.com/ffrizzyy/kerinci-lang/releases/latest" aria-label="Releases" data-en-aria="Releases" data-id-aria="Rilis" title="Releases" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></a>
+      <a class="ibtn small" href="https://github.com/ffrizzyy/kerinci-lang/issues" aria-label="Issues" data-en-aria="Issues" data-id-aria="Masalah" title="Issues" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-branch"/></svg></a>
+      <a class="ibtn small" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/CHANGELOG.md" aria-label="Changelog" data-en-aria="Changelog" data-id-aria="Catatan perubahan" title="Changelog" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -229,7 +229,9 @@ checked for parity in tests.
     `krc terjemah BERKAS --ke koto-payang` / `--ke rawang` (or reuse tested
     blocks from the generated `tutorial/{en,id}/<dialect>/` trees).
   - `tests/test_website.py` runs all three files with `kerincilang.py`, checks
-    exit 0 and identical printed output, and verifies the `# dialek:` headers.
+    exit 0, matches each variant's displayed printed output, and verifies the
+    `# dialek:` headers. Outputs can differ where a dialect localizes literals
+    such as `betul` or `kosong`, so each dialect stores its own real output.
   - If a snippet cannot be translated cleanly, pick a different simple snippet;
     never edit dialect words by hand.
 - Footnote, one line: "Ingin menjalankan program sendiri? Unduh aplikasinya di
@@ -392,10 +394,11 @@ Icon link grid, one short label per item, no long descriptions:
 - Every code sample shown in the page/example data runs through
   `kerincilang.main` (temp files) and printed output equals the displayed
   output; every dialect-comparison sample has a valid `# dialek:` header and
-  all three produce identical output.
-- Bilingual parity: every `data-i18n`/`data-en`/`data-id` key has both
-  non-empty English and Indonesian strings; both language dictionaries have the
-  same keys; English is present in static markup for no-JS readability.
+  its displayed output matches its own verified run.
+- Bilingual parity: every `data-en`/`data-id`, `data-en-aria`/`data-id-aria`,
+  `data-en-alt`/`data-id-alt`, and `data-en-href`/`data-id-href` pair has both
+  non-empty English and Indonesian values; English is present in static markup
+  for no-JS readability.
 - Brand glyph `\ue02d`, copied font bytes, `OFL.txt`, icon/favicons match
   `assets/incung/`; CSS defines the shared light/dark palette tokens; reduced
   motion CSS is present; `localStorage` keys are `kerincilang-theme` and
