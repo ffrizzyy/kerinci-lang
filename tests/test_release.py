@@ -1,4 +1,4 @@
-"""Wheel smoke test: build, inspect, install, and run both dialects.
+"""Wheel smoke test: build, inspect, install, and run all three dialects.
 
 Run with: python3 tests/test_release.py
 
@@ -108,7 +108,7 @@ def install_wheel(wheel, target):
 
 
 def run_installed(target, work):
-    """Run both dialects from a cwd outside the checkout."""
+    """Run all three dialects from a cwd outside the checkout."""
     outside = BASE / "outside"
     outside.mkdir()
     env = {"PYTHONPATH": str(target)}
