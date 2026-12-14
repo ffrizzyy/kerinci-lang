@@ -14,7 +14,7 @@ KerinciLang exists to help preserve the Kerinci language. Because of that, **Ker
 
 ## If you speak Kerinci
 
-1. **Check the words.** Open [`tutorial/glossary.md`](tutorial/glossary.md) for every word, its meaning in the language, and an example. The questions that speakers have already approved, and the two still open, are in the "Things to check with speakers" section of [`docs/02-vocabulary-worksheet.md`](docs/02-vocabulary-worksheet.md).
+1. **Check the words.** Open [`tutorial/glossary.md`](tutorial/glossary.md) for every word, its meaning in the language, and an example. The questions that speakers have approved, including the two that were once open, are in the "Things to check with speakers" section of [`docs/02-vocabulary-worksheet.md`](docs/02-vocabulary-worksheet.md).
 2. **Tell us what you find** through an issue ("Koreksi kosakata" for a correction, or "Kata yang belum ada" for a missing word), or send it straight to the maintainers if you do not use GitHub. Just write the word, what it does, and your suggestion.
 3. **Write the tutorial in Kerinci.** Instructions are in [`tutorial/kerinci/README.md`](tutorial/kerinci/README.md).
 4. **Translate the error messages.** The interpreter's messages are in Indonesian for now (the list is in the "Error messages" table of [`tutorial/glossary.md`](tutorial/glossary.md#error-messages)).

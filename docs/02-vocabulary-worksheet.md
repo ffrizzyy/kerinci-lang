@@ -184,7 +184,7 @@ guno periksa(x) {
 
 Words and design choices that were put to Kerinci speakers, grouped by when they were added.
 
-**Status (v0.5): the speaker review is complete and every item below was approved.** The two questions that remain open are listed at the end.
+**Status (v0.5): the speaker review is complete and every item below was approved.** The two questions that were open are resolved at the end.
 
 **Core (v0.1)**
 - [x] Does `idak betul` read naturally?
@@ -219,7 +219,7 @@ Words and design choices that were put to Kerinci speakers, grouped by when they
 - The boolean type name stays the English word `boolean`; the speaker confirmed it.
 - `kelihu` stays reserved for "error"; the speaker confirmed it. Its future use (for example, error values that carry more than a message) remains a design topic, not a vocabulary gap.
 
-## Revision 2 (2026-11-21 worksheet)
+## Siulak revisions 2 and 3 (2026-11-21 worksheet)
 
 `Translation Worksheet (Siulak).docx` (speaker: Daynafasa Mahasti, 2026-11-21)
 has 287 rows and no ID column. It was mapped by hand onto the 137 catalogue IDs;
