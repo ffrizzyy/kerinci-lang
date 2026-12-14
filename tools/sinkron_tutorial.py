@@ -175,7 +175,11 @@ def process(path, write):
         if b["lang"] == "krc-error" and not error:
             problems.append(f"{where}: this program should fail but it succeeded")
         actual = (out + (f"Kesalahan: {error}\n" if error else "")).rstrip("\n")
-        actual = re.sub(r"\(lebih dari \d+\)", "(lebih dari 400)", actual)   # depth limit differs by Python version
+        # The depth number in the recursion-limit message differs by Python
+        # version; Koto Payang and Rawang translate the phrase around it.
+        actual = re.sub(r"\((?:lebih dari|lebeuh darui) \d+\)",
+                        lambda m: m.group(0).rsplit(" ", 1)[0] + " 400)",
+                        actual)
         nxt = blocks[idx + 1] if idx + 1 < len(blocks) else None
         paired = (nxt is not None and nxt["lang"] == "hasil"
                   and all(not l.strip() for l in lines[b["end"] + 1:nxt["start"]]))

@@ -2,6 +2,10 @@
 # so a fresh build is byte-identical to the committed tree.
 tutorial/en/koto-payang/** text eol=lf
 tutorial/id/koto-payang/** text eol=lf
+tutorial/en/rawang/** text eol=lf
+tutorial/id/rawang/** text eol=lf
+tutorial/en/siulak/** text eol=lf
+tutorial/id/siulak/** text eol=lf
 
 # The generated grammars and the extension catalogue are compared byte for
 # byte by the offline suite. Without this, a Windows checkout gets CRLF and the
