@@ -54,6 +54,11 @@ jobs:
           krc --version
 
   release-gate:
+    # The `test` job already runs the offline suites, compileall, and
+    # cek_dialek on every runner, so this gate only adds the release-only
+    # checks (freshness diff, wheel smoke, installed run) instead of repeating
+    # the whole matrix a second time.
+    needs: test
     runs-on: ubuntu-latest
     env:
       PYTHONUTF8: "1"
@@ -62,12 +67,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Full offline suite
-        run: python build.py
-      - name: Compile every Python file
-        run: python -m compileall -q .
-      - name: Validate every dialect file
-        run: python tools/cek_dialek.py --semua
       - name: Regenerate and check for a diff
         run: |
           python tools/buat_glosarium.py
@@ -79,7 +78,7 @@ jobs:
       - name: Install and run both dialects from outside the checkout
         run: |
           python -m pip install .
-          test "$(krc --version)" = "KerinciLang 0.6.1"
+          test "$(krc --version)" = "KerinciLang 0.6.2"
           work="$(mktemp -d)"
           printf '# dialek: siulak\nnyetak "siulak"\n' > "$work/s.krc"
           printf '# dialek: koto-payang\nnytak "koto-payang"\n' > "$work/k.krc"

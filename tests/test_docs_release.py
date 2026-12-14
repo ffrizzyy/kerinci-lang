@@ -258,6 +258,11 @@ def test_versions():
     check("v0.6.2" in read(os.path.join(ROOT, "docs", "07-roadmap.md")),
           "roadmap names v0.6.2")
 
+    workflow = read(os.path.join(ROOT, ".github", "workflows", "tests.yml"))
+    pins = set(re.findall(r"KerinciLang (\d+\.\d+\.\d+)", workflow))
+    check(pins == {version},
+          "CI release gate pins the current version, not a stale one", pins)
+
     for name in READER_FILES:
         check("0.5.0" not in read(os.path.join(ROOT, name)),
               "%s does not say 0.5.0" % name)
