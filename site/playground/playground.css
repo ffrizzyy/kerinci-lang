@@ -441,6 +441,26 @@ kbd{font:700 .69rem var(--ui); padding:.12rem .38rem; border:1.5px solid var(--l
 .license-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.55rem}
 .license-list li{display:flex; flex-direction:column; gap:.14rem; padding:.5rem .6rem; border:1.5px solid var(--line); border-radius:10px; background:var(--paper); font-size:.8rem}
 .license-list a{color:var(--nila); font-weight:700; overflow-wrap:anywhere}
+dialog.pg-dialog.pg-dialog-palette{width:min(34rem, calc(100vw - 1.5rem)); margin-top:8vh}
+dialog.pg-dialog.pg-dialog-palette .dialog-form{gap:.45rem; max-height:min(76dvh, 40rem)}
+.palette-list{
+  list-style:none; margin:0; padding:.1rem; display:flex; flex-direction:column; gap:.12rem;
+  overflow:auto; max-height:min(50dvh, 24rem); min-height:6rem; outline:none;
+}
+.palette-option{
+  display:flex; align-items:center; justify-content:space-between; gap:.6rem; width:100%;
+  min-height:2.35rem; padding:.42rem .55rem; border:1.5px solid transparent; border-radius:9px;
+  background:transparent; color:var(--ink); font:600 .8rem/1.3 var(--ui); text-align:left; cursor:pointer;
+}
+.palette-option:hover{border-color:var(--line); background:var(--paper)}
+.palette-option[aria-selected="true"]{border-color:var(--ink); background:var(--paper); box-shadow:2px 2px 0 var(--gold)}
+.palette-option-label{overflow-wrap:anywhere}
+.palette-option-meta{
+  flex:0 0 auto; font:700 .62rem var(--ui); letter-spacing:.03em; color:var(--muted);
+  display:inline-flex; align-items:center; gap:.28rem;
+}
+.palette-option[aria-selected="true"] .palette-option-meta{color:var(--ink)}
+.share-link{font-family:var(--mono); font-size:.76rem}
 .noscript-note{margin:1rem; padding:1rem; border:2px solid var(--ink); border-radius:12px; background:var(--card)}
 
 /* drawer backdrop (tablet) */
@@ -506,7 +526,7 @@ kbd{font:700 .69rem var(--ui); padding:.12rem .38rem; border:1.5px solid var(--l
   .drawer-backdrop{display:none!important}
   .side-tabs .side-tab{min-height:2.75rem}
   .side-tool, .file-tools button, .tab-tool, .tab-close, .dialog-x{min-width:2.4rem; min-height:2.4rem}
-  .file-open, .side-io-btn, .btn-mini, .ex-open, .ex-variant, .pg-body .tab, .ptab, .side-tab, .menu-item{min-height:2.4rem}
+  .file-open, .side-io-btn, .btn-mini, .ex-open, .ex-variant, .pg-body .tab, .ptab, .side-tab, .menu-item, .palette-option{min-height:2.4rem}
   .tabstrip{min-height:2.75rem}
   .tabs-row{min-height:3rem}
   .tab-tool{width:2.4rem; height:2.4rem}
@@ -522,7 +542,7 @@ kbd{font:700 .69rem var(--ui); padding:.12rem .38rem; border:1.5px solid var(--l
   .pg-status{min-height:1.9rem; padding:.24rem .5rem; gap:.45rem; font-size:.62rem}
   #status-dialect, #status-duration{display:none}
   .pg-menu{position:fixed; right:.45rem; top:4.2rem; max-height:calc(100dvh - 8rem)}
-  dialog.pg-dialog, dialog.pg-dialog.pg-dialog-wide{
+  dialog.pg-dialog, dialog.pg-dialog.pg-dialog-wide, dialog.pg-dialog.pg-dialog-palette{
     position:fixed; inset:0; margin:0; width:100vw; max-width:none; height:100dvh; max-height:100dvh;
     border:0; border-radius:0; box-shadow:none;
   }

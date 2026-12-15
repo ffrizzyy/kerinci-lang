@@ -238,7 +238,11 @@ REQUIRED_IDS = (
     "confirm-cancel", "confirm-ok", "dialog-notice", "notice-title",
     "notice-message", "notice-list", "notice-close", "dialog-word",
     "word-host", "word-empty", "word-close", "dialog-shortcuts",
-    "shortcuts-filter", "shortcuts-list", "dialog-licenses", "live-region",
+    "shortcuts-filter", "shortcuts-list", "dialog-share", "share-title",
+    "share-intro", "share-link-label", "share-link", "share-meta",
+    "share-warn", "share-copy", "dialog-palette", "palette-title",
+    "palette-input", "palette-list", "palette-empty", "dialog-licenses",
+    "live-region",
 )
 
 
@@ -302,12 +306,26 @@ def test_shell():
           "playground has skip links to the editor and output")
     check('id="dialog-prompt"' in text and 'novalidate' in text,
           "file-name prompt dialog exists")
-    check(text.count("<dialog") >= 6, "playground dialogs are native dialogs")
+    check(text.count("<dialog") >= 8, "playground dialogs are native dialogs")
     check('id="btn-debug"' in text and 'data-phase="3"' in text,
           "debugger button is staged for Phase 3")
+    for element_id in ("btn-format", "btn-share", "btn-palette", "input-open-zip"):
+        tag = re.search(r'<[^>]*\sid="%s"[^>]*>' % re.escape(element_id), text)
+        check(tag is not None and " disabled" not in tag.group(0),
+              "phase 2 control is enabled: " + element_id)
+    for action in ("format-file", "share-workspace", "export-zip", "import-zip"):
+        check('data-action="%s"' % action in text,
+              "phase 2 menu action exists: " + action)
+    check("disabled data-phase=\"2\"" not in text,
+          "no phase 2 controls remain staged")
     for token in ("RUN_TIMEOUT = 5000", "BOOT_TIMEOUT = 60000",
                   "message.protocol = 1", "browser.import_unsupported"):
         check(token in script, "playground controller defines " + token)
+    for token in ('workerRequest("diagnose"', 'workerRequest("format"',
+                  "WS.encodeShare", "WS.decodeShare", "WS.buildZip",
+                  "WS.parseZip", "WS.extractShareToken",
+                  "history.replaceState", "replaceAllDocument"):
+        check(token in script, "phase 2 controller wires " + token)
 
 
 def test_vendor_and_scripts():
@@ -430,6 +448,77 @@ ok(r4.key === 'legacy' && r4.headerValid === false && r4.conflict === false,
    'unknown header falls back to v0.5 defaults');
 const r5 = E.resolveMode(DATA, 'nyetak(1)\n', 'koto-payang');
 ok(r5.key === 'koto-payang' && r5.conflict === false, 'explicit picker selects dialect');
+
+// share link codec
+const st2 = W.defaultWorkspace(DATA);
+st2.files.push({ name: 'kedua.krc', code: '# dialek: rawang\nnyetak("hai")\n' });
+st2.files[0].code = '# dialek: siulak\nnyetak("satu")\n';
+st2.active = 'kedua.krc';
+st2.stdin = 'halo';
+st2.name = 'Bagikan';
+const enc = W.encodeShare(st2);
+ok(enc.ok && enc.chars === enc.token.length && enc.warn === false, 'encodeShare ok');
+ok(W.extractShareToken('#w=' + enc.token) === enc.token, 'share token extracted');
+ok(W.extractShareToken('#other=1&w=' + enc.token) === enc.token, 'share token from second param');
+ok(W.extractShareToken('') === '' && W.extractShareToken('#x=1') === '', 'missing share token');
+const dec = W.decodeShare(enc.token);
+ok(dec.ok && dec.project.files.length === 2 && dec.project.active === 'kedua.krc' &&
+   dec.project.stdin === 'halo' && dec.project.dialect === 'auto' &&
+   dec.project.workspace.name === 'Bagikan' &&
+   dec.project.files[1].code.indexOf('# dialek: rawang') === 0, 'decodeShare round trip');
+const badToken = W.decodeShare('not-a-token');
+ok(!badToken.ok && badToken.errors.indexOf('token') !== -1, 'garbage share token rejected');
+ok(!W.decodeShare('').ok, 'empty share token rejected');
+function noise(lines) {
+  let out = '# dialek: siulak\n';
+  let seed = 12345;
+  for (let i = 0; i < lines; i++) {
+    seed = (seed * 1103515245 + 12345) % 2147483648;
+    out += 'nyetak("' + seed.toString(36) + '") # ' + (seed ^ (i * 7919)).toString(36) + '\n';
+  }
+  return out;
+}
+const longState = W.defaultWorkspace(DATA);
+longState.files[0].code = noise(350);
+const longEnc = W.encodeShare(longState);
+ok(longEnc.ok && longEnc.warn === true, 'long share link warns');
+const hugeState = W.defaultWorkspace(DATA);
+hugeState.files[0].code = noise(2500);
+const hugeEnc = W.encodeShare(hugeState);
+ok(!hugeEnc.ok && hugeEnc.errors.indexOf('too_large') !== -1, 'huge share rejected');
+
+// zip project codec
+const zipBuilt = W.buildZip(st2);
+ok(zipBuilt.ok && zipBuilt.bytes instanceof Uint8Array && zipBuilt.bytes.length > 0 &&
+   zipBuilt.files === 2, 'buildZip ok');
+const zipAgain = W.buildZip(st2);
+ok(zipAgain.ok && Buffer.compare(Buffer.from(zipBuilt.bytes), Buffer.from(zipAgain.bytes)) === 0,
+   'buildZip deterministic');
+const zipParsed = W.parseZip(zipBuilt.bytes);
+ok(zipParsed.ok && zipParsed.project.files.length === 2 &&
+   zipParsed.project.files[1].code.indexOf('# dialek: rawang') === 0 &&
+   zipParsed.project.stdin === 'halo' && zipParsed.project.active === 'kedua.krc' &&
+   zipParsed.project.workspace.name === 'Bagikan', 'parseZip round trip');
+ok(!W.parseZip(new Uint8Array([1, 2, 3, 4])).ok, 'garbage zip rejected');
+const F = require('./site/playground/vendor/fflate.js');
+const manifestText = JSON.stringify({
+  format: 'kerincilang-playground', version: 1, workspace: { name: 'X' },
+  files: ['a.krc'], active: 'a.krc', dialect: 'auto', stdin: ''
+});
+const u8 = text => F.strToU8(text);
+ok(W.parseZip(F.zipSync({ 'project.json': u8(manifestText), 'a.krc': u8('x') })).ok,
+   'minimal zip accepted');
+ok(W.parseZip(F.zipSync({
+  'project.json': u8(manifestText), 'a.krc': u8('x'), '../evil.krc': u8('x')
+})).errors.indexOf('path') !== -1, 'zip traversal rejected');
+ok(W.parseZip(F.zipSync({
+  'project.json': u8(manifestText), 'a.krc': u8('x'), 'note.txt': u8('x')
+})).errors.indexOf('entry') !== -1, 'zip unsupported entry rejected');
+ok(W.parseZip(F.zipSync({ 'a.krc': u8('x') })).errors.indexOf('missing') !== -1,
+   'zip without manifest rejected');
+ok(W.parseZip(F.zipSync({
+  'project.json': u8(manifestText), 'a.krc': u8('x'), 'b.krc': u8('y')
+})).errors.indexOf('extra') !== -1, 'zip extra krc rejected');
 
 if (fails.length) {
   console.error('FAILED: ' + fails.join('; '));

@@ -1057,6 +1057,15 @@
       focus: function () { area.focus(); },
       goToLine: function () {},
       openSearch: function () {},
+      openReplace: function () {},
+      toggleFoldAtCursor: function () {},
+      replaceAllDocument: function (code) {
+        var next = String(code == null ? "" : code);
+        if (next === area.value) return false;
+        area.value = next;
+        if (opts.onChange) opts.onChange(next);
+        return true;
+      },
       setDiagnostics: function () {},
       getMode: function () { return resolveMode(opts.data, area.value, picker); },
       setPicker: function (next) { picker = next || "auto"; },
@@ -1479,8 +1488,41 @@
         }
       },
       focus: function () { view.focus(); },
+      replaceAllDocument: function (code, cursor) {
+        var next = String(code == null ? "" : code);
+        if (next === view.state.doc.toString()) return false;
+        var pos = 0;
+        if (cursor && typeof cursor.line === "number") {
+          var lines = next.split("\n");
+          var line = Math.max(1, Math.min(lines.length, cursor.line));
+          var col = Math.max(1, Math.min(lines[line - 1].length + 1, cursor.col || 1));
+          for (var i = 0; i < line - 1; i++) pos += lines[i].length + 1;
+          pos += col - 1;
+        }
+        var annotations = [];
+        try {
+          if (CM.commands.isolateHistory && CM.commands.isolateHistory.of) {
+            annotations.push(CM.commands.isolateHistory.of("full"));
+          }
+        } catch (err) { annotations = []; }
+        view.dispatch({
+          changes: { from: 0, to: view.state.doc.length, insert: next },
+          selection: CM.state.EditorSelection.cursor(pos),
+          scrollIntoView: true,
+          annotations: annotations
+        });
+        if (minimap) minimap.schedule();
+        return true;
+      },
       goToLine: function () { return CM.search.gotoLine(view); },
       openSearch: function () { return CM.search.openSearchPanel(view); },
+      openReplace: function () {
+        var result = CM.search.openSearchPanel(view);
+        var input = view.dom.querySelector(".cm-panel.cm-search input[name=replace]");
+        if (input) input.focus();
+        return result;
+      },
+      toggleFoldAtCursor: function () { return CM.language.toggleFold(view); },
       setDiagnostics: function (diagnostics) {
         var mapped = (diagnostics || []).map(function (d) {
           var from = Math.max(0, Math.min(view.state.doc.length, d.from || 0));

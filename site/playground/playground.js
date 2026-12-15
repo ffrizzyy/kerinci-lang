@@ -152,6 +152,93 @@
       scOutdent: "Outdent",
       scFold: "Fold block",
       scUnfold: "Unfold block",
+      resultClean: "No problems found.",
+      formatNotReadyTitle: "Engine is not ready",
+      formatReadyNotice: "The engine is still loading. Try Format again when it is ready.",
+      formatDoneAnnounce: "Formatted {name}.",
+      formatUnchangedAnnounce: "{name} is already formatted.",
+      formatFailedAnnounce: "Could not format {name} — fix the problems first.",
+      formatFailedTitle: "Could not format {name}",
+      formatFailedMessage: "Fix these problems, then try Format again:",
+      zipExportedAnnounce: "Project exported as {name}.",
+      zipExportErrorTitle: "Could not export ZIP",
+      zipExportErrorMessage: "The project could not be packed into a ZIP file:",
+      zipImportErrorTitle: "Could not import ZIP",
+      zipImportErrorIntro: "This ZIP archive is not valid:",
+      zipImportTooLarge: "The ZIP file is larger than the allowed import size.",
+      zipImportReadError: "The ZIP file could not be read.",
+      zipImportConfirmTitle: "Import ZIP project?",
+      zipImportedAnnounce: "ZIP project imported.",
+      zipErrors: {
+        codec: "The ZIP codec is unavailable in this browser.",
+        corrupt: "The archive is damaged or not a valid ZIP file.",
+        size: "The ZIP file is too large.",
+        entries: "The archive contains too many entries.",
+        path: "The archive contains an unsafe file path.",
+        entry: "The archive contains an unsupported file.",
+        compression: "The archive uses an unsupported compression method.",
+        missing: "A file listed in the archive project is missing.",
+        extra: "The archive contains a .krc file that the manifest does not list.",
+        duplicate: "The archive contains duplicate file names.",
+        manifest: "The project.json manifest is not valid.",
+        total: "The archive contents exceed the workspace size limit."
+      },
+      shareMeta: "{files} · {chars} characters in the link",
+      shareWarn: "This link is long ({chars} characters) and may not open in every app or browser. If it fails, export a ZIP project instead.",
+      shareCopiedAnnounce: "Share link copied.",
+      shareCopyFailed: "Could not copy the link. Select it and copy manually.",
+      shareTooLargeTitle: "Link is too large",
+      shareTooLargeMessage: "This workspace is too large to fit in a share link. Export it as a ZIP project instead.",
+      shareCodecError: "Share links are unavailable in this browser.",
+      shareLoadTitle: "Open shared workspace?",
+      shareLoadMessage: "This link contains the workspace “{name}” ({files}). Opening it replaces your current files, input text, and layout.",
+      shareLoadBtn: "Open shared workspace",
+      shareLoadedAnnounce: "Shared workspace opened.",
+      shareKeptAnnounce: "Kept your current workspace.",
+      shareInvalidTitle: "Could not open share link",
+      shareInvalidIntro: "This share link is not valid:",
+      shareBuildFailed: "The share link could not be created:",
+      cmdGroupRun: "Run",
+      cmdGroupFile: "Files and projects",
+      cmdGroupEditor: "Editor",
+      cmdGroupView: "View",
+      cmdGroupSettings: "Settings",
+      cmdGroupWorkspace: "Workspace",
+      cmdRun: "Run active file",
+      cmdStop: "Stop running code",
+      cmdFormat: "Format active file",
+      cmdShare: "Share workspace link…",
+      cmdCopyLink: "Copy share link",
+      cmdNewFile: "New file…",
+      cmdRenameFile: "Rename active file…",
+      cmdDeleteFile: "Delete active file…",
+      cmdOpenKrc: "Open .krc file…",
+      cmdSaveKrc: "Save active file as .krc",
+      cmdExportJson: "Export project JSON",
+      cmdImportJson: "Import project JSON",
+      cmdExportZip: "Export ZIP project",
+      cmdImportZip: "Import ZIP project",
+      cmdFind: "Find",
+      cmdReplace: "Find and replace",
+      cmdGoto: "Go to line",
+      cmdFold: "Toggle fold at cursor",
+      cmdWrap: "Toggle line wrap",
+      cmdMinimap: "Toggle minimap",
+      cmdSidebar: "Toggle file sidebar",
+      cmdPanel: "Toggle output panel",
+      cmdExamples: "Open examples",
+      cmdDialectNext: "Switch dialect → {name}",
+      cmdDialectAuto: "Dialect: Auto (header)",
+      cmdDialectSiulak: "Dialect: Siulak",
+      cmdDialectKotoPayang: "Dialect: Koto Payang",
+      cmdDialectRawang: "Dialect: Rawang",
+      cmdTheme: "Switch theme (light/dark)",
+      cmdLanguage: "Switch language (English/Indonesia)",
+      cmdShortcuts: "Keyboard shortcuts",
+      cmdLicenses: "Licenses",
+      cmdReset: "Reset workspace…",
+      paletteEmpty: "No commands match.",
+      scPalette: "Command palette",
       projectErrors: {
         json: "The file is not valid JSON.",
         format: "The project format marker is missing or wrong.",
@@ -171,6 +258,8 @@
         stdin_size: "The input text is larger than 256 KB.",
         dialect: "The dialect setting is not supported.",
         active: "The active file is not in the file list.",
+        token: "The share link is incomplete or damaged.",
+        too_large: "The workspace is too large to fit in a share link.",
         generic: "The project file is not valid."
       }
     },
@@ -312,6 +401,93 @@
       scOutdent: "Kurangi inden",
       scFold: "Lipat blok",
       scUnfold: "Buka lipatan blok",
+      resultClean: "Tidak ada masalah.",
+      formatNotReadyTitle: "Mesin belum siap",
+      formatReadyNotice: "Mesin masih dimuat. Coba Rapikan lagi setelah siap.",
+      formatDoneAnnounce: "Merapikan {name}.",
+      formatUnchangedAnnounce: "{name} sudah rapi.",
+      formatFailedAnnounce: "Tidak dapat merapikan {name} — perbaiki masalahnya dulu.",
+      formatFailedTitle: "Tidak dapat merapikan {name}",
+      formatFailedMessage: "Perbaiki masalah berikut, lalu coba Rapikan lagi:",
+      zipExportedAnnounce: "Proyek diekspor sebagai {name}.",
+      zipExportErrorTitle: "Tidak dapat mengekspor ZIP",
+      zipExportErrorMessage: "Proyek tidak dapat dikemas menjadi berkas ZIP:",
+      zipImportErrorTitle: "Tidak dapat mengimpor ZIP",
+      zipImportErrorIntro: "Arsip ZIP ini tidak valid:",
+      zipImportTooLarge: "Berkas ZIP lebih besar dari ukuran impor yang diizinkan.",
+      zipImportReadError: "Berkas ZIP tidak dapat dibaca.",
+      zipImportConfirmTitle: "Impor proyek ZIP?",
+      zipImportedAnnounce: "Proyek ZIP diimpor.",
+      zipErrors: {
+        codec: "Kodek ZIP tidak tersedia di peramban ini.",
+        corrupt: "Arsip rusak atau bukan berkas ZIP yang valid.",
+        size: "Berkas ZIP terlalu besar.",
+        entries: "Arsip berisi terlalu banyak entri.",
+        path: "Arsip berisi jalur berkas yang tidak aman.",
+        entry: "Arsip berisi berkas yang tidak didukung.",
+        compression: "Arsip memakai metode kompresi yang tidak didukung.",
+        missing: "Berkas yang tercantum dalam proyek arsip tidak ada.",
+        extra: "Arsip berisi berkas .krc yang tidak tercantum dalam manifes.",
+        duplicate: "Arsip berisi nama berkas ganda.",
+        manifest: "Manifes project.json tidak valid.",
+        total: "Isi arsip melebihi batas ukuran ruang kerja."
+      },
+      shareMeta: "{files} · {chars} karakter di tautan",
+      shareWarn: "Tautan ini panjang ({chars} karakter) dan mungkin tidak terbuka di setiap aplikasi atau peramban. Jika gagal, ekspor proyek ZIP saja.",
+      shareCopiedAnnounce: "Tautan berbagi disalin.",
+      shareCopyFailed: "Tidak dapat menyalin tautan. Pilih dan salin secara manual.",
+      shareTooLargeTitle: "Tautan terlalu besar",
+      shareTooLargeMessage: "Ruang kerja ini terlalu besar untuk dimasukkan ke tautan berbagi. Ekspor sebagai proyek ZIP saja.",
+      shareCodecError: "Tautan berbagi tidak tersedia di peramban ini.",
+      shareLoadTitle: "Buka ruang kerja bersama?",
+      shareLoadMessage: "Tautan ini berisi ruang kerja “{name}” ({files}). Membukanya menggantikan berkas, teks masukan, dan tata letak Anda saat ini.",
+      shareLoadBtn: "Buka ruang kerja bersama",
+      shareLoadedAnnounce: "Ruang kerja bersama dibuka.",
+      shareKeptAnnounce: "Tetap memakai ruang kerja Anda saat ini.",
+      shareInvalidTitle: "Tidak dapat membuka tautan berbagi",
+      shareInvalidIntro: "Tautan berbagi ini tidak valid:",
+      shareBuildFailed: "Tautan berbagi tidak dapat dibuat:",
+      cmdGroupRun: "Jalankan",
+      cmdGroupFile: "Berkas dan proyek",
+      cmdGroupEditor: "Editor",
+      cmdGroupView: "Tampilan",
+      cmdGroupSettings: "Pengaturan",
+      cmdGroupWorkspace: "Ruang kerja",
+      cmdRun: "Jalankan berkas aktif",
+      cmdStop: "Hentikan kode yang berjalan",
+      cmdFormat: "Rapikan berkas aktif",
+      cmdShare: "Bagikan tautan ruang kerja…",
+      cmdCopyLink: "Salin tautan berbagi",
+      cmdNewFile: "Berkas baru…",
+      cmdRenameFile: "Ganti nama berkas aktif…",
+      cmdDeleteFile: "Hapus berkas aktif…",
+      cmdOpenKrc: "Buka berkas .krc…",
+      cmdSaveKrc: "Simpan berkas aktif sebagai .krc",
+      cmdExportJson: "Ekspor JSON proyek",
+      cmdImportJson: "Impor JSON proyek",
+      cmdExportZip: "Ekspor proyek ZIP",
+      cmdImportZip: "Impor proyek ZIP",
+      cmdFind: "Cari",
+      cmdReplace: "Cari dan ganti",
+      cmdGoto: "Ke baris",
+      cmdFold: "Alihkan lipatan di kursor",
+      cmdWrap: "Tampilkan atau sembunyikan bungkus baris",
+      cmdMinimap: "Tampilkan atau sembunyikan minimap",
+      cmdSidebar: "Tampilkan atau sembunyikan bilah berkas",
+      cmdPanel: "Tampilkan atau sembunyikan panel keluaran",
+      cmdExamples: "Buka contoh",
+      cmdDialectNext: "Ganti dialek → {name}",
+      cmdDialectAuto: "Dialek: Otomatis (header)",
+      cmdDialectSiulak: "Dialek: Siulak",
+      cmdDialectKotoPayang: "Dialek: Koto Payang",
+      cmdDialectRawang: "Dialek: Rawang",
+      cmdTheme: "Ganti tema (terang/gelap)",
+      cmdLanguage: "Ganti bahasa (English/Indonesia)",
+      cmdShortcuts: "Pintasan papan ketik",
+      cmdLicenses: "Lisensi",
+      cmdReset: "Atur ulang ruang kerja…",
+      paletteEmpty: "Tidak ada perintah yang cocok.",
+      scPalette: "Palet perintah",
       projectErrors: {
         json: "Berkas bukan JSON yang valid.",
         format: "Penanda format proyek hilang atau salah.",
@@ -331,6 +507,8 @@
         stdin_size: "Teks masukan lebih besar dari 256 KB.",
         dialect: "Pengaturan dialek tidak didukung.",
         active: "Berkas aktif tidak ada dalam daftar berkas.",
+        token: "Tautan berbagi tidak lengkap atau rusak.",
+        too_large: "Ruang kerja terlalu besar untuk dimuat dalam tautan berbagi.",
         generic: "Berkas proyek tidak valid."
       }
     }
@@ -361,6 +539,13 @@
   var queuedRun = null;
   var currentRun = null;
   var runToken = 0;
+  var diagTimer = null;
+  var diagSeq = 0;
+  var formatBusy = false;
+  var shareCurrent = null;
+  var shareLoadBusy = false;
+  var paletteItems = [];
+  var paletteIndex = 0;
 
   var engine = {
     worker: null,
@@ -519,9 +704,29 @@
     });
   }
 
-  function downloadText(name, text, mime) {
+  function readBinaryFile(file, maxBytes) {
+    return new Promise(function (resolve, reject) {
+      if (!file) { reject(new Error("read")); return; }
+      if (typeof file.size === "number" && file.size > maxBytes) {
+        reject(new Error("size"));
+        return;
+      }
+      if (typeof file.arrayBuffer === "function") {
+        file.arrayBuffer().then(function (buffer) {
+          resolve(new Uint8Array(buffer));
+        }, reject);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () { resolve(new Uint8Array(reader.result)); };
+      reader.onerror = function () { reject(reader.error || new Error("read")); };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  function downloadData(name, data, mime) {
     try {
-      var blob = new Blob([text], { type: mime });
+      var blob = new Blob([data], { type: mime });
       var url = URL.createObjectURL(blob);
       var link = document.createElement("a");
       link.href = url;
@@ -537,9 +742,9 @@
     }
   }
 
-  function saveTextFile(name, text, mime, accept) {
+  function saveDataFile(name, data, mime, accept) {
     function fallback() {
-      return Promise.resolve(downloadText(name, text, mime));
+      return Promise.resolve(downloadData(name, data, mime));
     }
     if (typeof window.showSaveFilePicker !== "function") return fallback();
     var picker;
@@ -554,14 +759,18 @@
     }
     return Promise.resolve(picker).then(function (handle) {
       return handle.createWritable().then(function (writable) {
-        return writable.write(text).then(function () { return writable.close(); });
+        return writable.write(data).then(function () { return writable.close(); });
       }).then(function () {
         return { saved: true, method: "picker" };
       });
     }).catch(function (err) {
       if (err && err.name === "AbortError") return { saved: false, cancelled: true };
-      return downloadText(name, text, mime);
+      return downloadData(name, data, mime);
     });
+  }
+
+  function saveTextFile(name, text, mime, accept) {
+    return saveDataFile(name, text, mime, accept);
   }
 
   function copyText(text) {
@@ -728,6 +937,8 @@
     renderOutputEmpty();
     if (D.dialogShortcuts && D.dialogShortcuts.open) renderShortcuts(D.shortcutsFilter.value);
     if (D.dialogWord && D.dialogWord.open) renderWordHost(editor ? editor.wordInfoAtCursor() : null);
+    if (D.dialogShare && D.dialogShare.open) renderShareMeta();
+    if (D.dialogPalette && D.dialogPalette.open) renderPalette(D.paletteInput ? D.paletteInput.value : "");
   }
 
   function renderCursor(info) {
@@ -1025,6 +1236,90 @@
     renderOutputEmpty();
   }
 
+  function clearDiagnoseTimer() {
+    if (diagTimer) {
+      window.clearTimeout(diagTimer);
+      diagTimer = null;
+    }
+  }
+
+  function cancelDiagnostics() {
+    clearDiagnoseTimer();
+    diagSeq += 1;
+  }
+
+  function scheduleDiagnose(delay) {
+    clearDiagnoseTimer();
+    diagSeq += 1;
+    var token = diagSeq;
+    var wait = typeof delay === "number" ? delay : 350;
+    diagTimer = window.setTimeout(function () {
+      diagTimer = null;
+      runDiagnose(token);
+    }, wait);
+  }
+
+  function runDiagnose(token) {
+    if (token !== diagSeq) return;
+    if (!state || !editor) return;
+    var file = activeFile();
+    if (!file) return;
+    var original = editor.getCode ? editor.getCode() : file.code;
+    if (!String(original).trim()) {
+      setProblems([]);
+      return;
+    }
+    if (formatBusy) {
+      scheduleDiagnose(200);
+      return;
+    }
+    if (!engine.worker || !engine.booted) return;
+    if (isBusy()) {
+      scheduleDiagnose(200);
+      return;
+    }
+    var sendCode = original;
+    if (state.dialect !== "auto") sendCode = forceDialect(original, state.dialect);
+    var lineOffset = sendCode.split("\n").length - original.split("\n").length;
+    var fileName = file.name;
+    workerRequest("diagnose", { code: sendCode, dialect: state.dialect }, 5000, function (msg) {
+      if (token !== diagSeq) return;
+      if (!state || state.active !== fileName) return;
+      if (!msg || msg.cancelled || msg.timedOut || msg.postFailed) return;
+      if (msg.type !== "diagnose" || !Array.isArray(msg.diagnostics)) return;
+      var current = editor && editor.getCode ? editor.getCode() : original;
+      if (current !== original) return;
+      setProblems(mapDiagnostics(msg.diagnostics, lineOffset));
+    });
+  }
+
+  function mapDiagnostics(list, lineOffset) {
+    var offset = lineOffset || 0;
+    var out = [];
+    (list || []).forEach(function (diag) {
+      if (!diag || typeof diag !== "object") return;
+      var rawLine = parseInt(diag.line, 10) || 1;
+      var line = Math.max(1, rawLine - offset);
+      var endRaw = parseInt(diag.end_line, 10) || rawLine;
+      var endLine = Math.max(line, endRaw - offset);
+      var col = Math.max(1, parseInt(diag.col, 10) || 1);
+      var endCol = Math.max(col + 1, parseInt(diag.end_col, 10) || (col + 1));
+      var message = diag.code === "browser.import_unsupported"
+        ? tr().importUnsupported
+        : (diag.message ? String(diag.message) : tr().runtimeErrorFallback);
+      out.push({
+        severity: diag.severity || "error",
+        message: message,
+        line: line,
+        col: col,
+        endLine: endLine,
+        endCol: endCol,
+        code: diag.code || ""
+      });
+    });
+    return out;
+  }
+
   function setProblems(list) {
     problems = Array.isArray(list) ? list.slice() : [];
     renderProblems();
@@ -1133,8 +1428,9 @@
   function updateRunControls() {
     if (!D.btnRun) return;
     var busy = isBusy();
-    D.btnRun.disabled = busy;
+    D.btnRun.disabled = busy || formatBusy;
     if (D.btnStop) D.btnStop.disabled = !busy;
+    if (D.btnFormat) D.btnFormat.disabled = busy || formatBusy;
     if (D.dialectSelect) D.dialectSelect.disabled = busy;
   }
 
@@ -1281,6 +1577,8 @@
     setProblems([]);
     updateConflict();
     if (editor) renderCursor(editor.cursor());
+    cancelDiagnostics();
+    scheduleDiagnose(150);
     scheduleSave();
   }
 
@@ -1302,6 +1600,8 @@
       setProblems([]);
       updateConflict();
       if (editor) renderCursor(editor.cursor());
+      cancelDiagnostics();
+      scheduleDiagnose(150);
     }
     scheduleSave();
     if (opts.focusTab) focusTabAt(state.open.indexOf(name));
@@ -1336,6 +1636,8 @@
         setProblems([]);
         updateConflict();
         if (editor) renderCursor(editor.cursor());
+        cancelDiagnostics();
+        scheduleDiagnose(150);
       }
     }
     renderTabs();
@@ -1456,6 +1758,7 @@
     if (problems.length) setProblems([]);
     if (editor && editor.setMode) editor.setMode(code, state.dialect);
     updateConflict(code);
+    scheduleDiagnose();
     scheduleSave();
   }
 
@@ -1468,6 +1771,8 @@
       editor.setMode(editor.getCode(), value);
     }
     updateConflict();
+    cancelDiagnostics();
+    scheduleDiagnose(150);
     scheduleSave();
   }
 
@@ -1595,6 +1900,8 @@
     hideRunIndicators();
     if (D.btnOutputCopy) D.btnOutputCopy.disabled = true;
     setProblems([]);
+    cancelDiagnostics();
+    formatBusy = false;
     renderOutputMeta();
     renderOutputEmpty();
     setEngineState("error");
@@ -1619,6 +1926,8 @@
       hideRunIndicators();
       if (D.btnOutputCopy) D.btnOutputCopy.disabled = true;
       setProblems([]);
+      cancelDiagnostics();
+      formatBusy = false;
       renderOutputMeta();
       renderOutputEmpty();
     }
@@ -1634,6 +1943,7 @@
       }
       engine.booted = true;
       setEngineState("ready");
+      scheduleDiagnose(150);
       if (queuedRun) {
         var job = queuedRun;
         queuedRun = null;
@@ -1664,7 +1974,7 @@
   }
 
   function runActive() {
-    if (isBusy()) return;
+    if (isBusy() || formatBusy) return;
     var file = activeFile();
     if (!file) return;
     var code = (editor && editor.getCode) ? editor.getCode() : file.code;
@@ -1676,6 +1986,7 @@
       return;
     }
     maybeAutoSwitchOnRun();
+    cancelDiagnostics();
     setProblems([]);
     resetRunIndicators();
     if (D.output) D.output.textContent = "";
@@ -1783,24 +2094,7 @@
     setEngineState("ready");
 
     if (msg.error) {
-      var diag = msg.error;
-      var line = Math.max(1, (parseInt(diag.line, 10) || 1) - (job.lineOffset || 0));
-      var endLineRaw = parseInt(diag.end_line, 10) || (parseInt(diag.line, 10) || 1);
-      var endLine = Math.max(line, endLineRaw - (job.lineOffset || 0));
-      var col = Math.max(1, parseInt(diag.col, 10) || 1);
-      var endCol = Math.max(col + 1, parseInt(diag.end_col, 10) || (col + 1));
-      var message = "";
-      if (diag.code === "browser.import_unsupported") message = tr().importUnsupported;
-      else message = diag.message ? String(diag.message) : tr().runtimeErrorFallback;
-      setProblems([{
-        severity: diag.severity || "error",
-        message: message,
-        line: line,
-        col: col,
-        endLine: endLine,
-        endCol: endCol,
-        code: diag.code || ""
-      }]);
+      setProblems(mapDiagnostics([msg.error], job.lineOffset || 0));
     }
 
     if (failed) {
@@ -1818,6 +2112,8 @@
     queuedRun = null;
     currentRun = null;
     terminateWorker();
+    cancelDiagnostics();
+    formatBusy = false;
     lastRunSummary = { state: "stopped" };
     if (D.output) D.output.textContent = "";
     if (D.outputWrap) D.outputWrap.classList.remove("has-error");
@@ -2124,6 +2420,80 @@
     focusEditorAfterAction();
   }
 
+  function zipErrorLabels(errors) {
+    var labels = [];
+    (errors || []).forEach(function (code) {
+      var label = tr().zipErrors[code] || tr().projectErrors[code] || tr().projectErrors.generic;
+      if (labels.indexOf(label) === -1) labels.push(label);
+    });
+    return labels;
+  }
+
+  function exportProjectZip() {
+    if (!state) return;
+    if (editor && editor.getCode) {
+      var active = activeFile();
+      if (active) active.code = editor.getCode();
+    }
+    var built = WS.buildZip(state);
+    if (!built.ok) {
+      showNotice({
+        title: tr().zipExportErrorTitle,
+        message: tr().zipExportErrorMessage,
+        list: zipErrorLabels(built.errors)
+      });
+      return;
+    }
+    var cleanName = String(state.name || "").trim().slice(0, WS.LIMITS.MAX_WORKSPACE_NAME) || "Playground";
+    var fileName = WS.fileNameFromWorkspaceName(cleanName) + ".zip";
+    saveDataFile(fileName, built.bytes, "application/zip", { "application/zip": [".zip"] }).then(function (result) {
+      if (result && result.saved) {
+        announce(format(tr().zipExportedAnnounce, { name: fileName }));
+      } else if (result && result.error) {
+        showNotice({
+          title: tr().saveErrorTitle,
+          message: format(tr().saveErrorMessage, { detail: String((result.error && result.error.message) || result.error) })
+        });
+      }
+    });
+  }
+
+  async function handleImportZipFile(file) {
+    if (!file) return;
+    var bytes;
+    try {
+      bytes = await readBinaryFile(file, WS.LIMITS.MAX_ZIP_BYTES);
+    } catch (err) {
+      var message = err && err.message === "size" ? tr().zipImportTooLarge : tr().zipImportReadError;
+      showNotice({ title: tr().zipImportErrorTitle, message: message });
+      return;
+    }
+    var parsed = WS.parseZip(bytes);
+    if (!parsed.ok) {
+      showNotice({
+        title: tr().zipImportErrorTitle,
+        message: tr().zipImportErrorIntro,
+        list: zipErrorLabels(parsed.errors)
+      });
+      return;
+    }
+    var project = parsed.project;
+    var wsName = (project.workspace && project.workspace.name) || "Playground";
+    var ok = await askConfirm({
+      title: tr().zipImportConfirmTitle,
+      message: format(tr().importConfirmMessage, {
+        name: wsName,
+        files: fileCountLabel(project.files.length)
+      }),
+      ok: tr().importBtn,
+      cancel: tr().cancelBtn
+    });
+    if (!ok) return;
+    replaceWorkspace(WS.applyProject(state, project));
+    announce(tr().zipImportedAnnounce);
+    focusEditorAfterAction();
+  }
+
   function replaceWorkspace(nextState) {
     if (queuedRun || currentRun || engine.state === "running" || engine.state === "debugging") {
       runToken += 1;
@@ -2138,9 +2508,12 @@
     firstRun = true;
     drawerSideOpen = false;
     drawerRightOpen = false;
+    cancelDiagnostics();
+    formatBusy = false;
     resetRunState();
     syncFromState();
     scheduleSave();
+    scheduleDiagnose(150);
   }
 
   async function confirmReset() {
@@ -2154,6 +2527,448 @@
     replaceWorkspace(WS.defaultWorkspace(DATA));
     announce(tr().resetAnnounce);
     focusEditorAfterAction();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Formatter                                                          */
+  /* ------------------------------------------------------------------ */
+
+  function formatActive() {
+    if (!state || !editor || formatBusy || isBusy()) return;
+    var file = activeFile();
+    if (!file) return;
+    var original = editor.getCode();
+    file.code = original;
+    if (!String(original).trim()) {
+      announce(tr().emptyCodeNotice);
+      return;
+    }
+    if (!engine.worker || !engine.booted) {
+      if (!engine.worker) bootWorker();
+      showNotice({ title: tr().formatNotReadyTitle, message: tr().formatReadyNotice });
+      return;
+    }
+    cancelDiagnostics();
+    setProblems([]);
+    formatBusy = true;
+    updateRunControls();
+    var fileName = file.name;
+    var dialect = state.dialect;
+    workerRequest("format", { code: original, dialect: dialect }, RUN_TIMEOUT, function (msg) {
+      formatBusy = false;
+      updateRunControls();
+      if (!msg || msg.cancelled || msg.timedOut || msg.postFailed) return;
+      if (!state || !editor || state.active !== fileName) return;
+      if (editor.getCode() !== original) return;
+      var diagnostics = msg.diagnostics && msg.diagnostics.length ? msg.diagnostics : (msg.error ? [msg.error] : []);
+      if (diagnostics.length) {
+        var mapped = mapDiagnostics(diagnostics, 0);
+        setProblems(mapped);
+        panelTouched = true;
+        setActivePanel("problems");
+        var labels = mapped.map(function (item) {
+          return (item.line ? "Ln " + item.line + ": " : "") + item.message;
+        });
+        showNotice({
+          title: format(tr().formatFailedTitle, { name: fileName }),
+          message: tr().formatFailedMessage,
+          list: labels
+        });
+        announce(format(tr().formatFailedAnnounce, { name: fileName }));
+        return;
+      }
+      if (typeof msg.code !== "string") return;
+      if (!msg.changed || msg.code === original) {
+        announce(format(tr().formatUnchangedAnnounce, { name: fileName }));
+        scheduleDiagnose(150);
+        return;
+      }
+      var cursor = editor.cursor ? editor.cursor() : null;
+      editor.replaceAllDocument(msg.code, cursor);
+      file.code = msg.code;
+      setProblems([]);
+      announce(format(tr().formatDoneAnnounce, { name: fileName }));
+      scheduleSave();
+      scheduleDiagnose(150);
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Share links                                                        */
+  /* ------------------------------------------------------------------ */
+
+  function shareErrorsText(errors) {
+    var labels = [];
+    (errors || []).forEach(function (code) {
+      var label;
+      if (code === "too_large") label = tr().shareTooLargeMessage;
+      else if (code === "codec") label = tr().shareCodecError;
+      else label = tr().projectErrors[code] || tr().projectErrors.generic;
+      if (labels.indexOf(label) === -1) labels.push(label);
+    });
+    return labels;
+  }
+
+  function buildShareLink() {
+    if (editor && editor.getCode) {
+      var file = activeFile();
+      if (file) file.code = editor.getCode();
+    }
+    var encoded = WS.encodeShare(state);
+    if (!encoded.ok) return { ok: false, errors: encoded.errors || [] };
+    var base = "";
+    try {
+      base = String(window.location.href || "").split("#")[0];
+    } catch (err) {
+      return { ok: false, errors: ["codec"] };
+    }
+    return {
+      ok: true,
+      url: base + "#w=" + encoded.token,
+      token: encoded.token,
+      chars: encoded.chars,
+      warn: !!encoded.warn
+    };
+  }
+
+  function renderShareMeta() {
+    if (!D.shareMeta || !shareCurrent) return;
+    var count = state && state.files ? state.files.length : 0;
+    D.shareMeta.textContent = format(tr().shareMeta, { files: fileCountLabel(count), chars: shareCurrent.chars });
+    if (D.shareWarn) {
+      D.shareWarn.hidden = !shareCurrent.warn;
+      D.shareWarn.textContent = shareCurrent.warn ? format(tr().shareWarn, { chars: shareCurrent.chars }) : "";
+    }
+  }
+
+  function shareFailureNotice(errors) {
+    var tooLarge = (errors || []).indexOf("too_large") !== -1;
+    showNotice({
+      title: tooLarge ? tr().shareTooLargeTitle : tr().shareBuildFailed,
+      message: tooLarge ? tr().shareTooLargeMessage : "",
+      list: tooLarge ? [] : shareErrorsText(errors)
+    });
+  }
+
+  function openShareDialog() {
+    if (!state) return;
+    var built = buildShareLink();
+    if (!built.ok) {
+      shareFailureNotice(built.errors);
+      return;
+    }
+    shareCurrent = built;
+    if (D.shareLink) D.shareLink.value = built.url;
+    renderShareMeta();
+    openDialog(D.dialogShare);
+    if (D.shareLink) {
+      D.shareLink.focus();
+      try { D.shareLink.select(); } catch (err) { /* ignore */ }
+    }
+  }
+
+  function copyCurrentShareLink() {
+    if (!shareCurrent) return;
+    var url = (D.shareLink && D.shareLink.value) ? D.shareLink.value : shareCurrent.url;
+    copyText(url).then(function () {
+      announce(tr().shareCopiedAnnounce);
+    }, function () {
+      if (D.shareLink) {
+        D.shareLink.focus();
+        try { D.shareLink.select(); } catch (err) { /* ignore */ }
+      }
+      if (D.shareWarn) {
+        D.shareWarn.hidden = false;
+        D.shareWarn.textContent = tr().shareCopyFailed;
+      }
+      announce(tr().shareCopyFailed);
+    });
+  }
+
+  function copyShareLinkDirect() {
+    var built = buildShareLink();
+    if (!built.ok) {
+      shareFailureNotice(built.errors);
+      return;
+    }
+    shareCurrent = built;
+    copyText(built.url).then(function () {
+      announce(tr().shareCopiedAnnounce);
+    }, function () {
+      openShareDialog();
+      announce(tr().shareCopyFailed);
+    });
+  }
+
+  function stripShareHash() {
+    try {
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    } catch (err) { /* ignore */ }
+  }
+
+  async function handleInitialShare() {
+    if (shareLoadBusy) return;
+    var token = WS.extractShareToken(window.location.hash || "");
+    if (!token) return;
+    shareLoadBusy = true;
+    try {
+      await processShareToken(token);
+    } finally {
+      shareLoadBusy = false;
+    }
+  }
+
+  async function processShareToken(token) {
+    var decoded = WS.decodeShare(token);
+    if (!decoded.ok) {
+      showNotice({
+        title: tr().shareInvalidTitle,
+        message: tr().shareInvalidIntro,
+        list: shareErrorsText(decoded.errors)
+      });
+      stripShareHash();
+      return;
+    }
+    var project = decoded.project;
+    var wsName = (project.workspace && project.workspace.name) || "Playground";
+    var ok = await askConfirm({
+      title: tr().shareLoadTitle,
+      message: format(tr().shareLoadMessage, {
+        name: wsName,
+        files: fileCountLabel(project.files.length)
+      }),
+      ok: tr().shareLoadBtn,
+      cancel: tr().cancelBtn
+    });
+    stripShareHash();
+    if (!ok) {
+      announce(tr().shareKeptAnnounce);
+      return;
+    }
+    replaceWorkspace(WS.applyProject(state, project));
+    announce(tr().shareLoadedAnnounce);
+    focusEditorAfterAction();
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Command palette                                                    */
+  /* ------------------------------------------------------------------ */
+
+  function setDialect(value) {
+    if (WS.DIALECTS.indexOf(value) === -1) value = "auto";
+    if (D.dialectSelect) D.dialectSelect.value = value;
+    handleDialectChange();
+  }
+
+  function toggleWrapSetting() {
+    state.settings.wrap = !state.settings.wrap;
+    if (D.btnWrap) D.btnWrap.setAttribute("aria-pressed", state.settings.wrap ? "true" : "false");
+    if (editor && editor.setWrap) editor.setWrap(state.settings.wrap);
+    scheduleSave();
+  }
+
+  function toggleMinimapSetting() {
+    state.settings.minimap = state.settings.minimap === false;
+    if (D.btnMinimap) D.btnMinimap.setAttribute("aria-pressed", state.settings.minimap ? "true" : "false");
+    if (editor && editor.setMinimap) editor.setMinimap(state.settings.minimap);
+    scheduleSave();
+  }
+
+  function openExamplesView() {
+    setSideTab("examples", false);
+    var mode = layoutMode();
+    if (mode === "desktop") {
+      if (state.layout.sideCollapsed) {
+        state.layout.sideCollapsed = false;
+        applyLayout();
+        scheduleSave();
+      }
+    } else if (mode === "tablet") {
+      drawerSideOpen = true;
+      drawerRightOpen = false;
+      applyLayout();
+    } else {
+      setMobilePane("files");
+    }
+  }
+
+  function paletteCommandsList() {
+    var t = tr();
+    var mod = modLabel();
+    var list = [];
+    function add(id, group, label, run, keys, enabled) {
+      list.push({ id: id, group: group, label: label, run: run, keys: keys || null, enabled: enabled || null });
+    }
+    add("run", t.cmdGroupRun, t.cmdRun, runActive, [[mod, "Enter"]], function () { return !isBusy() && !formatBusy; });
+    add("stop", t.cmdGroupRun, t.cmdStop, stopExecution, [["Esc"]], function () { return isBusy(); });
+    add("format", t.cmdGroupRun, t.cmdFormat, formatActive, null, function () { return !isBusy() && !formatBusy; });
+
+    add("new-file", t.cmdGroupFile, t.cmdNewFile, newFile, null, function () { return state.files.length < WS.LIMITS.MAX_FILES; });
+    add("open-krc", t.cmdGroupFile, t.cmdOpenKrc, function () { D.inputOpenKrc.click(); });
+    add("save-krc", t.cmdGroupFile, t.cmdSaveKrc, saveActiveKrc, [[mod, "S"]]);
+    add("rename-file", t.cmdGroupFile, t.cmdRenameFile, function () { if (state.active) renameFile(state.active); });
+    add("delete-file", t.cmdGroupFile, t.cmdDeleteFile, function () { if (state.active) deleteFile(state.active); }, null, function () { return state.files.length > 1; });
+    add("export-json", t.cmdGroupFile, t.cmdExportJson, exportProjectJson);
+    add("import-json", t.cmdGroupFile, t.cmdImportJson, function () { D.inputOpenJson.click(); });
+    add("export-zip", t.cmdGroupFile, t.cmdExportZip, exportProjectZip);
+    add("import-zip", t.cmdGroupFile, t.cmdImportZip, function () { D.inputOpenZip.click(); });
+    add("share", t.cmdGroupFile, t.cmdShare, openShareDialog);
+    add("copy-link", t.cmdGroupFile, t.cmdCopyLink, copyShareLinkDirect);
+
+    add("find", t.cmdGroupEditor, t.cmdFind, function () { if (editor) editor.openSearch(); }, [[mod, "F"]]);
+    add("replace", t.cmdGroupEditor, t.cmdReplace, function () { if (editor) editor.openReplace(); });
+    add("goto", t.cmdGroupEditor, t.cmdGoto, function () { if (editor) editor.goToLine(); }, [[mod, "Alt", "G"]]);
+    add("fold", t.cmdGroupEditor, t.cmdFold, function () { if (editor) { editor.toggleFoldAtCursor(); editor.focus(); } });
+    add("wrap", t.cmdGroupEditor, t.cmdWrap, toggleWrapSetting);
+    add("minimap", t.cmdGroupEditor, t.cmdMinimap, toggleMinimapSetting);
+
+    add("sidebar", t.cmdGroupView, t.cmdSidebar, toggleSidebar);
+    add("panel", t.cmdGroupView, t.cmdPanel, togglePanel);
+    add("examples", t.cmdGroupView, t.cmdExamples, openExamplesView);
+
+    var names = {
+      auto: t.cmdDialectAuto,
+      siulak: t.cmdDialectSiulak,
+      "koto-payang": t.cmdDialectKotoPayang,
+      rawang: t.cmdDialectRawang
+    };
+    var nextDialect = WS.DIALECTS[(WS.DIALECTS.indexOf(state.dialect) + 1) % WS.DIALECTS.length] || "auto";
+    add("dialect-next", t.cmdGroupSettings, format(t.cmdDialectNext, { name: dialectName(nextDialect) }), function () { setDialect(nextDialect); });
+    WS.DIALECTS.forEach(function (code) {
+      var label = names[code] || ("Dialect: " + dialectName(code));
+      add("dialect-" + code, t.cmdGroupSettings, label, function () { setDialect(code); }, null, function () { return state.dialect !== code; });
+    });
+    add("theme", t.cmdGroupSettings, t.cmdTheme, function () { applyTheme(theme === "dark" ? "light" : "dark", true); });
+    add("language", t.cmdGroupSettings, t.cmdLanguage, function () { applyLanguage(lang === "id" ? "en" : "id", true); });
+
+    add("shortcuts", t.cmdGroupWorkspace, t.cmdShortcuts, openShortcuts, [["?"]]);
+    add("licenses", t.cmdGroupWorkspace, t.cmdLicenses, function () { openDialog(D.dialogLicenses); });
+    add("reset", t.cmdGroupWorkspace, t.cmdReset, confirmReset);
+    return list;
+  }
+
+  function fuzzyScore(text, query) {
+    var haystack = String(text || "").toLowerCase();
+    var needle = String(query || "").trim().toLowerCase();
+    if (!needle) return 0;
+    var score = 0;
+    var from = 0;
+    var last = -1;
+    for (var i = 0; i < needle.length; i++) {
+      var ch = needle.charAt(i);
+      if (ch === " ") continue;
+      var found = haystack.indexOf(ch, from);
+      if (found === -1) return -1;
+      if (found === last + 1) score += 6;
+      if (found === 0 || /[\s\-:,./()]/.test(haystack.charAt(found - 1))) score += 4;
+      score -= Math.min(4, found - from);
+      last = found;
+      from = found + 1;
+    }
+    if (haystack.indexOf(needle) !== -1) score += 12;
+    return score;
+  }
+
+  function setPaletteActive(index) {
+    if (index < 0 || index >= paletteItems.length) return;
+    paletteIndex = index;
+    var options = D.paletteList ? D.paletteList.querySelectorAll(".palette-option") : [];
+    Array.prototype.forEach.call(options, function (option, i) {
+      option.setAttribute("aria-selected", i === index ? "true" : "false");
+    });
+    if (D.paletteInput) D.paletteInput.setAttribute("aria-activedescendant", "palette-opt-" + index);
+    var active = byId("palette-opt-" + index);
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest" });
+  }
+
+  function renderPalette(query) {
+    if (!D.paletteList) return;
+    var all = paletteCommandsList();
+    var q = String(query == null ? "" : query);
+    var scored = [];
+    all.forEach(function (item, order) {
+      if (item.enabled && !item.enabled()) return;
+      var score = fuzzyScore(item.label + " " + item.group, q);
+      if (score < 0) return;
+      scored.push({ item: item, score: score, order: order });
+    });
+    scored.sort(function (a, b) { return b.score - a.score || a.order - b.order; });
+    paletteItems = scored.map(function (entry) { return entry.item; });
+    if (!paletteItems.length) paletteIndex = -1;
+    else if (paletteIndex < 0 || paletteIndex >= paletteItems.length) paletteIndex = 0;
+    D.paletteList.textContent = "";
+    var any = paletteItems.length > 0;
+    if (D.paletteEmpty) D.paletteEmpty.hidden = any;
+    D.paletteList.hidden = !any;
+    paletteItems.forEach(function (item, index) {
+      var row = el("li");
+      row.setAttribute("role", "presentation");
+      var button = el("button", "palette-option");
+      button.type = "button";
+      button.id = "palette-opt-" + index;
+      button.setAttribute("role", "option");
+      button.setAttribute("aria-selected", index === paletteIndex ? "true" : "false");
+      button.tabIndex = -1;
+      button.appendChild(el("span", "palette-option-label", item.label));
+      var meta = el("span", "palette-option-meta");
+      if (item.keys && item.keys.length) {
+        item.keys[0].forEach(function (key) { meta.appendChild(el("kbd", null, key)); });
+      } else {
+        meta.appendChild(el("span", null, item.group));
+      }
+      button.appendChild(meta);
+      button.addEventListener("click", function () { runPaletteCommand(item); });
+      button.addEventListener("mousemove", function () { setPaletteActive(index); });
+      row.appendChild(button);
+      D.paletteList.appendChild(row);
+    });
+    if (any) {
+      D.paletteInput.setAttribute("aria-activedescendant", "palette-opt-" + paletteIndex);
+      var active = byId("palette-opt-" + paletteIndex);
+      if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest" });
+    } else {
+      D.paletteInput.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function runPaletteCommand(item) {
+    if (!item) return;
+    if (item.enabled && !item.enabled()) return;
+    if (D.dialogPalette && D.dialogPalette.open) D.dialogPalette.close("run");
+    try {
+      item.run();
+    } catch (err) { /* ignore */ }
+  }
+
+  function openPalette() {
+    if (!D.dialogPalette) return;
+    if (document.querySelector("dialog[open]")) return;
+    paletteIndex = 0;
+    if (D.paletteInput) D.paletteInput.value = "";
+    renderPalette("");
+    openDialog(D.dialogPalette);
+    if (D.paletteInput) D.paletteInput.focus();
+  }
+
+  function handlePaletteKeydown(evt) {
+    var key = evt.key;
+    if (key === "ArrowDown" || key === "ArrowUp" || key === "Home" || key === "End") {
+      if (!paletteItems.length) return;
+      evt.preventDefault();
+      var next = paletteIndex;
+      if (key === "ArrowDown") next = (paletteIndex + 1) % paletteItems.length;
+      else if (key === "ArrowUp") next = (paletteIndex - 1 + paletteItems.length) % paletteItems.length;
+      else if (key === "Home") next = 0;
+      else next = paletteItems.length - 1;
+      setPaletteActive(next);
+      return;
+    }
+    if (key === "Enter") {
+      evt.preventDefault();
+      if (paletteItems[paletteIndex]) runPaletteCommand(paletteItems[paletteIndex]);
+    }
   }
 
   /* ------------------------------------------------------------------ */
@@ -2256,6 +3071,7 @@
         items: [
           { label: tr().scRun, keys: [[mod, "Enter"]] },
           { label: tr().scStop, keys: [["Esc"]] },
+          { label: tr().scPalette, keys: [[mod, "Shift", "P"], ["F1"]] },
           { label: tr().scSave, keys: [[mod, "S"]] },
           { label: tr().scOpen, keys: [[mod, "O"]] },
           { label: tr().scShortcuts, keys: [["?"], [mod, "/"]] }
@@ -2373,6 +3189,10 @@
       case "save-krc": saveActiveKrc(); break;
       case "export-json": exportProjectJson(); break;
       case "import-json": D.inputOpenJson.click(); break;
+      case "export-zip": exportProjectZip(); break;
+      case "import-zip": D.inputOpenZip.click(); break;
+      case "format-file": formatActive(); break;
+      case "share-workspace": openShareDialog(); break;
       case "shortcuts": openShortcuts(); break;
       case "licenses": openDialog(D.dialogLicenses); break;
       case "reset-workspace": confirmReset(); break;
@@ -2432,6 +3252,13 @@
     var target = evt.target;
     var key = evt.key;
     var mod = evt.ctrlKey || evt.metaKey;
+
+    if ((key === "F1" && !mod && !evt.altKey && !evt.shiftKey) ||
+        (mod && evt.shiftKey && !evt.altKey && (key === "p" || key === "P"))) {
+      evt.preventDefault();
+      openPalette();
+      return;
+    }
 
     if (key === "Escape") {
       if (menuOpen) {
@@ -2633,6 +3460,15 @@
     D.shortcutsFilter = byId("shortcuts-filter");
     D.shortcutsList = byId("shortcuts-list");
     D.dialogLicenses = byId("dialog-licenses");
+    D.dialogShare = byId("dialog-share");
+    D.shareLink = byId("share-link");
+    D.shareMeta = byId("share-meta");
+    D.shareWarn = byId("share-warn");
+    D.shareCopy = byId("share-copy");
+    D.dialogPalette = byId("dialog-palette");
+    D.paletteInput = byId("palette-input");
+    D.paletteList = byId("palette-list");
+    D.paletteEmpty = byId("palette-empty");
     D.pgDialogs = document.querySelectorAll("dialog.pg-dialog");
     D.closeDialogBtns = document.querySelectorAll("[data-close-dialog]");
     D.skipLinks = document.querySelectorAll("a.skip");
@@ -2662,6 +3498,9 @@
     D.dialectSelect.addEventListener("change", handleDialectChange);
     D.btnRun.addEventListener("click", runActive);
     D.btnStop.addEventListener("click", stopExecution);
+    D.btnFormat.addEventListener("click", formatActive);
+    D.btnShare.addEventListener("click", openShareDialog);
+    D.btnPalette.addEventListener("click", openPalette);
     D.btnToggleSide.addEventListener("click", toggleSidebar);
     D.btnTogglePanel.addEventListener("click", togglePanel);
 
@@ -2711,18 +3550,8 @@
       });
     });
 
-    D.btnWrap.addEventListener("click", function () {
-      state.settings.wrap = !state.settings.wrap;
-      D.btnWrap.setAttribute("aria-pressed", state.settings.wrap ? "true" : "false");
-      if (editor) editor.setWrap(state.settings.wrap);
-      scheduleSave();
-    });
-    D.btnMinimap.addEventListener("click", function () {
-      state.settings.minimap = state.settings.minimap === false;
-      D.btnMinimap.setAttribute("aria-pressed", state.settings.minimap ? "true" : "false");
-      if (editor) editor.setMinimap(state.settings.minimap);
-      scheduleSave();
-    });
+    D.btnWrap.addEventListener("click", toggleWrapSetting);
+    D.btnMinimap.addEventListener("click", toggleMinimapSetting);
     D.btnFind.addEventListener("click", function () {
       if (editor) editor.openSearch();
     });
@@ -2752,6 +3581,8 @@
     D.btnSaveKrc.addEventListener("click", saveActiveKrc);
     D.btnExportJson.addEventListener("click", exportProjectJson);
     D.btnImportJson.addEventListener("click", function () { D.inputOpenJson.click(); });
+    D.btnExportZip.addEventListener("click", exportProjectZip);
+    D.btnImportZip.addEventListener("click", function () { D.inputOpenZip.click(); });
 
     D.inputOpenKrc.addEventListener("change", function () {
       var file = D.inputOpenKrc.files && D.inputOpenKrc.files[0];
@@ -2762,6 +3593,11 @@
       var file = D.inputOpenJson.files && D.inputOpenJson.files[0];
       D.inputOpenJson.value = "";
       if (file) handleImportJsonFile(file);
+    });
+    D.inputOpenZip.addEventListener("change", function () {
+      var file = D.inputOpenZip.files && D.inputOpenZip.files[0];
+      D.inputOpenZip.value = "";
+      if (file) handleImportZipFile(file);
     });
 
     setupSplitter(D.splitLeft, "left");
@@ -2785,6 +3621,14 @@
       if (activeConfirm) resolveConfirm(false);
     });
     if (D.wordClose) D.wordClose.addEventListener("click", function () { D.dialogWord.close(); });
+    if (D.shareCopy) D.shareCopy.addEventListener("click", copyCurrentShareLink);
+    if (D.paletteInput) {
+      D.paletteInput.addEventListener("input", function () {
+        paletteIndex = 0;
+        renderPalette(D.paletteInput.value);
+      });
+      D.paletteInput.addEventListener("keydown", handlePaletteKeydown);
+    }
 
     D.promptForm.addEventListener("submit", function (evt) {
       evt.preventDefault();
@@ -2886,6 +3730,7 @@
     });
     window.addEventListener("online", updateOffline);
     window.addEventListener("offline", updateOffline);
+    window.addEventListener("hashchange", handleInitialShare);
     window.addEventListener("pagehide", flushSave);
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState === "hidden") flushSave();
@@ -2962,6 +3807,7 @@
     syncFromState();
     applyLanguage(lang, false);
     resetRunState();
+    handleInitialShare();
     updateOffline();
     if (storageFailed && D.storageWarning) D.storageWarning.hidden = false;
     if (D.btnRun) D.btnRun.setAttribute("title", format(tr().runTitle, { mod: modLabel() }));
