@@ -7,6 +7,7 @@ repository examples, dialect files, core catalog, and tutorial glossaries.
 `build.py` runs it with the other offline suites.
 """
 import hashlib
+import html
 import json
 import pathlib
 import re
@@ -343,7 +344,7 @@ def test_shell():
     for token in ("cm-breakpoint-gutter", "cm-breakpoint-dot",
                   "cm-debug-line", "setBreakpoints", "getBreakpoints",
                   "toggleBreakpoint", "setDebugLine", "breakpointField",
-                  "debugLineField"):
+                  "debugLineField", "contentAttributes", "setLabel"):
         check(token in editor, "phase 3 editor exposes " + token)
 
 
@@ -452,9 +453,88 @@ def test_pwa():
                   'register("sw.js", { scope: "./", updateViaCache: "none" })',
                   "navigator.serviceWorker.ready", "controllerchange",
                   'type: "SKIP_WAITING"', "beforeinstallprompt", "appinstalled",
-                  "setupServiceWorker", "renderUpdateBanner", "renderOfflineNote",
-                  "promptInstall", "reloadForUpdate", "pwa.readyPromise"):
+                  "setupServiceWorker", "renderUpdateBanner", "clearUpdateBanner",
+                  "renderOfflineNote", "promptInstall", "reloadForUpdate",
+                  "pwa.readyPromise"):
         check(token in script, "playground controller wires PWA token " + token)
+
+
+def test_accessibility_and_network():
+    text = INDEX.read_text(encoding="utf-8")
+    ids = set(re.findall(r'\sid="([^"]+)"', text))
+    check("<main" in text and "<header" in text and "<footer" in text,
+          "playground shell has main, header, and footer landmarks")
+    check('role="status"' in text and 'aria-live="polite"' in text,
+          "playground shell declares a polite live region")
+    for tag in re.findall(r'<dialog\b[^>]*>', text):
+        label = re.search(r'aria-labelledby="([^"]+)"', tag)
+        check(bool(label) and label.group(1) in ids,
+              "dialog is labelled by an existing heading", tag[:90])
+
+    labels_for = set(re.findall(r'<label\b[^>]*\sfor="([^"]+)"', text))
+    for match in re.finditer(r'<(input|textarea|select)\b([^>]*)>', text):
+        kind, attrs = match.group(1), match.group(2)
+        if 'type="file"' in attrs and " hidden" in attrs:
+            continue
+        field_id = re.search(r'\sid="([^"]+)"', attrs)
+        name = field_id.group(1) if field_id else ""
+        wrapped = bool(name) and bool(re.search(
+            r'<label\b[^>]*>(?:(?!</label>).)*\sid="' + re.escape(name) + r'"(?:(?!</label>).)*</label>',
+            text, re.S))
+        aria = any(attr in attrs for attr in
+                   ("aria-label=", "aria-labelledby=", "data-en-aria="))
+        check(bool(name) and (name in labels_for or wrapped or aria),
+              "form control is labelled: " + (name or kind),
+              attrs[:100])
+
+    dynamic_buttons = {"prompt-cancel", "prompt-submit", "confirm-cancel",
+                       "confirm-ok", "notice-close"}
+    for match in re.finditer(r'<button\b([^>]*)>(.*?)</button>', text, re.S):
+        attrs, inner = match.group(1), match.group(2)
+        field_id = re.search(r'\sid="([^"]+)"', attrs)
+        if field_id and field_id.group(1) in dynamic_buttons:
+            continue
+        visible = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+        named = bool(visible) or any(attr in attrs for attr in
+                                     ("aria-label=", "aria-labelledby=", "data-en-aria="))
+        check(named, "button has an accessible name",
+              (field_id.group(1) if field_id else attrs[:80]))
+    for match in re.finditer(r'<a\b([^>]*)>(.*?)</a>', text, re.S):
+        attrs, inner = match.group(1), match.group(2)
+        visible = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+        named = bool(visible) or any(attr in attrs for attr in
+                                     ("aria-label=", "aria-labelledby=", "data-en-aria="))
+        check(named, "link has an accessible name", attrs[:80])
+    for match in re.finditer(r'<[^>]*role="tab"[^>]*>', text):
+        tag = match.group(0)
+        selected = re.search(r'aria-selected="(true|false)"', tag)
+        controls = re.search(r'aria-controls="([^"]+)"', tag)
+        check(bool(selected) and bool(controls) and controls.group(1) in ids,
+              "tab declares aria-selected and a valid panel", tag[:100])
+    for match in re.finditer(r'<[^>]*role="tabpanel"[^>]*>', text):
+        tag = match.group(0)
+        label = re.search(r'aria-labelledby="([^"]+)"', tag)
+        check(bool(label) and label.group(1) in ids,
+              "tab panel is labelled by its tab", tag[:100])
+
+    remote = set()
+    for rel in ("playground.js", "editor.js", "workspace.js", "worker.js", "sw.js"):
+        content = (PLAYGROUND / rel).read_text(encoding="utf-8")
+        for url in re.findall(r'https?://[^\s"\'<>)]+', content):
+            remote.add((rel, url))
+    allowed = {
+        ("playground.js", "http://www.w3.org/2000/svg"),
+        ("playground.js", "https://github.com/ffrizzyy/kerinci-lang/blob/main/"),
+        ("worker.js", "https://cdn.jsdelivr.net/pyodide/v"),
+        ("sw.js", "https://cdn.jsdelivr.net/pyodide/v"),
+    }
+    check(remote <= allowed, "playground scripts reference only allowlisted networks",
+          sorted(remote - allowed))
+    worker = (PLAYGROUND / "worker.js").read_text(encoding="utf-8")
+    worker_files = re.search(r"var FILES = \[(.*?)\];", worker, re.S)
+    worker_list = re.findall(r'"([^"]+)"', worker_files.group(1)) if worker_files else []
+    check(tuple(worker_list) == tuple(siapkan_engine.FILES),
+          "worker stages every engine file", worker_list)
 
 
 NODE_LOGIC_SCRIPT = r"""
@@ -655,6 +735,8 @@ def main():
     test_shell()
     print("== PWA manifest, service worker, and install hooks ==")
     test_pwa()
+    print("== accessibility and network allowlist ==")
+    test_accessibility_and_network()
     print("== vendored assets and syntax ==")
     test_vendor_and_scripts()
     print("== workspace and editor logic ==")

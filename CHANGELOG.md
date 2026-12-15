@@ -26,6 +26,7 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
   live in `assets/incung/` and ship in the starter pack and standalone apps.
 
 **Added**
+- **Playground** at [ffrizzyy.github.io/kerinci-lang/playground/](https://ffrizzyy.github.io/kerinci-lang/playground/): a full browser IDE with multiple files and tabs, CodeMirror 6 highlighting/completion/hover/folding/find-replace/minimap, dialect picker, examples, recorded step debugger with breakpoints and variables/call stack, inline diagnostics and Problems panel, formatter, JSON/ZIP project import/export and `.krc` files, compressed share links, localStorage autosave, command palette, keyboard shortcuts, licenses dialog, English/Indonesian UI, light/dark themes, and a locally bundled editor. Pyodide loads automatically in a Web Worker after first paint; a manifest, icons, and scoped service worker cache the shell, engine, and pinned runtime for offline use and offer install/update prompts. The homepage header links to it as **Compiler** while the quick runner stays.
 - `dialects/rawang.json` and `dialects/rawang.md`: Rawang is `approved`,
   revision 2. All 137 IDs are answered from Muhammad Adjie Alfarisi's worksheet
   and every row is reviewed.

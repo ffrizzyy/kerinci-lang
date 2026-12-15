@@ -1077,6 +1077,7 @@
       },
       setMode: function () {},
       setLang: function () {},
+      setLabel: function (label) { area.setAttribute("aria-label", label || "Code editor"); },
       setTheme: function () {},
       setWrap: function (on) { wrap = !!on; updateWrap(); },
       setMinimap: function () {},
@@ -1139,6 +1140,7 @@
     var langCompartment = new CM.state.Compartment();
     var wrapCompartment = new CM.state.Compartment();
     var phrasesCompartment = new CM.state.Compartment();
+    var labelCompartment = new CM.state.Compartment();
     var changeSilent = false;
     var wrapOn = !!opts.wrap;
     var minimapOn = opts.minimap !== false;
@@ -1291,6 +1293,9 @@
         }, { hoverTime: 350 }),
         themeCompartment.of(makeTheme(themeDark)),
         phrasesCompartment.of(CM.state.EditorState.phrases.of(PHRASES[getLang()] || {})),
+        labelCompartment.of(CM.view.EditorView.contentAttributes.of({
+          "aria-label": String(opts.editorLabel || "Code editor")
+        })),
         wrapCompartment.of(wrapOn ? CM.view.EditorView.lineWrapping : []),
         langCompartment.of([
           makeLanguage(initialInfo),
@@ -1605,6 +1610,13 @@
       setLang: function () {
         view.dispatch({
           effects: phrasesCompartment.reconfigure(CM.state.EditorState.phrases.of(PHRASES[getLang()] || {}))
+        });
+      },
+      setLabel: function (label) {
+        view.dispatch({
+          effects: labelCompartment.reconfigure(CM.view.EditorView.contentAttributes.of({
+            "aria-label": String(label || "Code editor")
+          }))
         });
       },
       setTheme: function (dark) {

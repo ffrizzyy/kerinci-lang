@@ -1037,6 +1037,7 @@
     if (persist) writeStore(STORAGE_LANG, lang);
 
     if (editor && editor.setLang) editor.setLang();
+    if (editor && editor.setLabel) editor.setLabel(tr().editorLabel);
     renderExamples();
     renderTabs();
     renderFileList();

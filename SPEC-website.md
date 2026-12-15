@@ -1,8 +1,8 @@
 # Website spec (GitHub Pages)
 
-Status: **decisions recorded; awaiting go-ahead for Phase 1**. No site files
-have been created and GitHub Pages is not enabled on `ffrizzyy/kerinci-lang`
-yet.
+Status: **implemented and published**; the companion full IDE at
+`/playground/` is specified in `SPEC-playground.md`. The sticky header now
+links **Compiler** to `playground/` and the homepage quick runner remains.
 
 Target URL: `https://ffrizzyy.github.io/kerinci-lang/`
 
@@ -31,7 +31,7 @@ at most one concise definition line in the hero.
 | Topic | Decision |
 |---|---|
 | Language | Bilingual English/Indonesian toggle; default from browser language (`navigator.language` starting with `id` → Indonesian, otherwise English); saved in `localStorage` key `kerincilang-lang`; `<html lang>` updated; English is the no-JS fallback. |
-| Structure | Single page with anchors: hero, `#coba`, `#dialek`, `#mulai`, `#belajar`, credits, footer. Tutorial/docs stay on GitHub. |
+| Structure | Single page with anchors: hero, `#coba`, `#dialek`, `#mulai`, `#belajar`, credits, footer, plus a top-nav **Compiler** link and "Open playground" actions to `playground/`. Tutorial/docs stay on GitHub. |
 | Site folder / deploy | `site/` + official GitHub Actions Pages workflow; `docs/` design Markdown untouched. |
 | URL | `https://ffrizzyy.github.io/kerinci-lang/` (no custom domain for now). |
 | Go live | Build, test, and show light/dark + mobile + EN/ID previews first; enable Pages only after explicit approval. |
@@ -77,6 +77,7 @@ site/
   app.js
   runner.js                       (lazy live runner UI)
   runner-worker.js                (Pyodide worker, loaded only on demand)
+  playground/                     (full IDE workspace; see SPEC-playground.md)
   examples.js                     (generated code/output translations)
   fonts/Incung-Regular.ttf        (or .woff2; copied from assets/incung)
   fonts/OFL.txt
@@ -172,8 +173,9 @@ checked for parity in tests.
 ### 7.1 Sticky header
 
 - Brand (logo + `KerinciLang` + version pill) linking to `#top`.
-- Short anchor links with small icons: **Coba** (`#coba`), **Dialek**
-  (`#dialek`), **Mulai** (`#mulai`), **Belajar** (`#belajar`).
+- Short links with small icons: **Compiler** (`playground/`), **Words**
+  (`#kata`), **Dialects** (`#dialek`), **Get app** (`#mulai`), **Learn**
+  (`#belajar`).
 - Right-side icon controls: language toggle (`EN/ID`), theme toggle, GitHub
   repository link.
 - Translucent paper background, ink bottom border, backdrop blur.
@@ -185,8 +187,9 @@ checked for parity in tests.
   tagline/eyebrow): "A programming language with words from the Kerinci
   language, built to help preserve and promote it."
 - Compact icon fact pills: `MIT`, `Python 3.9+`, `3 dialects`.
-- Actions with icons: primary **Coba** → `#coba`, secondary **Unduh** → `#mulai`,
-  icon link to GitHub.
+- Actions with icons: primary **Start compiler** (opens the quick runner),
+  secondary **Open playground** → `playground/`, secondary **Get started** →
+  `#mulai`, icon link to GitHub.
 - Right-hand visual: ink-bordered editor card showing a short Siulak program
   (`# dialek: siulak` header) and an output card underneath with its real
   output. Every snippet/output is test-verified. No extra explanatory text

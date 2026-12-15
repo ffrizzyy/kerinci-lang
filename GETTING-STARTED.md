@@ -135,7 +135,7 @@ program still runs. The dialects included in this release are `siulak`
 
 ## 8. Learn the language
 
-With the source folder, open **[tutorial/README.md](tutorial/README.md)** and work through the 13 lessons in order; the same tutorial is online at <https://github.com/ffrizzyy/kerinci-lang/tree/main/tutorial>. Every example in the lessons can be copied and run exactly as shown, and its output is printed underneath. When you meet a word you do not know, look it up in the **[glossary](tutorial/glossary.md)**.
+With the source folder, open **[tutorial/README.md](tutorial/README.md)** and work through the 13 lessons in order; the same tutorial is online at <https://github.com/ffrizzyy/kerinci-lang/tree/main/tutorial>. Every example in the lessons can be copied and run exactly as shown, and its output is printed underneath. Want to try code without installing anything? Open the **[Playground](https://ffrizzyy.github.io/kerinci-lang/playground/)** in a browser. When you meet a word you do not know, look it up in the **[glossary](tutorial/glossary.md)**.
 
 More programs to read and run are in the `examples/` folder of the source download:
 
