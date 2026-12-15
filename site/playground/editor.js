@@ -501,6 +501,31 @@
       },
       ".cm-lineNumbers .cm-gutterElement": { padding: "0 8px 0 10px", minWidth: "28px" },
       ".cm-foldGutter .cm-gutterElement": { padding: "0 4px", cursor: "pointer" },
+      ".cm-breakpoint-gutter": { width: "18px", cursor: "pointer" },
+      ".cm-breakpoint-gutter .cm-gutterElement": {
+        padding: "0",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        cursor: "pointer"
+      },
+      ".cm-breakpoint-marker": { display: "flex", alignItems: "center", justifyContent: "center" },
+      ".cm-breakpoint-dot": {
+        display: "block",
+        width: "9px",
+        height: "9px",
+        borderRadius: "50%",
+        backgroundColor: "var(--coral)",
+        boxShadow: "0 0 0 1px var(--code-bg)"
+      },
+      ".cm-debug-line": {
+        backgroundColor: "var(--debug-line)",
+        boxShadow: "inset 3px 0 0 var(--status-debug)"
+      },
+      ".cm-debug-line-error": {
+        backgroundColor: "var(--debug-line-error)",
+        boxShadow: "inset 3px 0 0 var(--coral)"
+      },
       ".cm-activeLine": { backgroundColor: "var(--code-active-line)" },
       ".cm-activeLineGutter": { backgroundColor: "var(--code-active-line)", color: "var(--ink)" },
       ".cm-selectionBackground, &.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-content ::selection": {
@@ -1019,6 +1044,7 @@
     host.appendChild(area);
     var wrap = opts.wrap;
     var picker = opts.picker || "auto";
+    var breakpoints = [];
     function updateWrap() { area.classList.toggle("wrap-on", !!wrap); }
     updateWrap();
     function cursor() {
@@ -1072,6 +1098,30 @@
       cursor: cursor,
       wordInfoAtCursor: function () { return null; },
       refreshMinimap: function () {},
+      setBreakpoints: function (lines) {
+        breakpoints = [];
+        (lines || []).forEach(function (n) {
+          n = Math.floor(Number(n));
+          if (isFinite(n) && n >= 1 && breakpoints.indexOf(n) === -1) breakpoints.push(n);
+        });
+        breakpoints.sort(function (a, b) { return a - b; });
+      },
+      getBreakpoints: function () {
+        var lineCount = area.value.split("\n").length;
+        return breakpoints.filter(function (n) { return n >= 1 && n <= lineCount; });
+      },
+      toggleBreakpoint: function (line) {
+        line = Math.floor(Number(line));
+        if (!isFinite(line) || line < 1) return false;
+        var idx = breakpoints.indexOf(line);
+        var added = idx === -1;
+        if (added) breakpoints.push(line);
+        else breakpoints.splice(idx, 1);
+        breakpoints.sort(function (a, b) { return a - b; });
+        if (opts.onBreakpointsChange) opts.onBreakpointsChange(breakpoints.slice(), line, added);
+        return added;
+      },
+      setDebugLine: function () {},
       destroy: function () { area.remove(); }
     };
   }
@@ -1097,6 +1147,82 @@
     var minimap = null;
     var controller = null;
 
+    var breakpointMarker = new CM.view.GutterMarker();
+    breakpointMarker.elementClass = "cm-breakpoint-marker";
+    breakpointMarker.toDOM = function () {
+      var dot = document.createElement("span");
+      dot.className = "cm-breakpoint-dot";
+      dot.setAttribute("aria-hidden", "true");
+      return dot;
+    };
+    breakpointMarker.eq = function (other) { return other === breakpointMarker; };
+
+    var setBreakpointsEffect = CM.state.StateEffect.define();
+    var debugLineEffect = CM.state.StateEffect.define();
+
+    function buildBreakpointSet(doc, lines) {
+      var seen = {};
+      var ranges = [];
+      (lines || []).forEach(function (n) {
+        n = Math.floor(Number(n));
+        if (!isFinite(n) || n < 1 || n > doc.lines || seen[n]) return;
+        seen[n] = true;
+        ranges.push(breakpointMarker.range(doc.line(n).from));
+      });
+      ranges.sort(function (a, b) { return a.from - b.from; });
+      return ranges.length ? CM.state.RangeSet.of(ranges, true) : CM.state.RangeSet.empty;
+    }
+
+    var breakpointField = CM.state.StateField.define({
+      create: function () { return CM.state.RangeSet.empty; },
+      update: function (set, tr) {
+        set = set.map(tr.changes);
+        for (var i = 0; i < tr.effects.length; i++) {
+          if (tr.effects[i].is(setBreakpointsEffect)) {
+            set = buildBreakpointSet(tr.state.doc, tr.effects[i].value);
+          }
+        }
+        return set;
+      }
+    });
+
+    var debugLineField = CM.state.StateField.define({
+      create: function () { return CM.view.Decoration.none; },
+      update: function (deco, tr) {
+        if (tr.docChanged) deco = CM.view.Decoration.none;
+        else deco = deco.map(tr.changes);
+        for (var i = 0; i < tr.effects.length; i++) {
+          var effect = tr.effects[i];
+          if (!effect.is(debugLineEffect)) continue;
+          var value = effect.value;
+          if (!value || !value.line) {
+            deco = CM.view.Decoration.none;
+          } else {
+            var lineNo = Math.max(1, Math.min(tr.state.doc.lines, value.line));
+            var cls = value.kind === "error" ? "cm-debug-line cm-debug-line-error" : "cm-debug-line";
+            deco = CM.view.Decoration.set([
+              CM.view.Decoration.line({ class: cls }).range(tr.state.doc.line(lineNo).from)
+            ]);
+          }
+        }
+        return deco;
+      },
+      provide: function (field) { return CM.view.EditorView.decorations.from(field); }
+    });
+
+    function breakpointLinesOf(st) {
+      var lines = [];
+      var set = st.field(breakpointField);
+      var iter = set.iter();
+      var last = 0;
+      while (iter.value) {
+        var n = st.doc.lineAt(iter.from).number;
+        if (n !== last) { lines.push(n); last = n; }
+        iter.next();
+      }
+      return lines;
+    }
+
     var state = CM.state.EditorState.create({
       doc: String(opts.code || ""),
       extensions: [
@@ -1106,6 +1232,21 @@
         CM.language.indentUnit.of("    "),
         CM.view.lineNumbers(),
         CM.view.highlightActiveLineGutter(),
+        CM.view.gutter({
+          class: "cm-breakpoint-gutter",
+          markers: function (view) { return view.state.field(breakpointField); },
+          initialSpacer: function () { return breakpointMarker; },
+          domEventHandlers: {
+            mousedown: function (view, line, event) {
+              if (event && typeof event.button === "number" && event.button !== 0) return false;
+              var number = view.state.doc.lineAt(line.from).number;
+              if (controller && controller.toggleBreakpoint) controller.toggleBreakpoint(number);
+              return true;
+            }
+          }
+        }),
+        breakpointField,
+        debugLineField,
         CM.view.highlightSpecialChars(),
         CM.commands.history(),
         CM.view.drawSelection(),
@@ -1547,6 +1688,42 @@
       cursor: function () { return cursorInfo(view.state); },
       wordInfoAtCursor: function () { return plainWordInfo(controller, getLang()); },
       refreshMinimap: function () { if (minimap) minimap.schedule(); },
+      setBreakpoints: function (lines) {
+        view.dispatch({ effects: setBreakpointsEffect.of(lines || []) });
+      },
+      getBreakpoints: function () {
+        var lines = breakpointLinesOf(view.state);
+        var limit = view.state.doc.lines;
+        return lines.filter(function (n) { return n >= 1 && n <= limit; });
+      },
+      toggleBreakpoint: function (line) {
+        line = Math.floor(Number(line));
+        var docLines = view.state.doc.lines;
+        if (!isFinite(line) || line < 1 || line > docLines) return false;
+        var current = breakpointLinesOf(view.state);
+        var idx = current.indexOf(line);
+        var added = idx === -1;
+        if (added) current.push(line);
+        else current.splice(idx, 1);
+        current.sort(function (a, b) { return a - b; });
+        view.dispatch({ effects: setBreakpointsEffect.of(current) });
+        if (opts.onBreakpointsChange) opts.onBreakpointsChange(current.slice(), line, added);
+        return added;
+      },
+      setDebugLine: function (line, kind) {
+        line = Math.floor(Number(line));
+        var effects = [];
+        if (isFinite(line) && line >= 1) {
+          var docLines = view.state.doc.lines;
+          var clamped = Math.max(1, Math.min(docLines, line));
+          var lineStart = view.state.doc.line(clamped).from;
+          effects.push(debugLineEffect.of({ line: clamped, kind: kind || "step" }));
+          effects.push(CM.view.EditorView.scrollIntoView(lineStart, { y: "center" }));
+        } else {
+          effects.push(debugLineEffect.of(null));
+        }
+        view.dispatch({ effects: effects });
+      },
       destroy: function () {
         disposed = true;
         if (minimap) minimap.destroy();

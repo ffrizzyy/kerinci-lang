@@ -160,6 +160,44 @@
       formatFailedAnnounce: "Could not format {name} — fix the problems first.",
       formatFailedTitle: "Could not format {name}",
       formatFailedMessage: "Fix these problems, then try Format again:",
+      debugWaitingMeta: "Waiting for the engine to record the trace…",
+      debugRecordingMeta: "Debugging {file}…",
+      debugPausedMeta: "Paused at line {line} · step {step} / {total}",
+      debugPausedAnnounce: "Paused at line {line}.",
+      debugFinishedAnnounce: "Debugging finished in {ms}.",
+      debugFailedAnnounce: "Debugging stopped on an error in {ms}.",
+      debugStoppedAnnounce: "Debugging stopped.",
+      debugLostNotice: "Debugging stopped because the engine stopped responding. Press Debug to try again.",
+      debugLostAnnounce: "Debugging stopped because the engine stopped responding.",
+      debugBpSetAnnounce: "Breakpoint added at line {line}.",
+      debugBpRemovedAnnounce: "Breakpoint removed at line {line}.",
+      debugStatusLoading: "Preparing debug trace…",
+      debugStatusPaused: "Paused at line {line}, col {col} · in {function}",
+      debugStatusError: "Stopped at runtime error on line {line}, col {col}",
+      debugStatusFinished: "Trace finished · {total} steps",
+      debugStatusNoSteps: "Trace finished with no recorded steps",
+      debugStatusLimit: "Trace stopped at the 20,000 step limit",
+      debugCounter: "Step {step} / {total}",
+      debugNoteTraceTruncated: "The trace reached the 20,000 step limit; later steps are not recorded.",
+      debugNoteOutputTruncated: "Program output was shortened to 64 KB.",
+      debugNoLocals: "No local variables at this step.",
+      debugNoGlobals: "No global variables at this step.",
+      debugNoStack: "No stack frames recorded.",
+      debugFrameLoc: "Ln {line}, Col {col}",
+      cmdGroupDebug: "Debugger",
+      cmdDebug: "Debug active file",
+      cmdContinue: "Continue debugging",
+      cmdStepOver: "Step over",
+      cmdStepInto: "Step into",
+      cmdStepOut: "Step out",
+      cmdRestartDebug: "Restart debugging",
+      cmdToggleBreakpoint: "Toggle breakpoint at cursor line",
+      scDebugger: "Debugger",
+      scDebug: "Start debugging / Continue",
+      scStepOver: "Step over",
+      scStepInto: "Step into",
+      scStepOut: "Step out",
+      scBreakpoint: "Toggle breakpoint on cursor line",
       zipExportedAnnounce: "Project exported as {name}.",
       zipExportErrorTitle: "Could not export ZIP",
       zipExportErrorMessage: "The project could not be packed into a ZIP file:",
@@ -409,6 +447,44 @@
       formatFailedAnnounce: "Tidak dapat merapikan {name} — perbaiki masalahnya dulu.",
       formatFailedTitle: "Tidak dapat merapikan {name}",
       formatFailedMessage: "Perbaiki masalah berikut, lalu coba Rapikan lagi:",
+      debugWaitingMeta: "Menunggu mesin merekam jejak…",
+      debugRecordingMeta: "Men-debug {file}…",
+      debugPausedMeta: "Berhenti di baris {line} · langkah {step} / {total}",
+      debugPausedAnnounce: "Berhenti di baris {line}.",
+      debugFinishedAnnounce: "Debug selesai dalam {ms}.",
+      debugFailedAnnounce: "Debug berhenti karena kesalahan dalam {ms}.",
+      debugStoppedAnnounce: "Debug dihentikan.",
+      debugLostNotice: "Debug dihentikan karena mesin berhenti merespons. Tekan Debug untuk mencoba lagi.",
+      debugLostAnnounce: "Debug dihentikan karena mesin berhenti merespons.",
+      debugBpSetAnnounce: "Titik henti ditambahkan di baris {line}.",
+      debugBpRemovedAnnounce: "Titik henti dihapus di baris {line}.",
+      debugStatusLoading: "Menyiapkan jejak debug…",
+      debugStatusPaused: "Berhenti di baris {line}, kol {col} · di {function}",
+      debugStatusError: "Berhenti pada kesalahan runtime di baris {line}, kol {col}",
+      debugStatusFinished: "Jejak selesai · {total} langkah",
+      debugStatusNoSteps: "Jejak selesai tanpa langkah tercatat",
+      debugStatusLimit: "Jejak berhenti di batas 20.000 langkah",
+      debugCounter: "Langkah {step} / {total}",
+      debugNoteTraceTruncated: "Jejak mencapai batas 20.000 langkah; langkah berikutnya tidak direkam.",
+      debugNoteOutputTruncated: "Keluaran program dipendekkan ke 64 KB.",
+      debugNoLocals: "Tidak ada variabel lokal pada langkah ini.",
+      debugNoGlobals: "Tidak ada variabel global pada langkah ini.",
+      debugNoStack: "Tidak ada bingkai tumpukan tercatat.",
+      debugFrameLoc: "Baris {line}, Kol {col}",
+      cmdGroupDebug: "Debugger",
+      cmdDebug: "Debug berkas aktif",
+      cmdContinue: "Lanjutkan debug",
+      cmdStepOver: "Lewati langkah",
+      cmdStepInto: "Masuk langkah",
+      cmdStepOut: "Keluar langkah",
+      cmdRestartDebug: "Mulai ulang debug",
+      cmdToggleBreakpoint: "Alihkan titik henti di baris kursor",
+      scDebugger: "Debugger",
+      scDebug: "Mulai debug / Lanjutkan",
+      scStepOver: "Lewati langkah",
+      scStepInto: "Masuk langkah",
+      scStepOut: "Keluar langkah",
+      scBreakpoint: "Alihkan titik henti di baris kursor",
       zipExportedAnnounce: "Proyek diekspor sebagai {name}.",
       zipExportErrorTitle: "Tidak dapat mengekspor ZIP",
       zipExportErrorMessage: "Proyek tidak dapat dikemas menjadi berkas ZIP:",
@@ -542,6 +618,10 @@
   var diagTimer = null;
   var diagSeq = 0;
   var formatBusy = false;
+  var formattingDoc = false;
+  var breakpoints = Object.create(null);
+  var debug = null;
+  var DEBUG_CHUNK = 250;
   var shareCurrent = null;
   var shareLoadBusy = false;
   var paletteItems = [];
@@ -935,6 +1015,8 @@
     renderEngineState();
     renderOutputMeta();
     renderOutputEmpty();
+    renderDebugger();
+    updateDebugControls();
     if (D.dialogShortcuts && D.dialogShortcuts.open) renderShortcuts(D.shortcutsFilter.value);
     if (D.dialogWord && D.dialogWord.open) renderWordHost(editor ? editor.wordInfoAtCursor() : null);
     if (D.dialogShare && D.dialogShare.open) renderShareMeta();
@@ -1177,6 +1259,16 @@
       text = tr().waitingEngineMeta;
     } else if (summary.state === "running") {
       text = format(tr().runMeta, { file: summary.file || "" });
+    } else if (summary.state === "debugWaiting") {
+      text = tr().debugWaitingMeta;
+    } else if (summary.state === "debugging") {
+      text = format(tr().debugRecordingMeta, { file: summary.file || "" });
+    } else if (summary.state === "debugPaused") {
+      text = format(tr().debugPausedMeta, {
+        line: summary.line || 1,
+        step: summary.step || 1,
+        total: summary.total || 0
+      });
     } else if (summary.state === "done") {
       text = format(summary.failed ? tr().runFailedMeta : tr().runDoneMeta, { ms: formatDuration(summary.ms) });
     } else if (summary.state === "stopped") {
@@ -1273,6 +1365,7 @@
       scheduleDiagnose(200);
       return;
     }
+    if (engine.state === "debugging") return;
     if (!engine.worker || !engine.booted) return;
     if (isBusy()) {
       scheduleDiagnose(200);
@@ -1429,9 +1522,11 @@
     if (!D.btnRun) return;
     var busy = isBusy();
     D.btnRun.disabled = busy || formatBusy;
+    if (D.btnDebug) D.btnDebug.disabled = busy || formatBusy;
     if (D.btnStop) D.btnStop.disabled = !busy;
     if (D.btnFormat) D.btnFormat.disabled = busy || formatBusy;
     if (D.dialectSelect) D.dialectSelect.disabled = busy;
+    updateDebugControls();
   }
 
   function updateConflict(code) {
@@ -1567,12 +1662,14 @@
   }
 
   function showFileInEditor(file) {
+    debugAbortForChange();
     renderTabs();
     renderFileList();
     if (editor) {
       editor.setCode(file.code);
       editor.setPicker(state.dialect);
       editor.setMode(file.code, state.dialect);
+      if (editor.setBreakpoints) editor.setBreakpoints(breakpoints[file.name] || []);
     }
     setProblems([]);
     updateConflict();
@@ -1592,10 +1689,12 @@
     renderTabs();
     renderFileList();
     if (changed) {
+      debugAbortForChange();
       if (editor) {
         editor.setCode(file.code);
         editor.setPicker(state.dialect);
         editor.setMode(file.code, state.dialect);
+        if (editor.setBreakpoints) editor.setBreakpoints(breakpoints[file.name] || []);
       }
       setProblems([]);
       updateConflict();
@@ -1628,10 +1727,12 @@
       state.active = nextName;
       var nextFile = findFile(nextName);
       if (nextFile) {
+        debugAbortForChange();
         if (editor) {
           editor.setCode(nextFile.code);
           editor.setPicker(state.dialect);
           editor.setMode(nextFile.code, state.dialect);
+          if (editor.setBreakpoints) editor.setBreakpoints(breakpoints[nextFile.name] || []);
         }
         setProblems([]);
         updateConflict();
@@ -1751,6 +1852,12 @@
     var file = activeFile();
     if (!file) return;
     if (file.code !== code) file.code = code;
+    if (!formattingDoc && editor && editor.getBreakpoints) {
+      var linesNow = editor.getBreakpoints();
+      if (linesNow.length) breakpoints[file.name] = linesNow;
+      else delete breakpoints[file.name];
+    }
+    debugAbortForChange();
     if (lastRunSummary && lastRunSummary.state === "emptyCode") {
       lastRunSummary = { state: "idle" };
       renderOutputMeta();
@@ -1765,6 +1872,7 @@
   function handleDialectChange() {
     var value = D.dialectSelect.value;
     if (WS.DIALECTS.indexOf(value) === -1) value = "auto";
+    debugAbortForChange();
     state.dialect = value;
     if (editor) {
       editor.setPicker(value);
@@ -1902,6 +2010,7 @@
     setProblems([]);
     cancelDiagnostics();
     formatBusy = false;
+    dropDebugView();
     renderOutputMeta();
     renderOutputEmpty();
     setEngineState("error");
@@ -1917,6 +2026,7 @@
     queuedRun = null;
     currentRun = null;
     terminateWorker();
+    dropDebugView();
     if (wasActive || !D.output || D.output.textContent.length > 0) {
       lastRunSummary = { state: "bootFailed" };
       if (D.output) D.output.textContent = "";
@@ -1947,7 +2057,8 @@
       if (queuedRun) {
         var job = queuedRun;
         queuedRun = null;
-        startWorkerRun(job);
+        if (job.kind === "debug") startWorkerDebug(job);
+        else startWorkerRun(job);
       }
       updateRunControls();
       return;
@@ -1985,6 +2096,7 @@
       announce(tr().emptyCodeNotice);
       return;
     }
+    if (debug) dropDebugView();
     maybeAutoSwitchOnRun();
     cancelDiagnostics();
     setProblems([]);
@@ -2108,6 +2220,9 @@
 
   function stopExecution() {
     if (!isBusy()) return;
+    var wasDebug = engine.state === "debugging" ||
+      !!(currentRun && currentRun.kind === "debug") ||
+      !!(queuedRun && queuedRun.kind === "debug");
     runToken += 1;
     queuedRun = null;
     currentRun = null;
@@ -2122,11 +2237,840 @@
     hideRunIndicators();
     if (D.btnOutputCopy) D.btnOutputCopy.disabled = true;
     setProblems([]);
+    dropDebugView();
     renderOutputMeta();
     renderOutputEmpty();
     setEngineState("ready");
     updateRunControls();
-    announce(tr().runStoppedAnnounce);
+    announce(wasDebug ? tr().debugStoppedAnnounce : tr().runStoppedAnnounce);
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Debugger                                                           */
+  /* ------------------------------------------------------------------ */
+
+  function activeBreakpoints() {
+    var file = activeFile();
+    if (!file) return [];
+    return breakpoints[file.name] || [];
+  }
+
+  function handleBreakpointToggle(lines, line, added) {
+    var file = activeFile();
+    if (file) {
+      if (Array.isArray(lines) && lines.length) breakpoints[file.name] = lines.slice();
+      else delete breakpoints[file.name];
+    }
+    if (typeof line === "number") {
+      announce(format(added ? tr().debugBpSetAnnounce : tr().debugBpRemovedAnnounce, { line: line }));
+    }
+  }
+
+  function toggleBreakpointAtCursor() {
+    if (!editor || !editor.toggleBreakpoint) return;
+    var cur = editor.cursor ? editor.cursor() : null;
+    if (!cur || !cur.line) return;
+    editor.toggleBreakpoint(cur.line);
+  }
+
+  function dropDebugView() {
+    debug = null;
+    if (D.debugbar) D.debugbar.hidden = true;
+    if (editor && editor.setDebugLine) editor.setDebugLine(0);
+    renderDebugger();
+    updateDebugControls();
+  }
+
+  function debugAbortForChange() {
+    var active = engine.state === "debugging" ||
+      !!(currentRun && currentRun.kind === "debug") ||
+      !!(queuedRun && queuedRun.kind === "debug");
+    if (!debug && !active) return;
+    if (!active) {
+      dropDebugView();
+      return;
+    }
+    runToken += 1;
+    queuedRun = null;
+    currentRun = null;
+    if (engine.state === "debugging") {
+      var keepWorker = !!(debug && debug.phase === "paused" && !debug.loading);
+      cancelDiagnostics();
+      if (!keepWorker) terminateWorker();
+      setEngineState("ready");
+    }
+    dropDebugView();
+    resetRunState();
+    updateRunControls();
+  }
+
+  function clearDebugList(node) {
+    if (node) node.textContent = "";
+  }
+
+  function renderVarList(node, entries, emptyText) {
+    if (!node) return;
+    node.textContent = "";
+    if (!entries || !entries.length) {
+      node.appendChild(el("li", "dbg-none", emptyText));
+      return;
+    }
+    entries.forEach(function (item) {
+      var li = el("li");
+      var row = el("div", "dbg-var");
+      row.appendChild(el("span", "dbg-var-name", item.name || "?"));
+      if (item.type) row.appendChild(el("span", "dbg-var-type", item.type));
+      row.appendChild(el("span", "dbg-var-preview", item.preview == null ? "" : String(item.preview)));
+      li.appendChild(row);
+      node.appendChild(li);
+    });
+  }
+
+  function renderStackList(node, stack) {
+    if (!node) return;
+    node.textContent = "";
+    if (!stack || !stack.length) {
+      node.appendChild(el("li", "dbg-none", tr().debugNoStack));
+      return;
+    }
+    for (var i = stack.length - 1; i >= 0; i--) {
+      var frame = stack[i];
+      var li = el("li", i === stack.length - 1 ? "is-current" : "");
+      var row = el("div", "dbg-frame");
+      row.appendChild(el("span", "dbg-frame-name", frame.name || "<program>"));
+      row.appendChild(el("span", "dbg-frame-loc", format(tr().debugFrameLoc, {
+        line: frame.line || 1,
+        col: frame.col || 1
+      })));
+      li.appendChild(row);
+      node.appendChild(li);
+    }
+  }
+
+  function renderDebugger() {
+    if (!D.debuggerEmpty || !D.debuggerContent) return;
+    if (!debug) {
+      D.debuggerEmpty.hidden = false;
+      D.debuggerContent.hidden = true;
+      if (D.debuggerStatus) D.debuggerStatus.textContent = "";
+      if (D.debuggerNote) {
+        D.debuggerNote.hidden = true;
+        D.debuggerNote.textContent = "";
+      }
+      if (D.dbgCounter) D.dbgCounter.textContent = "";
+      clearDebugList(D.dbgLocals);
+      clearDebugList(D.dbgGlobals);
+      clearDebugList(D.dbgStack);
+      return;
+    }
+    D.debuggerEmpty.hidden = true;
+    D.debuggerContent.hidden = false;
+    var cur = debug.current;
+    var statusText = "";
+    if (debug.phase === "loading") {
+      statusText = debug.total > 0 ? tr().debugStatusLoading : tr().debugStatusLoading;
+    } else if (debug.phase === "paused") {
+      if (!cur) {
+        statusText = tr().debugStatusLoading;
+      } else if (cur.kind === "error") {
+        statusText = format(tr().debugStatusError, { line: cur.line, col: cur.col });
+      } else {
+        statusText = format(tr().debugStatusPaused, {
+          line: cur.line,
+          col: cur.col,
+          function: cur.function || "<program>"
+        });
+      }
+    } else if (cur && cur.kind === "error") {
+      statusText = format(tr().debugStatusError, { line: cur.line, col: cur.col });
+    } else if (debug.traceTruncated) {
+      statusText = tr().debugStatusLimit;
+    } else if (debug.total > 0) {
+      statusText = format(tr().debugStatusFinished, { total: debug.total });
+    } else {
+      statusText = tr().debugStatusNoSteps;
+    }
+    if (D.debuggerStatus) D.debuggerStatus.textContent = statusText;
+    var notes = [];
+    if (debug.traceTruncated) notes.push(tr().debugNoteTraceTruncated);
+    if (debug.outputTruncated) notes.push(tr().debugNoteOutputTruncated);
+    if (cur && cur.kind === "error" && cur.message) notes.push(String(cur.message));
+    if (D.debuggerNote) {
+      D.debuggerNote.hidden = notes.length === 0;
+      D.debuggerNote.textContent = notes.join(" ");
+    }
+    if (D.dbgCounter) {
+      if (debug.phase === "paused" && cur) {
+        D.dbgCounter.textContent = format(tr().debugCounter, {
+          step: cur.index + 1,
+          total: debug.total
+        });
+      } else {
+        D.dbgCounter.textContent = "";
+      }
+    }
+    renderVarList(D.dbgLocals, cur ? cur.locals : [], tr().debugNoLocals);
+    renderVarList(D.dbgGlobals, cur ? cur.globals : [], tr().debugNoGlobals);
+    renderStackList(D.dbgStack, cur ? cur.stack : []);
+  }
+
+  function updateDebugControls() {
+    var paused = !!(debug && debug.phase === "paused" && debug.current);
+    var loading = !!(debug && debug.loading);
+    var canStep = paused && !loading && debug.current.kind !== "error";
+    if (D.dbgContinue) D.dbgContinue.disabled = !canStep;
+    if (D.dbgOver) D.dbgOver.disabled = !canStep;
+    if (D.dbgInto) D.dbgInto.disabled = !canStep;
+    if (D.dbgOut) D.dbgOut.disabled = !canStep;
+    var sessionOpen = engine.state === "debugging" ||
+      !!(currentRun && currentRun.kind === "debug") ||
+      !!(queuedRun && queuedRun.kind === "debug");
+    if (D.dbgRestart) D.dbgRestart.disabled = !(sessionOpen && !formatBusy);
+    if (D.dbgStop) D.dbgStop.disabled = !isBusy();
+    if (D.btnDebug) D.btnDebug.disabled = isBusy() || formatBusy;
+    updateRunControlsNoDebug();
+  }
+
+  function updateRunControlsNoDebug() {
+    if (!D.btnRun) return;
+    var busy = isBusy();
+    D.btnRun.disabled = busy || formatBusy;
+    if (D.btnStop) D.btnStop.disabled = !busy;
+    if (D.btnFormat) D.btnFormat.disabled = busy || formatBusy;
+    if (D.dialectSelect) D.dialectSelect.disabled = busy;
+  }
+
+  function mapDebugEvent(raw, lineOffset) {
+    var offset = lineOffset || 0;
+    var rawLine = parseInt(raw && raw.line, 10) || 1;
+    var line = Math.max(1, rawLine - offset);
+    var endRaw = parseInt(raw && raw.end_line, 10) || rawLine;
+    var endLine = Math.max(line, endRaw - offset);
+    var col = Math.max(1, parseInt(raw && raw.col, 10) || 1);
+    var endCol = Math.max(col + 1, parseInt(raw && raw.end_col, 10) || (col + 1));
+    var stack = [];
+    if (raw && Array.isArray(raw.stack)) {
+      raw.stack.forEach(function (frame) {
+        if (!frame) return;
+        stack.push({
+          id: frame.id,
+          name: frame.name || "<program>",
+          line: Math.max(1, (parseInt(frame.line, 10) || 1) - offset),
+          col: Math.max(1, parseInt(frame.col, 10) || 1)
+        });
+      });
+    }
+    var locals = Array.isArray(raw && raw.locals) ? raw.locals.map(function (item) {
+      return { name: item && item.name, type: item && item.type, preview: item && item.preview };
+    }) : [];
+    var globals = Array.isArray(raw && raw.globals) ? raw.globals.map(function (item) {
+      return { name: item && item.name, type: item && item.type, preview: item && item.preview };
+    }) : [];
+    var mapped = {
+      index: parseInt(raw && raw.index, 10) || 0,
+      kind: raw && raw.kind === "error" ? "error" : "step",
+      line: line,
+      col: col,
+      endLine: endLine,
+      endCol: endCol,
+      depth: (raw && typeof raw.depth === "number") ? raw.depth : Math.max(0, stack.length - 1),
+      frameId: raw ? raw.frame_id : null,
+      function: raw && raw.function ? String(raw.function) : "<program>",
+      stack: stack,
+      locals: locals,
+      globals: globals,
+      outputLength: Math.max(0, parseInt(raw && raw.output_length, 10) || 0),
+      message: raw && raw.message ? String(raw.message) : "",
+      code: raw && raw.code ? String(raw.code) : ""
+    };
+    return mapped;
+  }
+
+  function debugLost() {
+    runToken += 1;
+    queuedRun = null;
+    currentRun = null;
+    if (engine.state === "debugging") terminateWorker();
+    cancelDiagnostics();
+    formatBusy = false;
+    debug = null;
+    if (D.debugbar) D.debugbar.hidden = true;
+    if (editor && editor.setDebugLine) editor.setDebugLine(0);
+    lastRunSummary = { state: "stopped" };
+    outputNotice = "debugLostNotice";
+    if (D.output) D.output.textContent = "";
+    if (D.outputWrap) D.outputWrap.classList.remove("has-error");
+    updateOutputBusy(false);
+    hideRunIndicators();
+    if (D.btnOutputCopy) D.btnOutputCopy.disabled = true;
+    setProblems([]);
+    renderDebugger();
+    updateDebugControls();
+    renderOutputMeta();
+    renderOutputEmpty();
+    setEngineState("ready");
+    updateRunControls();
+    announce(tr().debugLostAnnounce);
+  }
+
+  function debugFetchSingle(index, cb) {
+    if (!debug) { cb(null); return; }
+    var token = debug.token;
+    if (debug.cache[index]) { cb(debug.cache[index]); return; }
+    workerRequest("debug-state", {
+      session: debug.session,
+      index: index,
+      count: 1
+    }, RUN_TIMEOUT, function (msg) {
+      if (!debug || debug.token !== token || token !== runToken) return;
+      if (msg.timedOut) { debugLost(); return; }
+      if (msg.cancelled) return;
+      if (msg.postFailed) { handleWorkerCrash(msg.message || ""); return; }
+      if (msg.error === "session" || !Array.isArray(msg.events)) { debugLost(); return; }
+      var mapped = null;
+      msg.events.forEach(function (raw) {
+        var item = mapDebugEvent(raw, debug.lineOffset);
+        if (typeof item.index === "number" && !mapped) mapped = item;
+      });
+      if (!mapped) { debugLost(); return; }
+      debug.cache[mapped.index] = mapped;
+      cb(mapped);
+    });
+  }
+
+  function debugLoadChunk(chunkStart, cb) {
+    if (!debug) { cb(false); return; }
+    var token = debug.token;
+    if (debug.chunks[chunkStart]) { cb(true); return; }
+    if (debug.inflight[chunkStart]) {
+      debug.inflight[chunkStart].push(cb);
+      return;
+    }
+    debug.inflight[chunkStart] = [cb];
+    workerRequest("debug-state", {
+      session: debug.session,
+      index: chunkStart,
+      count: DEBUG_CHUNK
+    }, RUN_TIMEOUT, function (msg) {
+      if (!debug || debug.token !== token || token !== runToken) return;
+      var waiters = debug.inflight[chunkStart] || [];
+      delete debug.inflight[chunkStart];
+      if (msg.timedOut) { debugLost(); return; }
+      if (msg.cancelled) return;
+      if (msg.postFailed) { handleWorkerCrash(msg.message || ""); return; }
+      if (msg.error === "session" || !Array.isArray(msg.events)) { debugLost(); return; }
+      debug.chunks[chunkStart] = true;
+      var offset = debug.lineOffset;
+      msg.events.forEach(function (raw) {
+        var item = mapDebugEvent(raw, offset);
+        debug.cache[item.index] = item;
+      });
+      waiters.forEach(function (fn) {
+        try { fn(true); } catch (err) { /* ignore */ }
+      });
+    });
+  }
+
+  function debugEnsureEvent(index, cb) {
+    if (!debug) { cb(null); return; }
+    var token = debug.token;
+    if (debug.cache[index]) { cb(debug.cache[index]); return; }
+    var chunkStart = Math.floor(index / DEBUG_CHUNK) * DEBUG_CHUNK;
+    debugLoadChunk(chunkStart, function (ok) {
+      if (!debug || debug.token !== token) { cb(null); return; }
+      cb(ok ? (debug.cache[index] || null) : null);
+    });
+  }
+
+  function debugScan(fromIndex, match, done) {
+    if (!debug) return;
+    var token = debug.token;
+    function visit(index) {
+      if (!debug || debug.token !== token) return;
+      if (index >= debug.total) {
+        done({ hit: null, end: true });
+        return;
+      }
+      debugEnsureEvent(index, function (ev) {
+        if (!debug || debug.token !== token) return;
+        if (!ev) return;
+        if (match(ev)) {
+          done({ hit: ev, end: false });
+          return;
+        }
+        visit(index + 1);
+      });
+    }
+    visit(fromIndex);
+  }
+
+  function finalizeDebug(ev) {
+    if (!debug) return;
+    debug.loading = false;
+    debug.opSeq += 1;
+    debug.phase = "finished";
+    if (ev) {
+      debug.current = ev;
+      debug.index = ev.index;
+    }
+    var cur = debug.current;
+    var errEvent = cur && cur.kind === "error" ? cur : null;
+    var traceLimit = !!(debug.traceTruncated && debug.error && debug.error.code === "trace_limit");
+    var otherError = debug.error && debug.error.code !== "trace_limit" ? debug.error : null;
+    var failed = !!errEvent || !!otherError || (!!debug.status && debug.status !== 0 && !traceLimit);
+    var out = debug.output || "";
+    if (D.output) D.output.textContent = out;
+    if (D.outputWrap) D.outputWrap.classList.toggle("has-error", failed && out.length > 0);
+    outputNotice = out.length ? null : (failed ? "outputFailedNotice" : "outputNoOutputNotice");
+    lastRunSummary = { state: "done", file: debug.file, ms: debug.duration, failed: failed };
+    if (D.outputTruncated) D.outputTruncated.hidden = !debug.outputTruncated;
+    if (D.statusTruncated) D.statusTruncated.hidden = !debug.outputTruncated;
+    if (D.statusDuration) {
+      D.statusDuration.hidden = false;
+      D.statusDuration.textContent = formatDuration(debug.duration);
+    }
+    if (D.btnOutputCopy) D.btnOutputCopy.disabled = out.length === 0;
+    updateOutputBusy(false);
+    if (editor && editor.setDebugLine) {
+      if (errEvent) editor.setDebugLine(errEvent.line, "error");
+      else if (otherError && otherError.line) editor.setDebugLine(otherError.line - (debug.lineOffset || 0), "error");
+      else editor.setDebugLine(0);
+    }
+    if (D.debugbar) D.debugbar.hidden = true;
+    if (errEvent) {
+      setProblems(mapDiagnostics([{
+        severity: "error",
+        code: errEvent.code,
+        message: errEvent.message,
+        line: errEvent.line,
+        col: errEvent.col,
+        end_line: errEvent.endLine,
+        end_col: errEvent.endCol
+      }], 0));
+    } else if (otherError) {
+      setProblems(mapDiagnostics([otherError], debug.lineOffset));
+    } else if (problems.length) {
+      setProblems([]);
+    }
+    renderDebugger();
+    updateDebugControls();
+    renderOutputMeta();
+    renderOutputEmpty();
+    setEngineState("ready");
+    if (!failed) scheduleDiagnose(150);
+    announce(format(failed ? tr().debugFailedAnnounce : tr().debugFinishedAnnounce, {
+      ms: formatDuration(debug.duration)
+    }));
+  }
+
+  function applyDebugEvent(ev, opts) {
+    if (!debug) return;
+    opts = opts || {};
+    debug.loading = false;
+    debug.phase = "paused";
+    debug.current = ev;
+    debug.index = ev.index;
+    if (editor && editor.setDebugLine) editor.setDebugLine(ev.line, ev.kind);
+    var out = debug.output.slice(0, Math.max(0, ev.outputLength || 0));
+    if (D.output) D.output.textContent = out;
+    if (D.outputWrap) D.outputWrap.classList.toggle("has-error", ev.kind === "error" && out.length > 0);
+    outputNotice = null;
+    var outTrunc = !!(debug.outputTruncated && ev.outputLength >= debug.output.length);
+    if (D.outputTruncated) D.outputTruncated.hidden = !outTrunc;
+    if (D.statusTruncated) D.statusTruncated.hidden = !outTrunc;
+    if (D.statusDuration) {
+      D.statusDuration.hidden = true;
+      D.statusDuration.textContent = "";
+    }
+    if (D.btnOutputCopy) D.btnOutputCopy.disabled = out.length === 0;
+    updateOutputBusy(false);
+    lastRunSummary = {
+      state: "debugPaused",
+      file: debug.file,
+      line: ev.line,
+      step: ev.index + 1,
+      total: debug.total
+    };
+    if (ev.kind === "error") {
+      setProblems(mapDiagnostics([{
+        severity: "error",
+        code: ev.code,
+        message: ev.message,
+        line: ev.line,
+        col: ev.col,
+        end_line: ev.endLine,
+        end_col: ev.endCol
+      }], 0));
+    } else if (problems.length) {
+      setProblems([]);
+    }
+    renderDebugger();
+    updateDebugControls();
+    renderOutputMeta();
+    renderOutputEmpty();
+    if (opts.announce) {
+      if (ev.kind === "error") announce(format(tr().debugStatusError, { line: ev.line, col: ev.col }));
+      else announce(format(tr().debugPausedAnnounce, { line: ev.line }));
+    }
+  }
+
+  function debugGoTo(index, opts) {
+    opts = opts || {};
+    if (!debug) return;
+    if (debug.total <= 0) {
+      finalizeDebug(null);
+      return;
+    }
+    index = Math.max(0, Math.min(debug.total - 1, index));
+    var token = debug.token;
+    var seq = ++debug.opSeq;
+    debug.loading = true;
+    updateOutputBusy(true);
+    updateDebugControls();
+    debugEnsureEvent(index, function (ev) {
+      if (!debug || debug.token !== token || seq !== debug.opSeq) return;
+      if (!ev) {
+        debug.loading = false;
+        debugLost();
+        return;
+      }
+      debug.loading = false;
+      debug.index = index;
+      debug.current = ev;
+      if (opts.finalize || ev.kind === "error") {
+        finalizeDebug(ev);
+        return;
+      }
+      applyDebugEvent(ev, { announce: !!opts.announce });
+    });
+  }
+
+  function debugFinishAtEnd() {
+    if (!debug) return;
+    var last = debug.total - 1;
+    if (last < 0) {
+      finalizeDebug(null);
+      return;
+    }
+    if (debug.current && debug.current.index === last) {
+      finalizeDebug(debug.current);
+      return;
+    }
+    var token = debug.token;
+    var seq = ++debug.opSeq;
+    debug.loading = true;
+    updateDebugControls();
+    debugFetchSingle(last, function (ev) {
+      if (!debug || debug.token !== token || seq !== debug.opSeq) return;
+      if (!ev) return;
+      debug.loading = false;
+      debug.index = last;
+      debug.current = ev;
+      finalizeDebug(ev);
+    });
+  }
+
+  function debugPausedReady() {
+    return !!(debug && debug.phase === "paused" && debug.current && !debug.loading && debug.current.kind !== "error");
+  }
+
+  function debugStepInto() {
+    if (!debugPausedReady()) return;
+    if (debug.current.index + 1 >= debug.total) {
+      finalizeDebug(debug.current);
+      return;
+    }
+    debugGoTo(debug.current.index + 1, { announce: true });
+  }
+
+  function debugStepOver() {
+    if (!debugPausedReady()) return;
+    var cur = debug.current;
+    var start = cur.index + 1;
+    if (start >= debug.total) {
+      finalizeDebug(cur);
+      return;
+    }
+    var token = debug.token;
+    debug.loading = true;
+    updateDebugControls();
+    debugScan(start, function (ev) {
+      return ev.kind === "error" || ev.depth <= cur.depth;
+    }, function (res) {
+      if (!debug || debug.token !== token || !res) return;
+      debug.loading = false;
+      if (res.hit) debugGoTo(res.hit.index, { announce: true });
+      else debugFinishAtEnd();
+    });
+  }
+
+  function debugStepOut() {
+    if (!debugPausedReady()) return;
+    var cur = debug.current;
+    if (cur.depth <= 0) {
+      debugFinishAtEnd();
+      return;
+    }
+    var start = cur.index + 1;
+    if (start >= debug.total) {
+      finalizeDebug(cur);
+      return;
+    }
+    var token = debug.token;
+    debug.loading = true;
+    updateDebugControls();
+    debugScan(start, function (ev) {
+      return ev.kind === "error" || ev.depth < cur.depth;
+    }, function (res) {
+      if (!debug || debug.token !== token || !res) return;
+      debug.loading = false;
+      if (res.hit) debugGoTo(res.hit.index, { announce: true });
+      else debugFinishAtEnd();
+    });
+  }
+
+  function debugContinue() {
+    if (!debugPausedReady()) return;
+    var cur = debug.current;
+    var start = cur.index + 1;
+    if (start >= debug.total) {
+      finalizeDebug(cur);
+      return;
+    }
+    var lines = {};
+    (breakpoints[debug.file] || []).forEach(function (n) { lines[n] = true; });
+    if (!Object.keys(lines).length) {
+      debugFinishAtEnd();
+      return;
+    }
+    var token = debug.token;
+    debug.loading = true;
+    updateDebugControls();
+    debugScan(start, function (ev) {
+      return ev.kind === "error" || !!lines[ev.line];
+    }, function (res) {
+      if (!debug || debug.token !== token || !res) return;
+      debug.loading = false;
+      if (res.hit) debugGoTo(res.hit.index, { announce: true });
+      else debugFinishAtEnd();
+    });
+  }
+
+  function beginDebugRun() {
+    var file = activeFile();
+    if (!file) return;
+    var code = (editor && editor.getCode) ? editor.getCode() : file.code;
+    file.code = code;
+    if (debug) dropDebugView();
+    panelTouched = true;
+    setActivePanel("debugger");
+    cancelDiagnostics();
+    setProblems([]);
+    resetRunIndicators();
+    if (D.output) D.output.textContent = "";
+    if (D.outputWrap) D.outputWrap.classList.remove("has-error");
+    outputNotice = null;
+    setOutputEmptyHidden(true);
+    updateOutputBusy(true);
+    lastRunSummary = { state: "debugWaiting", file: file.name };
+    renderOutputMeta();
+    renderOutputEmpty();
+    if (D.btnOutputCopy) D.btnOutputCopy.disabled = true;
+    var job = { kind: "debug", code: code, file: file.name };
+    if (engine.worker && engine.booted) {
+      startWorkerDebug(job);
+      return;
+    }
+    queuedRun = job;
+    if (!engine.worker) {
+      bootWorker();
+      if (!queuedRun) return;
+    } else {
+      setEngineState("loading");
+    }
+    updateRunControls();
+    announce(tr().waitingEngineAnnounce);
+  }
+
+  function startDebug() {
+    if (isBusy() || formatBusy) return;
+    var file = activeFile();
+    if (!file) return;
+    var code = (editor && editor.getCode) ? editor.getCode() : file.code;
+    file.code = code;
+    if (!String(code).trim()) {
+      lastRunSummary = { state: "emptyCode", file: file.name };
+      renderOutputMeta();
+      announce(tr().emptyCodeNotice);
+      return;
+    }
+    beginDebugRun();
+  }
+
+  function startWorkerDebug(job) {
+    if (!engine.worker || !engine.booted) {
+      queuedRun = job;
+      if (!engine.worker) bootWorker();
+      return;
+    }
+    runToken += 1;
+    var token = runToken;
+    currentRun = { token: token, file: job.file, kind: "debug" };
+    var original = String(job.code || "");
+    var sendCode = original;
+    if (state.dialect !== "auto") sendCode = forceDialect(original, state.dialect);
+    var lineOffset = sendCode.split("\n").length - original.split("\n").length;
+    debug = {
+      token: token,
+      file: job.file,
+      code: original,
+      lineOffset: lineOffset,
+      session: 0,
+      total: 0,
+      index: -1,
+      current: null,
+      cache: Object.create(null),
+      chunks: Object.create(null),
+      inflight: Object.create(null),
+      output: "",
+      traceTruncated: false,
+      outputTruncated: false,
+      truncated: false,
+      duration: 0,
+      status: 0,
+      error: null,
+      phase: "loading",
+      opSeq: 0,
+      loading: true
+    };
+    lastRunSummary = { state: "debugging", file: job.file };
+    outputNotice = null;
+    setOutputEmptyHidden(true);
+    updateOutputBusy(true);
+    if (D.debugbar) D.debugbar.hidden = true;
+    renderOutputMeta();
+    renderDebugger();
+    setEngineState("debugging");
+    updateRunControls();
+    workerRequest("debug-start", {
+      code: sendCode,
+      dialect: state.dialect,
+      input: state.stdin
+    }, RUN_TIMEOUT, function (msg) {
+      if (token !== runToken) return;
+      handleDebugStartResponse(msg, job, token);
+    });
+  }
+
+  function handleDebugStartResponse(msg, job, token) {
+    if (token !== runToken || !debug || debug.token !== token) return;
+    if (msg.timedOut) {
+      runToken += 1;
+      queuedRun = null;
+      currentRun = null;
+      terminateWorker();
+      debug = null;
+      if (D.debugbar) D.debugbar.hidden = true;
+      if (editor && editor.setDebugLine) editor.setDebugLine(0);
+      lastRunSummary = { state: "timeout" };
+      if (D.output) D.output.textContent = "";
+      if (D.outputWrap) D.outputWrap.classList.remove("has-error");
+      outputNotice = "outputTimeoutNotice";
+      updateOutputBusy(false);
+      hideRunIndicators();
+      if (D.btnOutputCopy) D.btnOutputCopy.disabled = true;
+      setProblems([]);
+      renderDebugger();
+      updateDebugControls();
+      renderOutputMeta();
+      renderOutputEmpty();
+      setEngineState("timeout");
+      announce(tr().runTimeoutAnnounce);
+      return;
+    }
+    if (msg.cancelled) return;
+    if (msg.postFailed) {
+      handleWorkerCrash(msg.message || "");
+      return;
+    }
+    currentRun = null;
+    var duration = (typeof msg.duration === "number" && isFinite(msg.duration)) ? msg.duration : 0;
+    var text = typeof msg.output === "string" ? msg.output : "";
+    if (msg.error && !msg.total) {
+      var mapped = mapDiagnostics([msg.error], job.lineOffset || 0);
+      debug = null;
+      if (D.debugbar) D.debugbar.hidden = true;
+      if (editor && editor.setDebugLine) editor.setDebugLine(0);
+      if (D.output) D.output.textContent = text;
+      if (D.outputWrap) D.outputWrap.classList.toggle("has-error", text.length > 0);
+      lastRunSummary = { state: "done", file: job.file, ms: duration, failed: true };
+      outputNotice = text.length ? null : "outputFailedNotice";
+      if (D.outputTruncated) D.outputTruncated.hidden = true;
+      if (D.statusTruncated) D.statusTruncated.hidden = true;
+      if (D.statusDuration) {
+        D.statusDuration.hidden = false;
+        D.statusDuration.textContent = formatDuration(duration);
+      }
+      if (D.btnOutputCopy) D.btnOutputCopy.disabled = text.length === 0;
+      updateOutputBusy(false);
+      setProblems(mapped);
+      panelTouched = true;
+      setActivePanel("problems");
+      renderDebugger();
+      updateDebugControls();
+      renderOutputMeta();
+      renderOutputEmpty();
+      setEngineState("ready");
+      announce(format(tr().runFailedAnnounce, { ms: formatDuration(duration) }));
+      return;
+    }
+    debug.session = msg.session;
+    debug.total = typeof msg.total === "number" ? msg.total : 0;
+    debug.output = text;
+    debug.traceTruncated = !!msg.trace_truncated;
+    debug.outputTruncated = !!msg.output_truncated;
+    debug.truncated = !!msg.truncated;
+    debug.duration = duration;
+    debug.status = typeof msg.status === "number" ? msg.status : 0;
+    debug.error = msg.error || null;
+    debug.index = -1;
+    debug.current = null;
+    debug.cache = Object.create(null);
+    debug.chunks = Object.create(null);
+    debug.inflight = Object.create(null);
+    debug.loading = false;
+    if (D.debugbar) D.debugbar.hidden = false;
+    if (debug.total <= 0) {
+      finalizeDebug(null);
+      return;
+    }
+    renderDebugger();
+    debugGoTo(0, { announce: true });
+  }
+
+  function debugRestart() {
+    if (formatBusy) return;
+    var inDebug = engine.state === "debugging" ||
+      !!(currentRun && currentRun.kind === "debug") ||
+      !!(queuedRun && queuedRun.kind === "debug");
+    if (inDebug) {
+      runToken += 1;
+      queuedRun = null;
+      currentRun = null;
+      if (engine.state === "debugging") {
+        cancelDiagnostics();
+        setEngineState("ready");
+      }
+      debug = null;
+      if (D.debugbar) D.debugbar.hidden = true;
+      if (editor && editor.setDebugLine) editor.setDebugLine(0);
+      renderDebugger();
+      updateDebugControls();
+      updateRunControls();
+    } else if (isBusy()) {
+      return;
+    }
+    startDebug();
   }
 
   function updateOffline() {
@@ -2214,6 +3158,11 @@
     file.name = checked.name;
     state.open = state.open.map(function (name) { return name === oldName ? checked.name : name; });
     if (state.active === oldName) state.active = checked.name;
+    if (breakpoints[oldName]) {
+      breakpoints[checked.name] = breakpoints[oldName];
+      delete breakpoints[oldName];
+    }
+    if (debug && debug.file === oldName) debugAbortForChange();
     renderTabs();
     renderFileList();
     updateConflict();
@@ -2235,6 +3184,9 @@
     var index = state.files.indexOf(file);
     state.files.splice(index + 1, 0, copy);
     state.open.push(copy.name);
+    if (breakpoints[file.name] && breakpoints[file.name].length) {
+      breakpoints[copy.name] = breakpoints[file.name].slice();
+    }
     state.active = copy.name;
     showFileInEditor(copy);
     focusEditorAfterAction();
@@ -2257,6 +3209,8 @@
     if (!ok) return;
     file = findFile(name);
     if (!file) return;
+    if (debug && debug.file === name) debugAbortForChange();
+    delete breakpoints[name];
     var index = state.files.indexOf(file);
     state.files.splice(index, 1);
     state.open = state.open.filter(function (item) { return item !== name; });
@@ -2502,6 +3456,9 @@
       terminateWorker();
       setEngineState("ready");
     }
+    breakpoints = Object.create(null);
+    formattingDoc = false;
+    dropDebugView();
     var normalized = WS.normalizeState(nextState, DATA);
     state = normalized || WS.defaultWorkspace(DATA);
     panelTouched = state.layout.activePanel !== "output";
@@ -2584,7 +3541,19 @@
         return;
       }
       var cursor = editor.cursor ? editor.cursor() : null;
-      editor.replaceAllDocument(msg.code, cursor);
+      var keptBreakpoints = (breakpoints[fileName] || []).slice();
+      formattingDoc = true;
+      try {
+        editor.replaceAllDocument(msg.code, cursor);
+      } finally {
+        formattingDoc = false;
+      }
+      editor.setBreakpoints(keptBreakpoints);
+      if (editor.getBreakpoints) {
+        var afterFormat = editor.getBreakpoints();
+        if (afterFormat.length) breakpoints[fileName] = afterFormat;
+        else delete breakpoints[fileName];
+      }
       file.code = msg.code;
       setProblems([]);
       announce(format(tr().formatDoneAnnounce, { name: fileName }));
@@ -2804,6 +3773,18 @@
     add("run", t.cmdGroupRun, t.cmdRun, runActive, [[mod, "Enter"]], function () { return !isBusy() && !formatBusy; });
     add("stop", t.cmdGroupRun, t.cmdStop, stopExecution, [["Esc"]], function () { return isBusy(); });
     add("format", t.cmdGroupRun, t.cmdFormat, formatActive, null, function () { return !isBusy() && !formatBusy; });
+
+    add("debug", t.cmdGroupDebug, t.cmdDebug, startDebug, [["F5"]], function () { return !isBusy() && !formatBusy; });
+    add("debug-continue", t.cmdGroupDebug, t.cmdContinue, debugContinue, [["F5"]], function () { return debugPausedReady(); });
+    add("debug-over", t.cmdGroupDebug, t.cmdStepOver, debugStepOver, [["F10"]], function () { return debugPausedReady(); });
+    add("debug-into", t.cmdGroupDebug, t.cmdStepInto, debugStepInto, [["F11"]], function () { return debugPausedReady(); });
+    add("debug-out", t.cmdGroupDebug, t.cmdStepOut, debugStepOut, [["Shift", "F11"]], function () { return debugPausedReady(); });
+    add("debug-restart", t.cmdGroupDebug, t.cmdRestartDebug, debugRestart, null, function () {
+      return engine.state === "debugging" ||
+        !!(currentRun && currentRun.kind === "debug") ||
+        !!(queuedRun && queuedRun.kind === "debug");
+    });
+    add("debug-bp", t.cmdGroupDebug, t.cmdToggleBreakpoint, toggleBreakpointAtCursor, [["F9"]]);
 
     add("new-file", t.cmdGroupFile, t.cmdNewFile, newFile, null, function () { return state.files.length < WS.LIMITS.MAX_FILES; });
     add("open-krc", t.cmdGroupFile, t.cmdOpenKrc, function () { D.inputOpenKrc.click(); });
@@ -3078,6 +4059,16 @@
         ]
       },
       {
+        title: tr().scDebugger,
+        items: [
+          { label: tr().scDebug, keys: [["F5"]] },
+          { label: tr().scStepOver, keys: [["F10"]] },
+          { label: tr().scStepInto, keys: [["F11"]] },
+          { label: tr().scStepOut, keys: [["Shift", "F11"]] },
+          { label: tr().scBreakpoint, keys: [["F9"]] }
+        ]
+      },
+      {
         title: tr().scEditor,
         items: [
           { label: tr().scFind, keys: [[mod, "F"]] },
@@ -3260,6 +4251,33 @@
       return;
     }
 
+    if (key === "F5" && !mod && !evt.altKey && !evt.shiftKey) {
+      evt.preventDefault();
+      if (engine.state === "debugging" && debug && debug.phase === "paused") debugContinue();
+      else if (!isBusy() && !formatBusy) startDebug();
+      return;
+    }
+    if (key === "F9" && !mod && !evt.altKey && !evt.shiftKey) {
+      evt.preventDefault();
+      toggleBreakpointAtCursor();
+      return;
+    }
+    if (key === "F10" && !mod && !evt.altKey && !evt.shiftKey) {
+      if (debug && debug.phase === "paused") {
+        evt.preventDefault();
+        debugStepOver();
+      }
+      return;
+    }
+    if (key === "F11" && !mod && !evt.altKey) {
+      if (debug && debug.phase === "paused") {
+        evt.preventDefault();
+        if (evt.shiftKey) debugStepOut();
+        else debugStepInto();
+      }
+      return;
+    }
+
     if (key === "Escape") {
       if (menuOpen) {
         evt.preventDefault();
@@ -3326,6 +4344,7 @@
       editor.setMode(file ? file.code : "", state.dialect);
       editor.setWrap(!!state.settings.wrap);
       editor.setMinimap(state.settings.minimap !== false);
+      if (editor.setBreakpoints) editor.setBreakpoints((file && breakpoints[file.name]) || []);
       D.btnWrap.setAttribute("aria-pressed", state.settings.wrap ? "true" : "false");
       D.btnMinimap.setAttribute("aria-pressed", state.settings.minimap !== false ? "true" : "false");
     }
@@ -3341,6 +4360,8 @@
     renderEngineState();
     renderOutputMeta();
     renderOutputEmpty();
+    renderDebugger();
+    updateDebugControls();
   }
 
   function cacheDom() {
@@ -3397,6 +4418,13 @@
     D.conflictText = byId("conflict-text");
     D.btnUseHeader = byId("btn-use-header");
     D.debugbar = byId("debugbar");
+    D.dbgContinue = byId("dbg-continue");
+    D.dbgOver = byId("dbg-over");
+    D.dbgInto = byId("dbg-into");
+    D.dbgOut = byId("dbg-out");
+    D.dbgRestart = byId("dbg-restart");
+    D.dbgStop = byId("dbg-stop");
+    D.dbgCounter = byId("dbg-counter");
     D.editor = byId("editor");
     D.minimap = byId("minimap");
     D.editorWrap = byId("editor-wrap");
@@ -3416,6 +4444,11 @@
     D.problemsCount = byId("problems-count");
     D.debuggerEmpty = byId("debugger-empty");
     D.debuggerContent = byId("debugger-content");
+    D.debuggerStatus = byId("debugger-status");
+    D.debuggerNote = byId("debugger-note");
+    D.dbgLocals = byId("dbg-locals");
+    D.dbgGlobals = byId("dbg-globals");
+    D.dbgStack = byId("dbg-stack");
     D.drawerBackdrop = byId("drawer-backdrop");
 
     D.statusEngineWrap = byId("status-engine-wrap");
@@ -3497,8 +4530,15 @@
     });
     D.dialectSelect.addEventListener("change", handleDialectChange);
     D.btnRun.addEventListener("click", runActive);
+    if (D.btnDebug) D.btnDebug.addEventListener("click", startDebug);
     D.btnStop.addEventListener("click", stopExecution);
     D.btnFormat.addEventListener("click", formatActive);
+    if (D.dbgContinue) D.dbgContinue.addEventListener("click", debugContinue);
+    if (D.dbgOver) D.dbgOver.addEventListener("click", debugStepOver);
+    if (D.dbgInto) D.dbgInto.addEventListener("click", debugStepInto);
+    if (D.dbgOut) D.dbgOut.addEventListener("click", debugStepOut);
+    if (D.dbgRestart) D.dbgRestart.addEventListener("click", debugRestart);
+    if (D.dbgStop) D.dbgStop.addEventListener("click", stopExecution);
     D.btnShare.addEventListener("click", openShareDialog);
     D.btnPalette.addEventListener("click", openPalette);
     D.btnToggleSide.addEventListener("click", toggleSidebar);
@@ -3683,6 +4723,7 @@
         return;
       }
       state.stdin = value;
+      debugAbortForChange();
       scheduleSave();
     });
     D.stdin.addEventListener("keydown", function (evt) {
@@ -3699,6 +4740,7 @@
       area.value = next;
       area.selectionStart = area.selectionEnd = start + 1;
       state.stdin = next;
+      debugAbortForChange();
       scheduleSave();
     });
 
@@ -3715,7 +4757,14 @@
       });
     });
     D.btnOutputClear.addEventListener("click", function () {
+      if (engine.state === "debugging" ||
+          !!(currentRun && currentRun.kind === "debug") ||
+          !!(queuedRun && queuedRun.kind === "debug")) {
+        stopExecution();
+        return;
+      }
       resetRunState();
+      if (debug) dropDebugView();
       announce(tr().outputClearedAnnounce);
     });
 
@@ -3798,7 +4847,8 @@
         editorLabel: tr().editorLabel,
         getLang: function () { return lang; },
         onChange: onEditorChange,
-        onCursor: onCursorChange
+        onCursor: onCursorChange,
+        onBreakpointsChange: handleBreakpointToggle
       });
       if (editor && editor.setPicker) editor.setPicker(state.dialect);
     }

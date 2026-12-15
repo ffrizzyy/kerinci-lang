@@ -112,7 +112,7 @@
         <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
         <span class="pg-btn-label" data-en="Run" data-id="Jalankan">Run</span>
       </button>
-      <button id="btn-debug" class="pg-btn" type="button" disabled data-phase="3" data-en-title="Step debugger" data-id-title="Debugger langkah">
+      <button id="btn-debug" class="pg-btn" type="button" data-en-title="Start debugging active file (F5)" data-id-title="Mulai men-debug berkas aktif (F5)">
         <svg class="i" aria-hidden="true"><use href="#i-bug"/></svg>
         <span class="pg-btn-label" data-en="Debug" data-id="Debug">Debug</span>
       </button>
@@ -346,6 +346,7 @@
           <p id="debugger-empty" class="empty-state" data-en="Press Debug to record a trace, then step through lines and watch variables change." data-id="Tekan Debug untuk merekam jejak, lalu telusuri baris dan lihat perubahan variabel.">Press Debug to record a trace, then step through lines and watch variables change.</p>
           <div id="debugger-content" hidden>
             <p id="debugger-status" class="panel-meta"></p>
+            <p id="debugger-note" class="notice-line" hidden></p>
             <h3 class="dbg-heading" data-en="Locals" data-id="Variabel lokal">Locals</h3>
             <ul id="dbg-locals" class="dbg-list" aria-label="Local variables" data-en-aria="Local variables" data-id-aria="Variabel lokal"></ul>
             <h3 class="dbg-heading" data-en="Globals" data-id="Variabel global">Globals</h3>

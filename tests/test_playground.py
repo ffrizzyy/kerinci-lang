@@ -223,13 +223,16 @@ REQUIRED_IDS = (
     "side-examples", "file-list", "example-list", "split-left", "split-right",
     "tabstrip", "btn-wrap", "btn-minimap", "btn-find", "btn-word-info",
     "conflict-banner", "conflict-text", "btn-use-header", "debugbar",
+    "dbg-continue", "dbg-over", "dbg-into", "dbg-out", "dbg-restart",
+    "dbg-stop", "dbg-counter",
     "editor-wrap", "editor", "minimap", "ptab-output", "ptab-input",
     "ptab-problems", "ptab-debugger", "problems-count", "panel-output",
     "panel-input", "panel-problems", "panel-debugger", "output-meta",
     "btn-output-copy", "btn-output-clear", "output-wrap", "output-empty",
     "output", "output-truncated", "stdin", "stdin-hint", "problems-empty",
-    "problems-list", "debugger-empty", "debugger-content", "dbg-locals",
-    "dbg-globals", "dbg-stack", "drawer-backdrop", "statusbar",
+    "problems-list", "debugger-empty", "debugger-content", "debugger-status",
+    "debugger-note", "dbg-locals", "dbg-globals", "dbg-stack",
+    "drawer-backdrop", "statusbar",
     "status-engine-wrap", "status-engine", "status-dialect", "status-cursor",
     "status-selection", "status-duration", "status-truncated",
     "status-offline", "mobile-bar", "input-open-krc", "input-open-json",
@@ -307,12 +310,16 @@ def test_shell():
     check('id="dialog-prompt"' in text and 'novalidate' in text,
           "file-name prompt dialog exists")
     check(text.count("<dialog") >= 8, "playground dialogs are native dialogs")
-    check('id="btn-debug"' in text and 'data-phase="3"' in text,
-          "debugger button is staged for Phase 3")
-    for element_id in ("btn-format", "btn-share", "btn-palette", "input-open-zip"):
+    debug_tag = re.search(r'<[^>]*\sid="btn-debug"[^>]*>', text)
+    check(debug_tag is not None and " disabled" not in debug_tag.group(0),
+          "debugger button is enabled")
+    check("data-phase=" not in text,
+          "no staged phase markers remain in the shell")
+    for element_id in ("btn-format", "btn-share", "btn-palette",
+                       "input-open-zip", "btn-debug"):
         tag = re.search(r'<[^>]*\sid="%s"[^>]*>' % re.escape(element_id), text)
         check(tag is not None and " disabled" not in tag.group(0),
-              "phase 2 control is enabled: " + element_id)
+              "control is enabled: " + element_id)
     for action in ("format-file", "share-workspace", "export-zip", "import-zip"):
         check('data-action="%s"' % action in text,
               "phase 2 menu action exists: " + action)
@@ -326,6 +333,18 @@ def test_shell():
                   "WS.parseZip", "WS.extractShareToken",
                   "history.replaceState", "replaceAllDocument"):
         check(token in script, "phase 2 controller wires " + token)
+    for token in ('workerRequest("debug-start"', 'workerRequest("debug-state"',
+                  "DEBUG_CHUNK = 250", "onBreakpointsChange",
+                  "toggleBreakpointAtCursor", "debugPausedReady",
+                  "setDebugLine", "renderDebugger", "handleDebugStartResponse",
+                  "debugAbortForChange", "finalizeDebug", "F10", "F9"):
+        check(token in script, "phase 3 controller wires " + token)
+    editor = (PLAYGROUND / "editor.js").read_text(encoding="utf-8")
+    for token in ("cm-breakpoint-gutter", "cm-breakpoint-dot",
+                  "cm-debug-line", "setBreakpoints", "getBreakpoints",
+                  "toggleBreakpoint", "setDebugLine", "breakpointField",
+                  "debugLineField"):
+        check(token in editor, "phase 3 editor exposes " + token)
 
 
 def test_vendor_and_scripts():

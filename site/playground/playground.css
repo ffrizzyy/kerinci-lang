@@ -6,6 +6,7 @@
   --status-bg:#211E15; --status-ink:#F7F1E1;
   --tok-op:var(--accent); --tok-var:var(--ink); --tok-punct:var(--muted);
   --status-ready:#8FCE9F; --status-busy:#91A4FF; --status-debug:#F2C14E; --status-error:#FF8161;
+  --debug-line:rgba(243,179,43,.24); --debug-line-error:rgba(240,86,58,.20);
 }
 [data-theme="dark"]{
   --code-bg:#0C0F08; --code-ink:#F2ECD8; --code-gutter:#10140B;
@@ -13,6 +14,7 @@
   --field-bg:#10140B; --hover:rgba(242,236,216,.08);
   --status-bg:#191D11; --status-ink:#F2ECD8;
   --tok-op:var(--gold); --tok-var:var(--ink); --tok-punct:var(--muted);
+  --debug-line:rgba(242,193,78,.18); --debug-line-error:rgba(255,129,97,.22);
 }
 
 [hidden]{display:none!important}
@@ -275,6 +277,8 @@ body.pg-body .skip-second{left:12rem}
 
 .debugbar{display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; padding:.35rem .5rem; background:var(--card); border-bottom:2px solid var(--line); flex:0 0 auto}
 .dbg-counter{margin-left:auto; font:700 .7rem var(--ui); color:var(--muted)}
+.debugbar .dbg-btn{min-height:2.1rem}
+.debugbar .dbg-btn:disabled{opacity:.45; cursor:not-allowed}
 
 .editor-wrap{flex:1 1 auto; min-height:0; min-width:0; display:flex; background:var(--code-bg); overflow:hidden; position:relative}
 .editor-host{flex:1 1 auto; min-width:0; min-height:0; overflow:hidden; position:relative}
@@ -367,6 +371,17 @@ body.pg-body .skip-second{left:12rem}
 .dbg-heading{font:700 .66rem var(--ui); letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin:.35rem 0 0}
 .dbg-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.2rem; font:.74rem/1.45 var(--mono)}
 .dbg-list li{padding:.25rem .4rem; border:1px solid var(--line); border-radius:7px; background:var(--paper); overflow-wrap:anywhere}
+.dbg-list li.dbg-none{color:var(--muted); font:600 .7rem/1.45 var(--ui)}
+.dbg-list li.is-current{border-color:var(--ink); background:var(--wash-gold)}
+.dbg-var{display:flex; flex-wrap:wrap; align-items:baseline; gap:.1rem .4rem}
+.dbg-var-name{font-weight:700; color:var(--ink)}
+.dbg-var-type{font:700 .6rem var(--ui); letter-spacing:.04em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:.02rem .32rem}
+.dbg-var-preview{color:var(--ink); overflow-wrap:anywhere}
+.dbg-frame{display:flex; align-items:baseline; justify-content:space-between; gap:.5rem}
+.dbg-frame-name{font-weight:700; color:var(--ink); overflow-wrap:anywhere}
+.dbg-frame-loc{flex:0 0 auto; font:700 .62rem var(--ui); color:var(--muted)}
+#debugger-content{display:flex; flex-direction:column; gap:.15rem; min-height:0}
+#debugger-note{margin-top:.15rem}
 
 /* ---------- status bar ---------- */
 .pg-status{
