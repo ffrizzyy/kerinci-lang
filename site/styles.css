@@ -95,12 +95,11 @@ header{position:sticky;top:0;z-index:30;border-bottom:2px solid var(--ink);
 .langseg button[aria-pressed="true"]{background:var(--nila);color:#FFFFFF}
 [data-theme="dark"] .langseg button[aria-pressed="true"]{color:#0F1626}
 .langseg button:hover:not([aria-pressed="true"]){background:var(--gold);color:#211E15}
-.ibtn{width:2.7rem;height:2.7rem;display:grid;place-items:center;border:2px solid var(--ink);
+.ibtn{width:2.75rem;height:2.75rem;display:grid;place-items:center;border:2px solid var(--ink);
   border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;
   padding:0;transition:transform .25s cubic-bezier(.2,1.6,.4,1),background .25s}
 .ibtn:hover{transform:translateY(-2px) rotate(-8deg);background:var(--gold);color:#211E15}
 .ibtn:active{transform:scale(.92)}
-.ibtn.small{width:2.3rem;height:2.3rem}
 .ibtn.small .i{width:1.02rem;height:1.02rem}
 .theme-btn .i-sun{display:none}
 [data-theme="dark"] .theme-btn .i-sun{display:block}
@@ -455,11 +454,15 @@ html:not(.js) .runner{display:none}
 /* ---------- credits ---------- */
 .credits-card{display:grid;gap:.55rem;padding:1rem 1.1rem;border:2px solid var(--ink);
   border-radius:18px;background:var(--card);box-shadow:5px 5px 0 var(--line)}
-.credit-row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin:0;
-  font-size:.84rem;color:var(--muted)}
-.credit-row a{color:var(--ink);font-weight:700;text-decoration-color:var(--coral);
-  text-decoration-thickness:2px;text-underline-offset:2px}
-.credit-links{display:flex;flex-wrap:wrap;gap:.3rem .9rem}
+.credit-row{display:flex;align-items:flex-start;gap:.6rem;margin:0;
+  font-size:.84rem;line-height:1.5;color:var(--muted)}
+.credit-copy{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem .6rem;min-width:0}
+.credit-item{display:inline-flex;align-items:center;gap:.4rem}
+.credit-row a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.35rem .85rem;
+  border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);
+  font:700 .78rem var(--ui);line-height:1.2;text-decoration:none;
+  transition:background .2s,border-color .2s,transform .2s}
+.credit-row a:hover{background:var(--gold);border-color:var(--ink);color:#211E15;transform:translateY(-1px)}
 
 /* ---------- footer ---------- */
 footer{position:relative;z-index:1;border-top:2px solid var(--ink);background:var(--foot-bg);margin-top:1rem}
@@ -501,7 +504,6 @@ footer{position:relative;z-index:1;border-top:2px solid var(--ink);background:va
   .hactions{margin-left:auto;gap:.3rem}
   .langseg{height:2.2rem;padding:2px}
   .langseg button{padding:.26rem .4rem;font-size:.64rem}
-  .ibtn{width:2.2rem;height:2.2rem}
   .nav a{font-size:.6rem;padding-left:.1rem;padding-right:.1rem}
   .head{gap:.5rem}
   .head .ghost-link{margin-left:0}

@@ -1,9 +1,10 @@
-"""Copy the engine files the in-browser runner loads into site/engine/.
+"""Copy the engine files the in-browser runners load into DEST directories.
 
-    python tools/siapkan_engine.py [DEST]
+    python tools/siapkan_engine.py [DEST ...]
 
-The Pages workflow runs this after checkout, so the browser runtime always
-matches the repository. site/engine/ is generated, not committed.
+With no DEST, site/engine is staged. The Pages workflow runs this with both
+site/engine and site/playground/engine, so the browser runtimes always match
+the repository. Staged engine directories are generated, not committed.
 """
 import pathlib
 import shutil
@@ -25,9 +26,8 @@ FILES = (
 )
 
 
-def main(argv=None):
-    argv = list(sys.argv[1:] if argv is None else argv)
-    dest = pathlib.Path(argv[0]) if argv else ROOT / "site" / "engine"
+def stage(dest):
+    dest = pathlib.Path(dest)
     if not dest.is_absolute():
         dest = pathlib.Path.cwd() / dest
     if dest.exists():
@@ -40,6 +40,13 @@ def main(argv=None):
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
     print("Staged %d engine files in %s" % (len(FILES), dest))
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    destinations = argv or [ROOT / "site" / "engine"]
+    for dest in destinations:
+        stage(dest)
 
 
 if __name__ == "__main__":

@@ -36,9 +36,9 @@ SHOWN_EXAMPLES = ("contoh", "contoh-daftar", "contoh-peta", "contoh-teks")
 TONES = {"siulak": "gold", "koto-payang": "nila", "rawang": "moss"}
 LOCAL_FILES = (
     "index.html", "styles.css", "app.js", "runner.js", "runner-worker.js",
-    "examples.js", "fonts/Incung-Regular.ttf", "fonts/OFL.txt", "img/icon.png",
-    "img/favicon.svg", "img/favicon.ico", "img/apple-touch-icon.png",
-    "img/og.png", "img/launcher.png",
+    "examples.js", "playground/data.js", "fonts/Incung-Regular.ttf",
+    "fonts/OFL.txt", "img/icon.png", "img/favicon.svg", "img/favicon.ico",
+    "img/apple-touch-icon.png", "img/og.png", "img/launcher.png",
 )
 
 FAILED = []
@@ -244,6 +244,18 @@ def test_structure_and_accessibility():
     check('id="runner-keyhint"' in text and
           'aria-keyshortcuts="Control+Enter"' in text,
           "the runner documents its keyboard shortcut")
+    credits = re.search(
+        r'<section[^>]*id="kredit".*?</section>', text, re.S)
+    check(credits is not None, "credits section exists")
+    credit_html = credits.group(0)
+    for dead in ("incung-transliterator", "github.com/ffrizzyy\""):
+        check(dead not in credit_html, "credits omit dead or redundant link " + dead)
+    check(credit_html.count("https://ffrizzyy.github.io/incung/") == 1,
+          "credits link the font project once")
+    check('href="fonts/OFL.txt"' in credit_html,
+          "credits link the local font licence")
+    check(len(re.findall(r'<a\b', credit_html)) == 4,
+          "credits keep only essential links")
 
 
 def test_bilingual_parity():
@@ -426,14 +438,20 @@ def test_runner(data):
           "examples.js cache-busts the exact engine bytes", data.get("engine"))
 
     staged = BASE / "engine"
-    result = run(pathlib.Path(ROOT) / "tools" / "siapkan_engine.py", staged)
-    check(result.returncode == 0 and staged.is_dir(),
-          "engine staging runs", result.stderr[:300])
+    staged_playground = BASE / "playground-engine"
+    result = run(pathlib.Path(ROOT) / "tools" / "siapkan_engine.py",
+                 staged, staged_playground)
+    check(result.returncode == 0 and staged.is_dir() and staged_playground.is_dir(),
+          "engine staging runs for both destinations", result.stderr[:300])
     for rel in siapkan_engine.FILES:
         source = pathlib.Path(ROOT) / rel
         target = staged / rel
         check(target.is_file() and source.read_bytes() == target.read_bytes(),
               "staged engine matches " + rel)
+        playground_target = staged_playground / rel
+        check(playground_target.is_file() and
+              source.read_bytes() == playground_target.read_bytes(),
+              "staged playground engine matches " + rel)
     sample_path = BASE / "runner-smoke.krc"
     with open(sample_path, "w", encoding="utf-8", newline="\n") as handle:
         handle.write('# dialek: siulak\nnyetak "Hai"\n')
@@ -444,11 +462,14 @@ def test_runner(data):
 
     workflow = (pathlib.Path(ROOT) / ".github" / "workflows" /
                 "pages.yml").read_text(encoding="utf-8")
-    check("python tools/siapkan_engine.py site/engine" in workflow,
-          "Pages workflow stages the engine")
+    check("python tools/siapkan_engine.py site/engine site/playground/engine"
+          in workflow,
+          "Pages workflow stages both engines")
     check("path: site" in workflow, "Pages uploads the whole site directory")
     ignore = (pathlib.Path(ROOT) / ".gitignore").read_text(encoding="utf-8")
     check("site/engine/" in ignore, "staged engine files stay untracked")
+    check("site/playground/engine/" in ignore,
+          "staged playground engine files stay untracked")
 
 
 def test_links():
@@ -458,8 +479,6 @@ def test_links():
     repo = "https://github.com/ffrizzyy/kerinci-lang"
     allowed_other = (
         "https://ffrizzyy.github.io/incung",
-        "https://github.com/ffrizzyy/incung-transliterator",
-        "https://github.com/ffrizzyy",
         "https://github.com/ffrizzyy/kerinci-lang/issues",
         "https://github.com/ffrizzyy/kerinci-lang/releases/latest",
         "https://ffrizzyy.github.io/kerinci-lang",
@@ -510,7 +529,9 @@ def test_css_and_js():
                   ".runner-grid", ".runner-out", ".hero-top", ".compiler-head",
                   '.nav a[aria-current="location"]', "@media(max-width:60rem)",
                   ".block>.head", ".to-top .i", ".examples[open]",
-                  ".examples .code", "max-height:22rem"):
+                  ".examples .code", "max-height:22rem",
+                  ".credit-copy", ".credit-row a", "min-height:2.75rem",
+                  ".ibtn{width:2.75rem;height:2.75rem"):
         check(token in css, "CSS defines " + token)
     check("scroll-behavior:smooth" in css, "CSS enables smooth anchor scrolling")
     js = (SITE / "app.js").read_text(encoding="utf-8")
@@ -526,19 +547,19 @@ def test_css_and_js():
     if not node:
         print("SKIP node syntax check (node not installed)")
         return
-    for name in ("app.js", "runner.js", "runner-worker.js", "examples.js"):
+    for name in ("app.js", "runner.js", "runner-worker.js", "examples.js",
+                 "playground/data.js"):
         result = subprocess.run([node, "--check", str(SITE / name)],
                                 capture_output=True, text=True)
         check(result.returncode == 0, "node --check site/" + name, result.stderr[:300])
 
 
 def test_generator_is_current():
-    before = {name: (SITE / name).read_bytes()
-              for name in ("examples.js", "index.html")}
+    names = ("examples.js", "index.html", "playground/data.js")
+    before = {name: (SITE / name).read_bytes() for name in names}
     result = run(GENERATOR)
     check(result.returncode == 0, "site generator runs", result.stderr[:300])
-    after = {name: (SITE / name).read_bytes()
-             for name in ("examples.js", "index.html")}
+    after = {name: (SITE / name).read_bytes() for name in names}
     for name in before:
         check(before[name] == after[name],
               "site/%s is up to date with the generator" % name)

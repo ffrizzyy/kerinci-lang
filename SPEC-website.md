@@ -44,7 +44,7 @@ at most one concise definition line in the hero.
 | Learn content | Link to GitHub-rendered Markdown (tutorial EN/ID, glossary, docs, getting started, contributing). |
 | Downloads | Feature standalone apps and starter pack first; command-line `krc.pyz`/pip as the third option. |
 | Privacy | No analytics, cookies, or third-party requests; all assets local. |
-| Extra links | Sibling projects (font-incung site, incung-transliterator repo) and author GitHub profile; no portfolio/contact details. |
+| Extra links | Only essential credits and the font-incung project site; no dead, duplicate, or generic profile links. |
 | Example viewer | Tabs + copy with feedback + source link, animated output reveal (respects reduced motion), and Siulak/Koto Payang/Rawang comparison with verified dialect samples. |
 | Social image | Brand card: gold Incung mark + `KerinciLang` wordmark + short factual line (for example `Siulak · Koto Payang · Rawang`) on parchment with ink border and offset shadow, 1200×630. No slogan. |
 
@@ -329,15 +329,13 @@ Icon link grid, one short label per item, no long descriptions:
 
 ### 7.8 Open source and credits
 
-- Compact icon/link row: code MIT (`LICENSE`), docs/tutorial/vocabulary
-  CC BY-SA 4.0 (`LICENSE-DOCS.md`).
-- Incung font credit (required): SIL Open Font License 1.1, from the
-  `font-incung` project by Muhammad Farrel Al-Wafi Frizzy; link to
-  `https://ffrizzyy.github.io/incung/`; copy `assets/incung/OFL.txt` to
-  `site/fonts/OFL.txt`.
-- Sibling links: font-incung site (`https://ffrizzyy.github.io/incung/`),
-  incung-transliterator repo (`https://github.com/ffrizzyy/incung-transliterator`),
-  author GitHub (`https://github.com/ffrizzyy`). No portfolio/contact links.
+- Compact credit rows: code MIT (`LICENSE`), docs/tutorial/vocabulary
+  CC BY-SA 4.0 (`LICENSE-DOCS.md`), each link descriptive and 44px tall.
+- Incung font credit (required): SIL Open Font License 1.1 local copy
+  (`site/fonts/OFL.txt`, from `assets/incung/OFL.txt`) by Muhammad Farrel
+  Al-Wafi Frizzy, plus one link to `https://ffrizzyy.github.io/incung/`.
+- No sibling transliterator or author profile links; only links that resolve
+  and add necessary credit. No portfolio/contact links.
 - No institutional affiliation claims.
 
 ### 7.9 Footer

@@ -8,5 +8,6 @@ dist/
 # files the tutorial and tests create while running
 nilai.txt
 catatan.txt
-# engine files staged for the in-browser runner at deploy time
+# engine files staged for the in-browser runners at deploy time
 site/engine/
+site/playground/engine/

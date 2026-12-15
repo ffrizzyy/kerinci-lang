@@ -6,6 +6,7 @@ there is one, LegacySiulak, which is the frozen Siulak 0.5 vocabulary.
 Run a file:  krc contoh.krc        (or: python3 kerincilang.py contoh.krc)
 Start REPL:  krc
 """
+import io
 import json
 import os
 import re
@@ -74,7 +75,8 @@ class LangError(Exception):
     The neutral identity lives in `msg_id` and `msg_args`.
     """
 
-    def __init__(self, message, vocab=None):
+    def __init__(self, message, vocab=None, *, line=None, col=None,
+                 end_line=None, end_col=None):
         if isinstance(message, Message):
             self.msg_id = message.id
             self.msg_args = message.args
@@ -83,11 +85,44 @@ class LangError(Exception):
                 self.text = vocabulary.message(message.id, message.args)
             except (KeyError, IndexError, ValueError):
                 self.text = "[" + message.id + "] " + repr(message.args)
+            if line is None and isinstance(message.args.get("line"), int):
+                line = message.args["line"]
+            if col is None and isinstance(message.args.get("col"), int):
+                col = message.args["col"]
+            if end_line is None and isinstance(message.args.get("end_line"), int):
+                end_line = message.args["end_line"]
+            if end_col is None and isinstance(message.args.get("end_col"), int):
+                end_col = message.args["end_col"]
         else:
             self.msg_id = None
             self.msg_args = {}
             self.text = str(message)
+        if line is not None and col is None:
+            col = 1
+        if col is not None and line is None:
+            line = 1
+        self.line = line
+        self.col = col
+        self.end_line = end_line if end_line is not None else line
+        self.end_col = end_col
+        if self.end_col is None and self.col is not None:
+            self.end_col = self.col + 1
         super().__init__(self.text)
+
+    def attach_location(self, start, end=None):
+        if self.line is None and start is not None:
+            self.line = getattr(start, "line", None)
+            self.col = getattr(start, "col", None)
+            if self.line is not None and self.col is None:
+                self.col = 1
+            if self.end_line is None:
+                self.end_line = self.line
+            if self.end_col is None:
+                end = end if end is not None else start
+                self.end_col = getattr(end, "end_col", None)
+                if self.end_col is None and self.col is not None:
+                    self.end_col = self.col + 1
+        return self
 
 
 # ---- the Siulak 0.5 vocabulary (frozen) -----------------------------------
@@ -245,6 +280,7 @@ class RunContext:
         self.warned = set()      # {(dialect code, ID)}
         self.strict_failed = False
         self.started = False
+        self.tracer = None       # set only by debug_source
 
 
 _CONTEXT_STACK = []
@@ -274,7 +310,8 @@ def dialect_header(src):
         return None
     match = HEADER_RE.match(line)
     if not match:
-        raise LangError(msg("msg.dialect.header", line=1, text=line.strip()))
+        raise LangError(msg("msg.dialect.header", line=1, text=line.strip()),
+                        col=1, end_line=1, end_col=len(line) + 1)
     return match.group(1)
 
 
@@ -363,12 +400,72 @@ STATEMENT_STARTS = {"kw.var", "kw.const", "kw.func", "kw.if", "kw.else", "kw.whi
 ESCAPES = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}
 
 
-def unescape(raw, line):
+class Token(tuple):
+    """A 3-tuple (kind, text, line) that also carries source columns and raw text."""
+
+    def __new__(cls, kind, text, line, col=1, end_col=None, start=0, end=None,
+                raw=None):
+        self = tuple.__new__(cls, (kind, text, line))
+        self.col = col
+        self.end_col = end_col if end_col is not None else col + len(text)
+        self.start = start
+        self.end = end if end is not None else start + len(text)
+        self.raw = raw if raw is not None else text
+        return self
+
+    @property
+    def line(self):
+        return self[2]
+
+    @property
+    def end_line(self):
+        return self[2]
+
+
+class Node(tuple):
+    """A tuple-shaped AST node with line/column metadata attached."""
+
+    def __new__(cls, items, start=None, end=None):
+        self = tuple.__new__(cls, items)
+        end = end if end is not None else start
+        self.line = getattr(start, "line", 1) if start is not None else 1
+        self.col = getattr(start, "col", 1) if start is not None else 1
+        self.end_line = (getattr(end, "end_line", None)
+                         if end is not None else self.line)
+        if self.end_line is None:
+            self.end_line = self.line
+        self.end_col = getattr(end, "end_col", None) if end is not None else None
+        if self.end_col is None:
+            self.end_col = self.col + 1
+        return self
+
+    def with_start(self, start):
+        """Same tuple payload, widened/narrowed source range."""
+        return Node(tuple(self), start, self)
+
+
+def node(items, start=None, end=None):
+    return Node(items, start, end)
+
+
+def node_location(value):
+    return {
+        "line": getattr(value, "line", None),
+        "col": getattr(value, "col", None),
+        "end_line": getattr(value, "end_line", None),
+        "end_col": getattr(value, "end_col", None),
+    }
+
+
+def unescape(raw, line, col=None, vocab=None):
     """Turn \n \t \" \\ inside a text literal into the real characters."""
     def replace(m):
         c = m.group(1)
         if c not in ESCAPES:
-            raise LangError(msg("msg.syntax.escape", line=line, c=c))
+            pos = col + 1 + m.start() if col is not None else None
+            raise LangError(msg("msg.syntax.escape", line=line, c=c), vocab=vocab,
+                            col=pos, end_line=line,
+                            end_col=(pos + 2) if pos is not None else None)
         return ESCAPES[c]
     return re.sub(r"\\(.)", replace, raw)
 
@@ -378,18 +475,28 @@ def tokenize(src, vocab=None):
     surface = vocab.surface()
     operators = vocab.operators()
     reserved = vocab.reserved()
-    tokens, line = [], 1
+    tokens = []
+    line, line_start = 1, 0
     for m in MASTER.finditer(src):
         kind, text = m.lastgroup, m.group()
+        start = m.start()
         if kind in ("SKIP", "COMMENT"):
-            line += text.count("\n")
+            newlines = text.count("\n")
+            if newlines:
+                line += newlines
+                line_start = start + text.rfind("\n") + 1
             continue
+        col = start - line_start + 1
+        end_col = col + len(text)
+        raw = text
         if kind == "BAD":
-            raise LangError(msg("msg.syntax.bad_char", line=line, text=repr(text)))
+            raise LangError(msg("msg.syntax.bad_char", line=line, text=repr(text)),
+                            vocab=vocab, col=col, end_line=line, end_col=end_col)
         if kind == "IDENT" and text in operators:
             kind, text = "OP", operators[text]
         elif kind == "IDENT" and text in reserved:
-            raise LangError(msg("msg.syntax.reserved", line=line, text=text))
+            raise LangError(msg("msg.syntax.reserved", line=line, text=text),
+                            vocab=vocab, col=col, end_line=line, end_col=end_col)
         elif kind == "IDENT" and text in surface:
             token_id = surface[text]
             if token_id == "kw.begin":           # mulai ... habih are braces in Kerinci
@@ -398,8 +505,9 @@ def tokenize(src, vocab=None):
                 kind, text = "OP", "}"
             else:
                 kind, text = token_id, token_id
-        tokens.append((kind, text, line))
-    tokens.append(("EOF", "", line))
+        tokens.append(Token(kind, text, line, col, end_col, start, m.end(), raw))
+    eof_col = len(src) - line_start + 1
+    tokens.append(Token("EOF", "", line, eof_col, eof_col, len(src), len(src), ""))
     return tokens
 
 
@@ -407,14 +515,27 @@ class Parser:
     def __init__(self, tokens, vocab=None):
         self.t, self.i, self.loop_depth, self.func_depth = tokens, 0, 0, 0
         self.vocab = vocab or current_vocab()
+        self.prev = self.t[0] if self.t else tokenize("", self.vocab)[0]
 
     def kind(self): return self.t[self.i][0]
     def text(self): return self.t[self.i][1]
     def line(self): return self.t[self.i][2]
+    def col(self): return getattr(self.t[self.i], "col", 1)
+
+    def span(self, tok=None, line=None):
+        tok = tok or self.t[self.i]
+        where = self.line() if line is None else line
+        return {
+            "line": where,
+            "col": getattr(tok, "col", 1),
+            "end_line": getattr(tok, "line", where),
+            "end_col": getattr(tok, "end_col", None),
+        }
 
     def advance(self):
         tok = self.t[self.i]
         self.i += 1
+        self.prev = tok
         return tok
 
     def match(self, *wanted):
@@ -437,10 +558,11 @@ class Parser:
     def expect(self, what):
         tok = self.match(what)
         if not tok:
-            raise LangError(msg("msg.syntax.expected",
-                                line=self.line(),
+            where = self.span()
+            raise LangError(msg("msg.syntax.expected", line=where["line"],
                                 what=repr(self.label(what)),
-                                text=repr(self.display(self.kind(), self.text()))))
+                                text=repr(self.display(self.kind(), self.text()))),
+                            vocab=self.vocab, **where)
         return tok
 
     def program(self):
@@ -464,19 +586,22 @@ class Parser:
         return body
 
     def if_stmt(self):
-        self.advance()                       # if
-        cond, then, other = self.expression(), self.block(), []
+        start = self.advance()               # if
+        cond, then = self.expression(), self.block()
+        other = []
         if self.match("kw.else"):            # "else if ..." chains, plain "else { }" ends
             other = [self.if_stmt()] if self.kind() == "kw.if" else self.block()
-        return ("if", cond, then, other)
+        return node(("if", cond, then, other), start, self.prev)
 
     def statement(self):
+        start = self.t[self.i]
         k = self.kind()
         if k in ("kw.var", "kw.const"):
             self.advance()
             name = self.expect("IDENT")[1]
             self.expect("=")
-            return ("var", name, self.expression(), k == "kw.const")
+            value = self.expression()
+            return node(("var", name, value, k == "kw.const"), start, self.prev)
         if k == "kw.func":
             self.advance()
             name = self.expect("IDENT")[1]
@@ -492,36 +617,44 @@ class Parser:
             body = self.block()
             self.func_depth -= 1
             self.loop_depth = saved
-            return ("func", name, params, body)
+            return node(("func", name, params, body), start, self.prev)
         if k == "kw.if":
             return self.if_stmt()
         if k == "kw.while":
             self.advance()
             cond = self.expression()
-            return ("while", cond, self.loop_body())
+            body = self.loop_body()
+            return node(("while", cond, body), start, self.prev)
         if k == "kw.for":                    # for <name> in <list | text> { ... }
             self.advance()
             var = self.expect("IDENT")[1]
             if not self.match("kw.in"):
+                where = self.span()
                 raise LangError(msg("msg.syntax.expected_after_name",
-                                    line=self.line(),
+                                    line=where["line"],
                                     word=self.vocab.word("kw.in"),
-                                    text=repr(self.display(self.kind(), self.text()))))
+                                    text=repr(self.display(self.kind(), self.text()))),
+                                vocab=self.vocab, **where)
             source = self.expression()
-            return ("for", var, source, self.loop_body())
+            body = self.loop_body()
+            return node(("for", var, source, body), start, self.prev)
         if k == "kw.try":                    # try { ... } catch name { ... }
             line = self.advance()[2]
             body = self.block()
             if not self.match("kw.catch"):
+                where = self.span(start, line)
                 raise LangError(msg("msg.syntax.try_requires_catch",
-                                    line=line,
+                                    line=where["line"],
                                     try_word=self.vocab.word("kw.try"),
-                                    catch_word=self.vocab.word("kw.catch")))
+                                    catch_word=self.vocab.word("kw.catch")),
+                                vocab=self.vocab, **where)
             name = self.advance()[1] if self.kind() == "IDENT" else None
-            return ("try", body, name, self.block())
+            handler = self.block()
+            return node(("try", body, name, handler), start, self.prev)
         if k == "kw.raise":                  # raise "message"
             self.advance()
-            return ("raise", self.expression())
+            value = self.expression()
+            return node(("raise", value), start, self.prev)
         if k == "kw.switch":                 # switch x { if 1, 2 { } else { } }
             self.advance()
             subject = self.expression()
@@ -536,45 +669,59 @@ class Parser:
             if self.match("kw.else"):
                 default = self.block()
             self.expect("}")
-            return ("switch", subject, clauses, default)
+            return node(("switch", subject, clauses, default), start, self.prev)
         if k == "kw.import":                 # import "file"
             self.advance()
-            return ("import", self.expression())
+            target = self.expression()
+            return node(("import", target), start, self.prev)
         if k in ("kw.break", "kw.continue"):
-            line = self.advance()[2]
+            tok = self.advance()
+            line = tok[2]
             if self.loop_depth == 0:
-                raise LangError(msg("msg.loop.break_outside", line=line,
-                                    word=self.vocab.word(k)))
-            return (k.split(".", 1)[1],)
+                where = self.span(tok, line)
+                raise LangError(msg("msg.loop.break_outside", line=where["line"],
+                                    word=self.vocab.word(k)),
+                                vocab=self.vocab, **where)
+            return node((k.split(".", 1)[1],), tok, tok)
         if k == "kw.return":
-            line = self.advance()[2]
+            tok = self.advance()
+            line = tok[2]
             if self.func_depth == 0:
-                raise LangError(msg("msg.func.return_outside", line=line,
-                                    word=self.vocab.word("kw.return")))
+                where = self.span(tok, line)
+                raise LangError(msg("msg.func.return_outside", line=where["line"],
+                                    word=self.vocab.word("kw.return")),
+                                vocab=self.vocab, **where)
             if self.text() == "}" or self.kind() in STATEMENT_STARTS or self.kind() == "EOF":
-                return ("return", None)
-            return ("return", self.expression())
+                return node(("return", None), tok, tok)
+            value = self.expression()
+            return node(("return", value), tok, self.prev)
         if k == "kw.print":
             self.advance()
-            return ("print", self.expression())
+            value = self.expression()
+            return node(("print", value), start, self.prev)
         if k == "IDENT" and self.t[self.i + 1][:2] == ("OP", "="):
             name = self.advance()[1]
             self.advance()
-            return ("assign", name, self.expression())
+            value = self.expression()
+            return node(("assign", name, value), start, self.prev)
         line = self.line()
         expr = self.expression()
         if self.kind() == "OP" and self.text() == "=":       # xs[0] = value
             if expr[0] != "index":
-                raise LangError(msg("msg.syntax.assign_target", line=line))
+                where = self.span(start, line)
+                raise LangError(msg("msg.syntax.assign_target", line=where["line"]),
+                                vocab=self.vocab, **where)
             self.advance()
-            return ("setindex", expr[1], expr[2], self.expression())
-        return ("expr", expr)
+            value = self.expression()
+            return node(("setindex", expr[1], expr[2], value), start, self.prev)
+        return node(("expr", expr), start, self.prev)
 
     def binary(self, sub, ops):
         left = sub()
         while self.kind() in ops or (self.kind() == "OP" and self.text() in ops):
             op = self.advance()[1]
-            left = ("bin", op, left, sub())
+            right = sub()
+            left = node(("bin", op, left, right), left, right)
         return left
 
     def expression(self): return self.binary(self.and_, ("kw.or",))
@@ -587,14 +734,19 @@ class Parser:
     def factor(self):     return self.binary(self.unary, ("*", "/", "%"))
 
     def unary(self):
-        if self.match("kw.not"):
-            return ("not", self.unary())
-        if self.match("-"):
-            return ("neg", self.unary())
+        tok = self.match("kw.not")
+        if tok:
+            operand = self.unary()
+            return node(("not", operand), tok, operand)
+        tok = self.match("-")
+        if tok:
+            operand = self.unary()
+            return node(("neg", operand), tok, operand)
         return self.call()
 
     def call(self):
         expr = self.primary()
+        start = expr
         while True:
             if self.match("("):
                 args = []
@@ -602,39 +754,42 @@ class Parser:
                     args.append(self.expression())
                     while self.match(","):
                         args.append(self.expression())
-                self.expect(")")
-                expr = ("call", expr, args)
+                close = self.expect(")")
+                expr = node(("call", expr, args), start, close)
             elif self.match("["):
                 index = self.expression()
-                self.expect("]")
-                expr = ("index", expr, index)
+                close = self.expect("]")
+                expr = node(("index", expr, index), start, close)
             else:
                 return expr
 
     def primary(self):
-        kind, text, line = self.advance()
-        if kind == "NUMBER": return ("lit", float(text) if "." in text else int(text))
-        if kind == "STRING": return ("lit", unescape(text[1:-1], line))
-        if kind == "kw.true":  return ("lit", True)
-        if kind == "kw.false": return ("lit", False)
-        if kind == "kw.null":  return ("lit", None)
+        tok = self.advance()
+        kind, text, line = tok
+        if kind == "NUMBER":
+            return node(("lit", float(text) if "." in text else int(text)), tok, tok)
+        if kind == "STRING":
+            return node(("lit", unescape(text[1:-1], line, tok.col, self.vocab)), tok, tok)
+        if kind == "kw.true":  return node(("lit", True), tok, tok)
+        if kind == "kw.false": return node(("lit", False), tok, tok)
+        if kind == "kw.null":  return node(("lit", None), tok, tok)
         if kind == "kw.input":
             self.expect("(")
-            self.expect(")")
-            return ("input",)
-        if kind == "IDENT":  return ("name", text)
+            close = self.expect(")")
+            return node(("input",), tok, close)
+        if kind == "IDENT":  return node(("name", text), tok, tok)
         if kind == "OP" and text == "(":
             e = self.expression()
-            self.expect(")")
-            return e
+            close = self.expect(")")
+            return node(tuple(e), tok, close)
         if kind == "OP" and text == "[":
             items = []
             while not (self.kind() == "OP" and self.text() == "]") and self.kind() != "EOF":
                 items.append(self.expression())
                 if not self.match(","):
                     break
-            self.expect("]")
-            return ("list", items)
+            close = self.expect("]")
+            return node(("list", items), tok, close)
         if kind == "OP" and text == "{":     # map literal: { "key": value, ... }
             pairs = []
             while not (self.kind() == "OP" and self.text() == "}") and self.kind() != "EOF":
@@ -643,10 +798,12 @@ class Parser:
                 pairs.append((key, self.expression()))
                 if not self.match(","):
                     break
-            self.expect("}")
-            return ("map", pairs)
-        raise LangError(msg("msg.syntax.unexpected", line=line,
-                            text=repr(self.display(kind, text))))
+            close = self.expect("}")
+            return node(("map", pairs), tok, close)
+        where = self.span(tok, line)
+        raise LangError(msg("msg.syntax.unexpected", line=where["line"],
+                            text=repr(self.display(kind, text))),
+                        vocab=self.vocab, **where)
 
 
 class ReturnSignal(Exception):
@@ -1157,9 +1314,21 @@ def do_import(name, env):
         env.declare(key, value, key in module.consts)
 
 
+def _active_tracer():
+    context = current_context()
+    return context.tracer if context is not None else None
+
+
 def run_block(stmts, env):
+    tracer = _active_tracer()
     for s in stmts:
-        run(s, env)
+        if tracer is not None:
+            tracer.step(s, env)
+        try:
+            run(s, env)
+        except LangError as err:
+            err.attach_location(s, s)
+            raise
 
 
 def run(s, env):
@@ -1180,7 +1349,14 @@ def run(s, env):
     elif op == "func":     env.declare(s[1], ("closure", s[2], s[3], env))
     elif op == "if":       run_block(s[2] if ev(s[1], env) else s[3], Env(env))
     elif op == "while":
-        while ev(s[1], env):
+        tracer = _active_tracer()
+        first = True
+        while True:
+            if not first and tracer is not None:
+                tracer.step(s, env)
+            if not ev(s[1], env):
+                break
+            first = False
             try:
                 run_block(s[2], Env(env))
             except BreakSignal:
@@ -1188,7 +1364,12 @@ def run(s, env):
             except ContinueSignal:
                 continue
     elif op == "for":
+        tracer = _active_tracer()
+        first = True
         for item in iterate(ev(s[2], env)):
+            if not first and tracer is not None:
+                tracer.step(s, env)
+            first = False
             local = Env(env)
             local.vars[s[1]] = item
             try:
@@ -1278,6 +1459,12 @@ def ev(e, env):
         if CALL_DEPTH[0] >= MAX_CALL_DEPTH:
             raise LangError(msg("msg.call.depth", max=MAX_CALL_DEPTH))
         CALL_DEPTH[0] += 1
+        tracer = _active_tracer()
+        callee = e[1]
+        frame_name = (callee[1] if isinstance(callee, tuple) and len(callee) > 1
+                      and callee[0] == "name" else "<fn>")
+        if tracer is not None:
+            tracer.push_frame(frame_name, e)
         try:
             with use_vocab(local.vocab):     # the callee's dialect, not the caller's
                 run_block(body, local)
@@ -1286,6 +1473,8 @@ def ev(e, env):
         except RecursionError:
             raise LangError(msg("msg.call.depth_short"))
         finally:
+            if tracer is not None:
+                tracer.pop_frame()
             CALL_DEPTH[0] -= 1
         return None
     raise LangError(msg("msg.runtime.unknown_expr", op=op))
@@ -1316,6 +1505,9 @@ def run_source(src, env=None, vocab=None, *, dialect_root=None):
         else:
             env.vocab = src_vocab
         context.started = True
+        tracer = getattr(context, "tracer", None)
+        if tracer is not None:
+            tracer.bind(env, src_vocab)
         with use_vocab(src_vocab):
             run_block(Parser(tokenize(src, src_vocab), src_vocab).program(), env)
         return env
@@ -1334,6 +1526,554 @@ def run_file(path, env=None, vocab=None, *, dialect_root=None):
     finally:
         IMPORT_STACK.pop()
         close_all_files()
+
+
+# ---- tooling APIs: diagnostics, formatter, recorded debugger --------------
+def _tool_context(vocab, dialect_root):
+    context = RunContext(LEGACY, dialect_root)
+    if isinstance(vocab, str):
+        context.default_vocab = resolve_dialect(vocab, context)
+    elif vocab is not None:
+        context.default_vocab = vocab
+    return context
+
+
+def _ensure_error_location(err, src):
+    if err.line is None:
+        first = src.split("\n", 1)[0].rstrip("\r")
+        err.line, err.col = 1, 1
+        err.end_line, err.end_col = 1, len(first) + 1
+    return err
+
+
+def _resolve_tool_vocab(src, vocab, dialect_root):
+    try:
+        context = _tool_context(vocab, dialect_root)
+        return resolve_source_vocab(src, context), None
+    except LangError as err:
+        return None, _ensure_error_location(err, src)
+
+
+def _diag_from_error(err, src, severity="error"):
+    lines = src.replace("\r\n", "\n").replace("\r", "\n").split("\n") or [""]
+    count = len(lines)
+    line = err.line if isinstance(err.line, int) else 1
+    line = min(max(line, 1), count)
+    end_line = err.end_line if isinstance(err.end_line, int) else line
+    end_line = min(max(end_line, line), count)
+
+    def limit(number):
+        return len(lines[number - 1]) + 1
+
+    col = err.col if isinstance(err.col, int) else 1
+    col = min(max(col, 1), limit(line))
+    end_col = err.end_col if isinstance(err.end_col, int) else col + 1
+    if end_line == line:
+        end_col = min(max(end_col, col), limit(line))
+        if end_col == col and limit(line) > 1:
+            if col == limit(line):
+                col = limit(line) - 1
+            end_col = min(limit(line), col + 1)
+    else:
+        end_col = min(max(end_col, 1), limit(end_line))
+    return {
+        "severity": severity,
+        "code": err.msg_id or "error",
+        "message": str(err),
+        "line": line,
+        "col": col,
+        "end_line": end_line,
+        "end_col": end_col,
+    }
+
+
+def diagnose(src, vocab=None, dialect_root=None):
+    """Return precise diagnostics for source without running it.
+
+    Returns a list of {severity, code, message, line, col, end_line, end_col}.
+    The first blocking error is reported; empty list means tokenization and
+    parsing succeeded.
+    """
+    if not isinstance(src, str):
+        src = str(src)
+    resolved, error = _resolve_tool_vocab(src, vocab, dialect_root)
+    if error is not None:
+        return [_diag_from_error(error, src)]
+    try:
+        with use_vocab(resolved):
+            Parser(tokenize(src, resolved), resolved).program()
+    except LangError as err:
+        return [_diag_from_error(err, src)]
+    return []
+
+
+def _format_scan(src, vocab):
+    surface = vocab.surface()
+    operators = vocab.operators()
+    tokens = []
+    line, line_start = 1, 0
+    for m in MASTER.finditer(src):
+        kind, raw = m.lastgroup, m.group()
+        start = m.start()
+        if kind == "SKIP":
+            newlines = raw.count("\n")
+            if newlines:
+                line += newlines
+                line_start = start + raw.rfind("\n") + 1
+            continue
+        col = start - line_start + 1
+        if kind == "COMMENT":
+            tokens.append({"kind": "COMMENT", "raw": raw, "norm": raw,
+                           "line": line, "col": col})
+            continue
+        if kind == "BAD":
+            raise LangError(msg("msg.syntax.bad_char", line=line, text=repr(raw)),
+                            col=col, end_line=line, end_col=col + len(raw))
+        if kind == "IDENT" and raw in operators:
+            tokens.append({"kind": "OP", "raw": raw, "norm": operators[raw],
+                           "line": line, "col": col})
+        elif kind == "IDENT" and raw in surface:
+            token_id = surface[raw]
+            if token_id == "kw.begin":
+                tokens.append({"kind": "OP", "raw": raw, "norm": "{",
+                               "line": line, "col": col})
+            elif token_id == "kw.end":
+                tokens.append({"kind": "OP", "raw": raw, "norm": "}",
+                               "line": line, "col": col})
+            else:
+                tokens.append({"kind": token_id, "raw": raw, "norm": raw,
+                               "line": line, "col": col})
+        else:
+            tokens.append({"kind": kind, "raw": raw, "norm": raw,
+                           "line": line, "col": col})
+    return tokens
+
+
+def _format_minus_is_unary(prev):
+    if prev is None or prev["kind"] == "COMMENT":
+        return True
+    if prev["kind"] == "OP":
+        return prev["norm"] not in (")", "]", "}")
+    if prev["kind"] in ("NUMBER", "STRING", "IDENT"):
+        return False
+    if prev["kind"].startswith("fn."):
+        return False
+    if prev["kind"] in ("kw.true", "kw.false", "kw.null"):
+        return False
+    return prev["kind"].startswith("kw.")
+
+
+def _format_needs_space(prev, prev_unary, cur, cur_unary):
+    pn, cn = prev["norm"], cur["norm"]
+    pk = prev["kind"]
+    if cn in (",", ")", "]", ":"):
+        return False
+    if pn in ("(", "["):
+        return False
+    if cn == "(":
+        return not (pk == "IDENT" or pk.startswith("fn.") or pk == "kw.input")
+    if cn == "[":
+        if pk in ("IDENT", "NUMBER", "STRING") or pn in (")", "]"):
+            return False
+        if pk.startswith("fn.") or pk in ("kw.true", "kw.false", "kw.null"):
+            return False
+        return True
+    if pn == "-" and prev_unary:
+        return False
+    if pn == "{":
+        return cn != "}"
+    if cn == "}":
+        return pn not in ("{", "}")
+    return True
+
+
+def _format_line_tokens(tokens, indent):
+    parts = []
+    prev = None
+    prev_unary = False
+    for tok in tokens:
+        if tok["kind"] == "COMMENT":
+            raw = tok["raw"].rstrip()
+            if parts:
+                parts.append("  " + raw)
+            else:
+                parts.append(raw)
+            prev = tok
+            prev_unary = False
+            continue
+        cur_unary = tok["norm"] == "-" and _format_minus_is_unary(prev)
+        if parts and _format_needs_space(prev, prev_unary, tok, cur_unary):
+            parts.append(" ")
+        parts.append(tok["raw"])
+        prev = tok
+        prev_unary = cur_unary
+    return "    " * indent + "".join(parts)
+
+
+def _format_code(src, vocab):
+    src = src.replace("\r\n", "\n").replace("\r", "\n")
+    has_header = dialect_header(src) is not None
+    tokens = _format_scan(src, vocab)
+    by_line = {}
+    for tok in tokens:
+        by_line.setdefault(tok["line"], []).append(tok)
+    raw_lines = src.split("\n")
+    out = []
+    depth = 0
+    prev_blank = False
+    for lineno, raw_line in enumerate(raw_lines, 1):
+        line_tokens = by_line.get(lineno, [])
+        if not line_tokens:
+            if not out:
+                continue
+            if not prev_blank:
+                out.append("")
+                prev_blank = True
+            continue
+        if lineno == 1 and has_header:
+            out.append(raw_line.rstrip())
+            prev_blank = False
+            continue
+        leading = 0
+        for tok in line_tokens:
+            if tok["norm"] == "}":
+                leading += 1
+            else:
+                break
+        level = max(0, depth - leading)
+        out.append(_format_line_tokens(line_tokens, level))
+        prev_blank = False
+        opens = sum(1 for tok in line_tokens if tok["norm"] == "{")
+        closes = sum(1 for tok in line_tokens if tok["norm"] == "}")
+        depth = max(0, depth + opens - closes)
+    while out and out[-1] == "":
+        out.pop()
+    return "\n".join(out) + ("\n" if out else "")
+
+
+def format_source(src, vocab=None, dialect_root=None):
+    """Format source safely; refuse when tokenization/parsing fails.
+
+    Returns {"code", "changed", "diagnostics"}. Formatting preserves dialect
+    spelling, strings, comments, the line-1 header, and normalizes layout only.
+    """
+    if not isinstance(src, str):
+        src = str(src)
+    diagnostics = diagnose(src, vocab, dialect_root)
+    if diagnostics:
+        return {"code": src, "changed": False, "diagnostics": diagnostics}
+    resolved, error = _resolve_tool_vocab(src, vocab, dialect_root)
+    if error is not None:
+        return {"code": src, "changed": False,
+                "diagnostics": [_diag_from_error(error, src)]}
+    code = _format_code(src, resolved)
+    return {"code": code, "changed": code != src, "diagnostics": []}
+
+
+class _TraceLimit(Exception):
+    pass
+
+
+class _OutputSink:
+    def __init__(self, limit):
+        self.limit = limit
+        self.parts = []
+        self.size = 0
+        self.truncated = False
+
+    def write(self, text):
+        if not isinstance(text, str):
+            text = str(text)
+        room = self.limit - self.size
+        if room > 0:
+            keep = text[:room]
+            self.parts.append(keep)
+            self.size += len(keep)
+            if len(keep) < len(text):
+                self.truncated = True
+        elif text:
+            self.truncated = True
+        return len(text)
+
+    def flush(self):
+        pass
+
+    def isatty(self):
+        return False
+
+    def getvalue(self):
+        return "".join(self.parts)
+
+
+_DEBUG_MAX_DEPTH = 3
+_DEBUG_MAX_ITEMS = 12
+_DEBUG_MAX_TEXT = 240
+
+
+def _debug_truncate(text, limit=_DEBUG_MAX_TEXT):
+    if len(text) <= limit:
+        return text
+    return text[:limit - 3] + "..."
+
+
+def _debug_type(value, vocab):
+    if value is None:
+        return vocab.word("type.null")
+    if isinstance(value, bool):
+        return vocab.word("type.bool")
+    if isinstance(value, int):
+        return vocab.word("type.int")
+    if isinstance(value, float):
+        return vocab.word("type.float")
+    if isinstance(value, str):
+        return vocab.word("type.str")
+    if isinstance(value, list):
+        return vocab.word("type.list")
+    if isinstance(value, dict):
+        return vocab.word("type.map")
+    if isinstance(value, Berkas):
+        return vocab.word("type.file")
+    return vocab.word("type.func")
+
+
+def _debug_preview(value, vocab, depth=0, seen=None, nested=False):
+    if value is None:
+        return vocab.word("kw.null")
+    if value is True:
+        return vocab.word("kw.true")
+    if value is False:
+        return vocab.word("kw.false")
+    if isinstance(value, str):
+        text = ('"' + value + '"') if nested else value
+        return _debug_truncate(text)
+    if isinstance(value, (int, float)):
+        return _debug_truncate(str(value))
+    if isinstance(value, (list, dict)):
+        seen = seen or set()
+        ident = id(value)
+        if ident in seen:
+            return "<...>"
+        if depth >= _DEBUG_MAX_DEPTH:
+            return "[...]" if isinstance(value, list) else "{...}"
+        branch = seen | {ident}
+        if isinstance(value, list):
+            parts = []
+            for index, item in enumerate(value):
+                if index >= _DEBUG_MAX_ITEMS:
+                    parts.append("...")
+                    break
+                parts.append(_debug_preview(item, vocab, depth + 1, branch, True))
+            return _debug_truncate("[" + ", ".join(parts) + "]")
+        parts = []
+        for index, (key, item) in enumerate(value.items()):
+            if index >= _DEBUG_MAX_ITEMS:
+                parts.append("...")
+                break
+            parts.append("%s: %s" % (
+                _debug_preview(key, vocab, depth + 1, branch, True),
+                _debug_preview(item, vocab, depth + 1, branch, True)))
+        return _debug_truncate("{" + ", ".join(parts) + "}")
+    if isinstance(value, Berkas):
+        return _debug_truncate('<%s "%s">' % (vocab.word("type.file"), value.path))
+    if isinstance(value, tuple) and value:
+        if value[0] == "closure":
+            return "<%s>" % vocab.word("kw.func")
+        if value[0] == "builtin":
+            return "<%s %s>" % (vocab.word("kw.func"), vocab.word(value[1]))
+    return _debug_truncate(str(value))
+
+
+class _DebugTracer:
+    def __init__(self, max_events=20000, output_limit=65536):
+        self.max_events = max(1, int(max_events))
+        self.output_limit = output_limit
+        self.events = []
+        self.frames = []
+        self.root = None
+        self.vocab = LEGACY
+        self.sink = None
+        self.truncated = False
+        self.next_frame_id = 1
+        self.last_stack = []
+        self.last_locals = []
+        self.last_globals = []
+
+    def bind(self, env, vocab):
+        if self.root is not None:
+            return
+        self.root = env
+        self.vocab = vocab
+        self.frames = [{"id": 0, "name": "<program>", "line": 1, "col": 1}]
+
+    def push_frame(self, name, call_node):
+        if self.root is None:
+            return
+        frame_id = self.next_frame_id
+        self.next_frame_id += 1
+        self.frames.append({
+            "id": frame_id,
+            "name": name,
+            "line": getattr(call_node, "line", 1) or 1,
+            "col": getattr(call_node, "col", 1) or 1,
+        })
+
+    def pop_frame(self):
+        if len(self.frames) > 1:
+            self.frames.pop()
+
+    def _stack(self):
+        return [{"id": f["id"], "name": f["name"], "line": f["line"],
+                 "col": f["col"]} for f in self.frames]
+
+    def _entries(self, mapping):
+        return [{"name": name,
+                 "type": _debug_type(value, self.vocab),
+                 "preview": _debug_preview(value, self.vocab)}
+                for name, value in sorted(mapping.items())]
+
+    def _locals(self, env):
+        if self.root is None or env is None:
+            return []
+        root_base = getattr(self.root, "parent", None)
+        merged = {}
+        cursor = env
+        while cursor is not None and cursor is not self.root and cursor is not root_base:
+            for name, value in cursor.vars.items():
+                if name not in merged:
+                    merged[name] = value
+            cursor = cursor.parent
+        return self._entries(merged)
+
+    def _globals(self):
+        if self.root is None:
+            return []
+        return self._entries(self.root.vars)
+
+    def step(self, statement, env):
+        if len(self.events) >= self.max_events:
+            self.truncated = True
+            raise _TraceLimit()
+        if self.root is None:
+            self.bind(env, env.vocab)
+        if not self.frames:
+            self.frames = [{"id": 0, "name": "<program>", "line": 1, "col": 1}]
+        line = getattr(statement, "line", 1) or 1
+        col = getattr(statement, "col", 1) or 1
+        frame = self.frames[-1]
+        frame["line"] = line
+        frame["col"] = col
+        stack = self._stack()
+        locals_list = self._locals(env)
+        globals_list = self._globals()
+        self.last_stack = stack
+        self.last_locals = locals_list
+        self.last_globals = globals_list
+        self.events.append({
+            "index": len(self.events),
+            "kind": "step",
+            "line": line,
+            "col": col,
+            "end_line": getattr(statement, "end_line", line) or line,
+            "end_col": getattr(statement, "end_col", col + 1) or (col + 1),
+            "depth": len(self.frames) - 1,
+            "frame_id": frame["id"],
+            "function": frame["name"],
+            "stack": stack,
+            "locals": locals_list,
+            "globals": globals_list,
+            "output_length": self.sink.size if self.sink is not None else 0,
+        })
+
+    def record_error(self, err, src):
+        diag = _diag_from_error(err, src)
+        if len(self.events) >= self.max_events:
+            self.truncated = True
+            return diag
+        stack = self.last_stack or self._stack()
+        top = stack[-1] if stack else {
+            "id": 0, "name": "<program>", "line": diag["line"], "col": diag["col"]}
+        self.events.append({
+            "index": len(self.events),
+            "kind": "error",
+            "line": diag["line"],
+            "col": diag["col"],
+            "end_line": diag["end_line"],
+            "end_col": diag["end_col"],
+            "depth": max(0, len(stack) - 1),
+            "frame_id": top["id"],
+            "function": top["name"],
+            "stack": stack,
+            "locals": self.last_locals,
+            "globals": self.last_globals,
+            "output_length": self.sink.size if self.sink is not None else 0,
+            "message": diag["message"],
+            "code": diag["code"],
+        })
+        return diag
+
+
+def debug_source(src, input="", vocab=None, dialect_root=None, *,
+                 max_events=20000, output_limit=65536):
+    """Run source while recording a capped step trace.
+
+    Returns {status, output, output_truncated, truncated, events,
+    trace_truncated, error}. Runtime errors are reported as an error event and
+    in `error`; the trace never runs user code outside the interpreter.
+    """
+    if not isinstance(src, str):
+        src = str(src)
+    try:
+        context = _tool_context(vocab, dialect_root)
+    except LangError as err:
+        diag = _diag_from_error(_ensure_error_location(err, src), src)
+        return {
+            "status": 1, "output": "", "output_truncated": False,
+            "truncated": False, "events": [], "trace_truncated": False,
+            "error": diag,
+        }
+    tracer = _DebugTracer(max_events, output_limit)
+    context.tracer = tracer
+    sink = _OutputSink(output_limit)
+    tracer.sink = sink
+    old_stdin, old_stdout = sys.stdin, sys.stdout
+    sys.stdin = io.StringIO("" if input is None else str(input))
+    sys.stdout = sink
+    status = 0
+    error = None
+    try:
+        with use_context(context):
+            try:
+                run_source(src, vocab=context.default_vocab)
+            except _TraceLimit:
+                status = 1
+                last = tracer.events[-1] if tracer.events else None
+                error = {
+                    "severity": "error",
+                    "code": "trace_limit",
+                    "message": "",
+                    "line": last["line"] if last else 1,
+                    "col": last["col"] if last else 1,
+                    "end_line": last["line"] if last else 1,
+                    "end_col": last["col"] if last else 1,
+                }
+            except LangError as err:
+                status = 1
+                if tracer.events:
+                    error = tracer.record_error(err, src)
+                else:
+                    error = _diag_from_error(_ensure_error_location(err, src), src)
+    finally:
+        sys.stdin, sys.stdout = old_stdin, old_stdout
+        close_all_files()
+    return {
+        "status": status,
+        "output": sink.getvalue(),
+        "output_truncated": sink.truncated,
+        "truncated": sink.truncated,
+        "events": tracer.events,
+        "trace_truncated": tracer.truncated,
+        "error": error,
+    }
 
 
 # ---- compatibility views (Siulak 0.5 shape) -------------------------------

@@ -40,8 +40,8 @@ jobs:
         run: git diff --exit-code -- site examples
       - name: Run the website acceptance suite
         run: python tests/test_website.py
-      - name: Stage the in-browser engine
-        run: python tools/siapkan_engine.py site/engine
+      - name: Stage the in-browser engines
+        run: python tools/siapkan_engine.py site/engine site/playground/engine
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
