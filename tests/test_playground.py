@@ -10,6 +10,8 @@ import hashlib
 import json
 import pathlib
 import re
+import shutil
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -187,6 +189,267 @@ def test_examples(data):
                   "%s %s carries its generated output" % (item.get("id"), code))
 
 
+PLAYGROUND = SITE / "playground"
+INDEX = PLAYGROUND / "index.html"
+
+VENDOR_FILES = (
+    "vendor/codemirror.bundle.js",
+    "vendor/lz-string.js",
+    "vendor/fflate.js",
+    "vendor/LICENSES/README.txt",
+    "vendor/LICENSES/codemirror-view.txt",
+    "vendor/LICENSES/codemirror-state.txt",
+    "vendor/LICENSES/codemirror-language.txt",
+    "vendor/LICENSES/codemirror-commands.txt",
+    "vendor/LICENSES/codemirror-search.txt",
+    "vendor/LICENSES/codemirror-autocomplete.txt",
+    "vendor/LICENSES/codemirror-lint.txt",
+    "vendor/LICENSES/lezer-common.txt",
+    "vendor/LICENSES/lezer-highlight.txt",
+    "vendor/LICENSES/lezer-lr.txt",
+    "vendor/LICENSES/crelt.txt",
+    "vendor/LICENSES/style-mod.txt",
+    "vendor/LICENSES/w3c-keyname.txt",
+    "vendor/LICENSES/lz-string.txt",
+    "vendor/LICENSES/fflate.txt",
+)
+
+REQUIRED_IDS = (
+    "workspace-name", "dialect-select", "btn-run", "btn-debug", "btn-stop",
+    "btn-format", "btn-share", "btn-toggle-side", "btn-toggle-panel",
+    "btn-menu", "menu-pop", "btn-palette", "btn-theme", "btn-shortcuts",
+    "storage-warning", "offline-note", "update-banner",
+    "workspace", "side", "sidetab-files", "sidetab-examples", "side-files",
+    "side-examples", "file-list", "example-list", "split-left", "split-right",
+    "tabstrip", "btn-wrap", "btn-minimap", "btn-find", "btn-word-info",
+    "conflict-banner", "conflict-text", "btn-use-header", "debugbar",
+    "editor-wrap", "editor", "minimap", "ptab-output", "ptab-input",
+    "ptab-problems", "ptab-debugger", "problems-count", "panel-output",
+    "panel-input", "panel-problems", "panel-debugger", "output-meta",
+    "btn-output-copy", "btn-output-clear", "output-wrap", "output-empty",
+    "output", "output-truncated", "stdin", "stdin-hint", "problems-empty",
+    "problems-list", "debugger-empty", "debugger-content", "dbg-locals",
+    "dbg-globals", "dbg-stack", "drawer-backdrop", "statusbar",
+    "status-engine-wrap", "status-engine", "status-dialect", "status-cursor",
+    "status-selection", "status-duration", "status-truncated",
+    "status-offline", "mobile-bar", "input-open-krc", "input-open-json",
+    "input-open-zip", "dialog-prompt", "prompt-form", "prompt-input",
+    "prompt-error", "dialog-confirm", "confirm-title", "confirm-message",
+    "confirm-cancel", "confirm-ok", "dialog-notice", "notice-title",
+    "notice-message", "notice-list", "notice-close", "dialog-word",
+    "word-host", "word-empty", "word-close", "dialog-shortcuts",
+    "shortcuts-filter", "shortcuts-list", "dialog-licenses", "live-region",
+)
+
+
+def test_shell():
+    text = INDEX.read_text(encoding="utf-8")
+    ids = re.findall(r'\sid="([^"]+)"', text)
+    duplicates = sorted({item for item in ids if ids.count(item) > 1})
+    check(not duplicates, "playground element ids are unique", duplicates)
+    id_set = set(ids)
+    missing = [item for item in REQUIRED_IDS if item not in id_set]
+    check(not missing, "playground shell has all required controls", missing)
+
+    script = (PLAYGROUND / "playground.js").read_text(encoding="utf-8")
+    referenced = sorted(set(re.findall(r'byId\("([^"]+)"\)', script)))
+    unresolved = [item for item in referenced if item not in id_set]
+    check(not unresolved, "every element id used by playground.js exists",
+          unresolved)
+    for href in re.findall(r'href="#([^"]+)"', text):
+        check(href in id_set, "playground anchor target #%s exists" % href)
+    for control in re.findall(r'aria-controls="([^"]+)"', text):
+        check(control in id_set, "aria-controls target %s exists" % control)
+
+    resources = re.findall(r'<(?:script|link)\b[^>]*>', text)
+    for tag in resources:
+        attrs = dict(re.findall(r'([a-z-]+)="([^"]*)"', tag))
+        url = attrs.get("src") or attrs.get("href") or ""
+        if not url:
+            continue
+        check(not re.match(r'^(?:https?:)?//', url),
+              "first load uses no remote script/style: " + url)
+        target = (PLAYGROUND / url).resolve()
+        check(target.is_file(), "local resource exists: " + url)
+
+    scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"[^>]*>', text)
+    check(scripts == [
+        "data.js",
+        "vendor/codemirror.bundle.js",
+        "vendor/lz-string.js",
+        "vendor/fflate.js",
+        "workspace.js",
+        "editor.js",
+        "playground.js",
+    ], "playground scripts load locally in dependency order", scripts)
+    for tag in re.findall(r'<script[^>]*\bsrc="[^"]+"[^>]*>', text):
+        check("defer" in tag, "playground script is deferred", tag[:80])
+
+    tags = re.findall(r'<[a-zA-Z][^>]*>', text)
+    for attr in ("data-en", "data-en-aria", "data-en-title", "data-en-alt",
+                 "data-en-href", "data-en-placeholder"):
+        counterpart = attr.replace("data-en", "data-id", 1)
+        for tag in tags:
+            if (attr + "=") in tag:
+                check((counterpart + "=") in tag,
+                      "%s has %s" % (attr, counterpart), tag[:100])
+            if (counterpart + "=") in tag:
+                check((attr + "=") in tag,
+                      "%s has %s" % (counterpart, attr), tag[:100])
+
+    check('<a class="skip"' in text and 'href="#editor"' in text and
+          'href="#ptab-output"' in text,
+          "playground has skip links to the editor and output")
+    check('id="dialog-prompt"' in text and 'novalidate' in text,
+          "file-name prompt dialog exists")
+    check(text.count("<dialog") >= 6, "playground dialogs are native dialogs")
+    check('id="btn-debug"' in text and 'data-phase="3"' in text,
+          "debugger button is staged for Phase 3")
+    for token in ("RUN_TIMEOUT = 5000", "BOOT_TIMEOUT = 60000",
+                  "message.protocol = 1", "browser.import_unsupported"):
+        check(token in script, "playground controller defines " + token)
+
+
+def test_vendor_and_scripts():
+    for rel in VENDOR_FILES:
+        target = PLAYGROUND / rel
+        check(target.is_file() and target.stat().st_size > 0,
+              "vendored file exists: " + rel)
+    licenses = (PLAYGROUND / "index.html").read_text(encoding="utf-8")
+    for token in ("vendor/LICENSES/README.txt",
+                  "vendor/LICENSES/codemirror-view.txt",
+                  "vendor/LICENSES/lz-string.txt",
+                  "vendor/LICENSES/fflate.txt"):
+        check(token in licenses, "licenses dialog links " + token)
+    check("https://cdn.jsdelivr.net/pyodide/" not in licenses,
+          "no remote Pyodide script in first-load HTML")
+    worker = (PLAYGROUND / "worker.js").read_text(encoding="utf-8")
+    for token in ('PYODIDE_VERSION = "0.29.5"', "OUTPUT_LIMIT = 64 * 1024",
+                  "MAX_EVENTS = 20000", "importScripts"):
+        check(token in worker, "worker defines " + token)
+
+    node = shutil.which("node")
+    if not node:
+        print("SKIP node syntax checks (node not installed)")
+        return
+    for rel in ("data.js", "workspace.js", "editor.js", "playground.js",
+                "worker.js", "vendor/codemirror.bundle.js",
+                "vendor/lz-string.js", "vendor/fflate.js"):
+        result = subprocess.run([node, "--check", str(PLAYGROUND / rel)],
+                                capture_output=True, text=True)
+        check(result.returncode == 0,
+              "node --check playground/" + rel, result.stderr[:300])
+
+
+NODE_LOGIC_SCRIPT = r"""
+const fs = require('fs');
+const fails = [];
+function ok(condition, label) {
+  if (!condition) fails.push(label);
+}
+const raw = fs.readFileSync('site/playground/data.js', 'utf8');
+const prefix = 'window.KRC_PLAYGROUND = ';
+const DATA = JSON.parse(raw.slice(raw.indexOf(prefix) + prefix.length).trim().replace(/;\s*$/, ''));
+const W = require('./site/playground/workspace.js');
+
+const st = W.defaultWorkspace(DATA);
+ok(st.name === 'Playground' && st.files.length === 1 && st.files[0].name === 'contoh.krc' &&
+   st.active === 'contoh.krc' && st.open[0] === 'contoh.krc' && st.dialect === 'auto' &&
+   st.stdin === '' && st.layout.activePanel === 'output' && st.layout.mobilePane === 'editor',
+   'default workspace');
+ok(st.files[0].code.indexOf('# dialek: siulak') === 0, 'default code has header');
+const snippet = W.starterSnippet(DATA);
+ok(snippet.indexOf('# dialek: siulak\n') === 0 &&
+   snippet.split('\n').some(line => line.trim() && line.indexOf('#') !== 0),
+   'starter snippet');
+
+ok(!W.normalizeFileName('').ok, 'empty name rejected');
+ok(!W.normalizeFileName('a/b').ok && !W.normalizeFileName('a\\b').ok, 'slash rejected');
+ok(!W.normalizeFileName('..').ok && !W.normalizeFileName('.').ok, 'dot names rejected');
+ok(!W.normalizeFileName('x'.repeat(70)).ok, 'long name rejected');
+ok(W.normalizeFileName('  catatan ').name === 'catatan.krc', 'extension appended');
+ok(W.normalizeFileName('A.KRC').name === 'A.krc', 'extension normalized');
+ok(W.validateFileName('Catatan.krc', ['catatan.krc']).error === 'duplicate', 'duplicate rejected');
+ok(W.copyName('contoh.krc', ['contoh.krc']) === 'contoh-copy.krc', 'copy name');
+ok(W.newFileName([]) === 'baru.krc', 'new file name');
+ok(W.newFileName(['baru.krc']).indexOf('baru-') === 0, 'new file name avoids clash');
+ok(W.uniqueFileName('../../evil', []).indexOf('/') === -1, 'unsafe name sanitized');
+const exName = W.examplesFileName(DATA.examples[1], 'siulak', [DATA.examples[1].file]);
+ok(exName !== DATA.examples[1].file && exName.indexOf('siulak') !== -1, 'example file avoids clash');
+ok(W.byteLength('\u00e9') === 2, 'utf8 byte length');
+ok(W.fileNameFromWorkspaceName('My Cool/Project?') === 'My-Cool-Project', 'export file name');
+
+const round = W.parseProject(W.serializeProject(st));
+ok(round.ok && round.project.files[0].name === 'contoh.krc' &&
+   round.project.workspace.name === 'Playground' && round.project.active === 'contoh.krc',
+   'project round trip');
+const badJson = W.parseProject('{nope');
+ok(!badJson.ok && badJson.errors.indexOf('json') !== -1, 'invalid JSON rejected');
+const badProject = W.validateProject({
+  format: 'x', version: 2, workspace: null, files: [], stdin: 5, dialect: 'nope', active: 'z'
+});
+ok(!badProject.ok && ['format', 'version', 'workspace_name', 'files.empty', 'stdin', 'dialect', 'active']
+   .every(code => badProject.errors.indexOf(code) !== -1), 'invalid project reports errors');
+
+const applied = W.applyProject(st, {
+  format: 'kerincilang-playground', version: 1, workspace: { name: 'Imported' },
+  files: [{ name: 'a.krc', code: 'x' }, { name: 'b.krc', code: 'y' }],
+  active: 'a.krc', dialect: 'rawang', stdin: 'hi'
+});
+ok(applied.name === 'Imported' && applied.active === 'a.krc' && applied.dialect === 'rawang' &&
+   applied.stdin === 'hi' && applied.open.length === 1 && applied.open[0] === 'a.krc' &&
+   applied.layout.activePanel === 'output', 'applyProject keeps layout and opens active');
+
+const norm = W.normalizeState({
+  schema: 1, name: '  X  ', files: [{ name: 'a.krc', code: 'hi' }],
+  open: ['missing'], active: 'missing', dialect: 'bogus', stdin: '',
+  layout: { sideWidth: 5, rightWidth: 9999, activePanel: 'nope', mobilePane: 'nope' },
+  settings: { wrap: 'yes', minimap: false }
+}, DATA);
+ok(norm && norm.name === 'X' && norm.files[0].name === 'a.krc' && norm.active === 'a.krc' &&
+   norm.dialect === 'auto' && norm.layout.sideWidth === W.LIMITS.SIDE_MIN &&
+   norm.layout.rightWidth === W.LIMITS.RIGHT_MAX && norm.layout.activePanel === 'output' &&
+   norm.layout.mobilePane === 'editor' && norm.settings.wrap === false &&
+   norm.settings.minimap === false, 'normalizeState clamps and repairs state');
+ok(W.normalizeState({ schema: 2 }, DATA) === null, 'normalizeState rejects bad schema');
+ok(W.normalizeState({ schema: 1, files: [] }, DATA) === null, 'normalizeState rejects empty files');
+
+require('./site/playground/editor.js');
+const E = globalThis.KRCEditor;
+ok(E && typeof E.resolveMode === 'function' && typeof E.buildWordCard === 'function',
+   'editor module loads in Node');
+const r1 = E.resolveMode(DATA, '# dialek: siulak\nnyetak(1)\n', 'auto');
+ok(r1.key === 'siulak' && r1.headerValid === true && r1.conflict === false, 'header dialect detected');
+const r2 = E.resolveMode(DATA, '# dialek: siulak\nnyetak(1)\n', 'rawang');
+ok(r2.key === 'siulak' && r2.picker === 'rawang' && r2.conflict === true,
+   'picker conflict keeps header highlighting');
+const r3 = E.resolveMode(DATA, 'nyetak(1)\n', 'auto');
+ok(r3.key === 'legacy' && r3.conflict === false, 'headerless code uses v0.5 defaults');
+const r4 = E.resolveMode(DATA, '# dialek: klingon\nnyetak(1)\n', 'auto');
+ok(r4.key === 'legacy' && r4.headerValid === false && r4.conflict === false,
+   'unknown header falls back to v0.5 defaults');
+const r5 = E.resolveMode(DATA, 'nyetak(1)\n', 'koto-payang');
+ok(r5.key === 'koto-payang' && r5.conflict === false, 'explicit picker selects dialect');
+
+if (fails.length) {
+  console.error('FAILED: ' + fails.join('; '));
+  process.exit(1);
+}
+console.log('workspace and editor logic OK');
+"""
+
+
+def test_workspace_logic():
+    node = shutil.which("node")
+    if not node:
+        print("SKIP node workspace logic checks (node not installed)")
+        return
+    result = subprocess.run([node, "-e", NODE_LOGIC_SCRIPT], cwd=str(ROOT),
+                            capture_output=True, text=True)
+    check(result.returncode == 0, "workspace and editor logic pass Node assertions",
+          (result.stderr or result.stdout)[:600])
+
+
 def main():
     print("== playground data bundle ==")
     data = load_js(DATA_JS, "window.KRC_PLAYGROUND = ")
@@ -201,13 +464,19 @@ def main():
     test_dialects(data)
     print("== examples ==")
     test_examples(data)
+    print("== playground shell ==")
+    test_shell()
+    print("== vendored assets and syntax ==")
+    test_vendor_and_scripts()
+    print("== workspace and editor logic ==")
+    test_workspace_logic()
 
     if FAILED:
         print("\n%d FAILED:" % len(FAILED))
         for label in FAILED:
             print(" -", label)
         sys.exit(1)
-    print("\nAll playground data checks passed.")
+    print("\nAll playground checks passed.")
 
 
 if __name__ == "__main__":

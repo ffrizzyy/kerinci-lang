@@ -188,7 +188,8 @@ def test_structure_and_accessibility():
     for target in re.findall(r'class="nav".*?</nav>', text, re.S)[:1]:
         for href in re.findall(r'<a[^>]*href="#([^"]+)"', target):
             check('id="%s"' % href in text, "nav target #%s exists" % href)
-        check('href="#compiler"' in target, "navigation starts with the compiler")
+        check('<a href="playground/"' in target,
+              "navigation starts with the Playground compiler link")
 
     tablist = re.search(r'role="tablist".*?</div>', text, re.S)
     check(tablist is not None, "tablist exists")
@@ -226,8 +227,13 @@ def test_structure_and_accessibility():
           "the hero action starts the compiler")
     nav = re.search(r'<nav class="nav".*?</nav>', text, re.S)
     check(nav is not None and
-          re.search(r'<a href="#compiler" data-runner-start>', nav.group(0)),
-          "the Compiler nav link opens the live compiler")
+          re.search(r'<a href="playground/"><svg[^>]*>.*?data-en="Compiler"',
+                    nav.group(0), re.S) is not None,
+          "the Compiler nav link opens the Playground")
+    check(text.count('href="playground/"') >= 3 and
+          text.count('data-en="Open playground"') >= 2 and
+          text.count('data-id="Buka playground"') >= 2,
+          "homepage hero and quick runner link to the Playground")
     check(text.index('id="runner"') < text.index('class="viewer"'),
           "the live compiler comes before the static examples")
     check('<details class="examples" id="examples">' in text,
