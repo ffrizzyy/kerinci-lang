@@ -198,6 +198,15 @@
       scStepInto: "Step into",
       scStepOut: "Step out",
       scBreakpoint: "Toggle breakpoint on cursor line",
+      updateAvailableText: "A new version of Playground is ready. Reload to update.",
+      updateAvailableAnnounce: "A new version of Playground is ready.",
+      offlineUnsupportedNote: "Offline caching is not available in this browser; Playground still works while online.",
+      offlineAnnounce: "You are offline.",
+      onlineAnnounce: "Back online.",
+      installApp: "Install Playground app",
+      installedAnnounce: "Playground app installed.",
+      installUnavailableAnnounce: "Install is not available in this browser.",
+      cmdInstall: "Install Playground app",
       zipExportedAnnounce: "Project exported as {name}.",
       zipExportErrorTitle: "Could not export ZIP",
       zipExportErrorMessage: "The project could not be packed into a ZIP file:",
@@ -485,6 +494,15 @@
       scStepInto: "Masuk langkah",
       scStepOut: "Keluar langkah",
       scBreakpoint: "Alihkan titik henti di baris kursor",
+      updateAvailableText: "Versi baru Playground tersedia. Muat ulang untuk memperbarui.",
+      updateAvailableAnnounce: "Versi baru Playground tersedia.",
+      offlineUnsupportedNote: "Cache luring tidak tersedia di peramban ini; Playground tetap berjalan saat daring.",
+      offlineAnnounce: "Anda sedang luring.",
+      onlineAnnounce: "Kembali daring.",
+      installApp: "Pasang aplikasi Playground",
+      installedAnnounce: "Aplikasi Playground terpasang.",
+      installUnavailableAnnounce: "Pemasangan tidak tersedia di peramban ini.",
+      cmdInstall: "Pasang aplikasi Playground",
       zipExportedAnnounce: "Proyek diekspor sebagai {name}.",
       zipExportErrorTitle: "Tidak dapat mengekspor ZIP",
       zipExportErrorMessage: "Proyek tidak dapat dikemas menjadi berkas ZIP:",
@@ -622,6 +640,19 @@
   var breakpoints = Object.create(null);
   var debug = null;
   var DEBUG_CHUNK = 250;
+  var SW_WAIT_TIMEOUT = 3000;
+  var pwa = {
+    readyPromise: null,
+    registration: null,
+    bootReady: false,
+    unsupported: false,
+    offlineNote: false,
+    updateWaiting: false,
+    deferredInstall: null,
+    reloading: false,
+    reloaded: false,
+    lastOnline: null
+  };
   var shareCurrent = null;
   var shareLoadBusy = false;
   var paletteItems = [];
@@ -630,6 +661,7 @@
   var engine = {
     worker: null,
     booted: false,
+    booting: false,
     state: "loading",
     bootTimer: null,
     pending: Object.create(null),
@@ -1017,6 +1049,9 @@
     renderOutputEmpty();
     renderDebugger();
     updateDebugControls();
+    renderUpdateBanner();
+    renderOfflineNote();
+    renderInstallEntry();
     if (D.dialogShortcuts && D.dialogShortcuts.open) renderShortcuts(D.shortcutsFilter.value);
     if (D.dialogWord && D.dialogWord.open) renderWordHost(editor ? editor.wordInfoAtCursor() : null);
     if (D.dialogShare && D.dialogShare.open) renderShareMeta();
@@ -1953,7 +1988,16 @@
   }
 
   function bootWorker() {
-    if (engine.worker) return;
+    if (engine.worker || engine.booting) return;
+    if (!pwa.bootReady) {
+      pwa.bootReady = true;
+      engine.booting = true;
+      (pwa.readyPromise || Promise.resolve(false)).then(function () {
+        engine.booting = false;
+        bootWorker();
+      });
+      return;
+    }
     engine.booted = false;
     setEngineState("loading");
     if (typeof window.Worker !== "function") {
@@ -3073,9 +3117,156 @@
     startDebug();
   }
 
+  function renderUpdateBanner() {
+    if (!D.updateBanner) return;
+    D.updateBanner.hidden = !pwa.updateWaiting;
+    if (D.updateBannerText) D.updateBannerText.textContent = tr().updateAvailableText;
+  }
+
+  function showUpdateBanner() {
+    if (pwa.updateWaiting) return;
+    pwa.updateWaiting = true;
+    renderUpdateBanner();
+    announce(tr().updateAvailableAnnounce);
+  }
+
+  function clearUpdateBanner() {
+    if (!pwa.updateWaiting) return;
+    pwa.updateWaiting = false;
+    renderUpdateBanner();
+  }
+
+  function renderOfflineNote() {
+    if (!D.offlineNote) return;
+    D.offlineNote.hidden = !pwa.offlineNote;
+    if (D.offlineNoteText) D.offlineNoteText.textContent = tr().offlineUnsupportedNote;
+  }
+
+  function showOfflineNote() {
+    if (pwa.offlineNote) return;
+    pwa.offlineNote = true;
+    renderOfflineNote();
+  }
+
+  function renderInstallEntry() {
+    if (D.menuInstall) D.menuInstall.hidden = !pwa.deferredInstall;
+  }
+
+  function promptInstall() {
+    var prompt = pwa.deferredInstall;
+    if (!prompt) {
+      announce(tr().installUnavailableAnnounce);
+      return;
+    }
+    pwa.deferredInstall = null;
+    renderInstallEntry();
+    try {
+      prompt.prompt();
+      if (prompt.userChoice && typeof prompt.userChoice.then === "function") {
+        prompt.userChoice.then(function () { renderInstallEntry(); }, function () {});
+      }
+    } catch (err) {
+      announce(tr().installUnavailableAnnounce);
+    }
+  }
+
+  function reloadOnce() {
+    if (pwa.reloaded) return;
+    pwa.reloaded = true;
+    window.location.reload();
+  }
+
+  function reloadForUpdate() {
+    if (pwa.reloading) return;
+    pwa.reloading = true;
+    var waiting = pwa.registration && pwa.registration.waiting;
+    if (waiting) {
+      try { waiting.postMessage({ type: "SKIP_WAITING" }); } catch (err) {}
+    }
+    window.setTimeout(reloadOnce, waiting ? 500 : 0);
+  }
+
+  function trackInstalling(worker) {
+    worker.addEventListener("statechange", function () {
+      if (worker.state === "installed" && navigator.serviceWorker.controller) {
+        showUpdateBanner();
+      } else if (worker.state === "activated" || worker.state === "redundant") {
+        var reg = pwa.registration;
+        if (!reg || !reg.waiting) clearUpdateBanner();
+      }
+    });
+  }
+
+  function watchRegistration(reg) {
+    if (!reg) return;
+    if (reg.waiting && navigator.serviceWorker.controller) {
+      showUpdateBanner();
+      trackInstalling(reg.waiting);
+    } else if (!reg.installing) {
+      clearUpdateBanner();
+    }
+    if (reg.installing) trackInstalling(reg.installing);
+    reg.addEventListener("updatefound", function () {
+      if (reg.installing) trackInstalling(reg.installing);
+    });
+  }
+
+  function setupServiceWorker() {
+    if (!("serviceWorker" in navigator) || !navigator.serviceWorker || !/^https?:$/.test(window.location.protocol)) {
+      pwa.unsupported = true;
+      pwa.readyPromise = Promise.resolve(false);
+      showOfflineNote();
+      return;
+    }
+    var hadController = !!navigator.serviceWorker.controller;
+    pwa.readyPromise = new Promise(function (resolve) {
+      var settled = false;
+      var timer = window.setTimeout(function () { settle(!!navigator.serviceWorker.controller); }, SW_WAIT_TIMEOUT);
+      function settle(ok) {
+        if (settled) return;
+        settled = true;
+        window.clearTimeout(timer);
+        navigator.serviceWorker.removeEventListener("controllerchange", onController);
+        resolve(ok);
+      }
+      function onController() { settle(true); }
+      if (hadController) settle(true);
+      else navigator.serviceWorker.addEventListener("controllerchange", onController);
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        clearUpdateBanner();
+        if (pwa.reloading) reloadOnce();
+      });
+      try {
+        navigator.serviceWorker.register("sw.js", { scope: "./", updateViaCache: "none" }).then(function (reg) {
+          pwa.registration = reg;
+          watchRegistration(reg);
+          return navigator.serviceWorker.ready;
+        }).then(function () {
+          if (navigator.serviceWorker.controller) settle(true);
+        }).catch(function () {
+          if (!hadController) {
+            pwa.unsupported = true;
+            showOfflineNote();
+          }
+          settle(!!navigator.serviceWorker.controller);
+        });
+      } catch (err) {
+        if (!hadController) {
+          pwa.unsupported = true;
+          showOfflineNote();
+        }
+        settle(hadController);
+      }
+    });
+  }
+
   function updateOffline() {
-    if (!D.statusOffline) return;
-    D.statusOffline.hidden = navigator.onLine !== false;
+    var online = navigator.onLine !== false;
+    if (D.statusOffline) D.statusOffline.hidden = online;
+    if (pwa.lastOnline !== null && pwa.lastOnline !== online) {
+      announce(online ? tr().onlineAnnounce : tr().offlineAnnounce);
+    }
+    pwa.lastOnline = online;
   }
 
   /* ------------------------------------------------------------------ */
@@ -3825,6 +4016,7 @@
     add("language", t.cmdGroupSettings, t.cmdLanguage, function () { applyLanguage(lang === "id" ? "en" : "id", true); });
 
     add("shortcuts", t.cmdGroupWorkspace, t.cmdShortcuts, openShortcuts, [["?"]]);
+    add("install", t.cmdGroupWorkspace, t.cmdInstall, promptInstall, null, function () { return !!pwa.deferredInstall; });
     add("licenses", t.cmdGroupWorkspace, t.cmdLicenses, function () { openDialog(D.dialogLicenses); });
     add("reset", t.cmdGroupWorkspace, t.cmdReset, confirmReset);
     return list;
@@ -4186,6 +4378,7 @@
       case "share-workspace": openShareDialog(); break;
       case "shortcuts": openShortcuts(); break;
       case "licenses": openDialog(D.dialogLicenses); break;
+      case "install-app": promptInstall(); break;
       case "reset-workspace": confirmReset(); break;
       default: break;
     }
@@ -4386,6 +4579,8 @@
 
     D.storageWarning = byId("storage-warning");
     D.offlineNote = byId("offline-note");
+    D.offlineNoteText = byId("offline-note-text");
+    D.menuInstall = byId("menu-install-app");
     D.updateBanner = byId("update-banner");
     D.updateBannerText = byId("update-banner-text");
     D.btnReloadApp = byId("btn-reload-app");
@@ -4786,8 +4981,18 @@
     });
     document.addEventListener("keydown", handleDocumentKeydown, true);
     if (D.btnReloadApp) {
-      D.btnReloadApp.addEventListener("click", function () { window.location.reload(); });
+      D.btnReloadApp.addEventListener("click", reloadForUpdate);
     }
+    window.addEventListener("beforeinstallprompt", function (evt) {
+      evt.preventDefault();
+      pwa.deferredInstall = evt;
+      renderInstallEntry();
+    });
+    window.addEventListener("appinstalled", function () {
+      pwa.deferredInstall = null;
+      renderInstallEntry();
+      announce(tr().installedAnnounce);
+    });
     Array.prototype.forEach.call(D.skipLinks, function (link) {
       link.addEventListener("click", function (evt) {
         var href = link.getAttribute("href") || "";
@@ -4862,6 +5067,7 @@
     if (storageFailed && D.storageWarning) D.storageWarning.hidden = false;
     if (D.btnRun) D.btnRun.setAttribute("title", format(tr().runTitle, { mod: modLabel() }));
     renderShortcuts("");
+    setupServiceWorker();
     scheduleAutoBoot();
   }
 

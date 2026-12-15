@@ -370,12 +370,91 @@ def test_vendor_and_scripts():
         print("SKIP node syntax checks (node not installed)")
         return
     for rel in ("data.js", "workspace.js", "editor.js", "playground.js",
-                "worker.js", "vendor/codemirror.bundle.js",
+                "worker.js", "sw.js", "vendor/codemirror.bundle.js",
                 "vendor/lz-string.js", "vendor/fflate.js"):
         result = subprocess.run([node, "--check", str(PLAYGROUND / rel)],
                                 capture_output=True, text=True)
         check(result.returncode == 0,
               "node --check playground/" + rel, result.stderr[:300])
+
+
+def png_size(path):
+    data = path.read_bytes()[:24]
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return (int.from_bytes(data[16:20], "big"),
+            int.from_bytes(data[20:24], "big"))
+
+
+def test_pwa():
+    manifest_path = PLAYGROUND / "manifest.webmanifest"
+    check(manifest_path.is_file(), "PWA manifest exists")
+    if not manifest_path.is_file():
+        return
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    check(manifest.get("name") == "KerinciLang Playground",
+          "manifest names the app", manifest.get("name"))
+    check(bool(manifest.get("short_name")) and manifest.get("display") == "standalone",
+          "manifest has short name and standalone display", manifest)
+    check(manifest.get("start_url") == "./" and manifest.get("scope") == "./",
+          "manifest uses relative start_url and scope", manifest)
+    check(bool(manifest.get("background_color")) and bool(manifest.get("theme_color")),
+          "manifest declares theme and background colours")
+    icons = manifest.get("icons") or []
+    sizes = {}
+    for icon in icons:
+        src = icon.get("src", "")
+        check(not re.match(r"^(?:https?:)?//", src),
+              "manifest icon is local: " + src)
+        target = (PLAYGROUND / src).resolve()
+        check(target.is_file(), "manifest icon exists: " + src)
+        dimensions = png_size(target) if target.is_file() else None
+        if dimensions:
+            sizes[icon.get("sizes")] = dimensions
+    check(sizes.get("192x192") == (192, 192),
+          "PWA 192 icon has 192x192 pixels", sizes.get("192x192"))
+    check(sizes.get("512x512") == (512, 512),
+          "PWA 512 icon has 512x512 pixels", sizes.get("512x512"))
+    check(any("maskable" in (icon.get("purpose") or "") and
+              png_size((PLAYGROUND / icon.get("src", "")).resolve()) == (512, 512)
+              for icon in icons if (PLAYGROUND / icon.get("src", "")).resolve().is_file()),
+          "manifest includes a 512 maskable icon", icons)
+    check('rel="manifest" href="manifest.webmanifest"' in INDEX.read_text(encoding="utf-8"),
+          "shell links the manifest")
+    check('<button' in INDEX.read_text(encoding="utf-8") and 'id="menu-install-app"' in INDEX.read_text(encoding="utf-8"),
+          "shell has an install entry")
+
+    sw_path = PLAYGROUND / "sw.js"
+    check(sw_path.is_file(), "service worker exists")
+    if not sw_path.is_file():
+        return
+    sw = sw_path.read_text(encoding="utf-8")
+    for token in ('VERSION = "v1"', "SHELL_CACHE", "RUNTIME_CACHE",
+                  'PYODIDE_VERSION = "0.29.5"',
+                  '"https://cdn.jsdelivr.net/pyodide/v" + PYODIDE_VERSION + "/full/"',
+                  "cache.addAll", "self.skipWaiting()", "self.clients.claim()",
+                  'event.data.type === "SKIP_WAITING"',
+                  'key.indexOf("krc-shell-") === 0',
+                  'key.indexOf("krc-runtime-") === 0',
+                  'request.mode === "navigate"',
+                  "cache.put(request, response.clone())",
+                  "response.ok && response.status === 200"):
+        check(token in sw, "service worker defines " + token)
+    engine_block = re.search(r"const ENGINE_FILES = \[(.*?)\];", sw, re.S)
+    sw_engine = re.findall(r'"([^"]+)"', engine_block.group(1)) if engine_block else []
+    check(tuple(sw_engine) == tuple(siapkan_engine.FILES),
+          "service worker precaches every staged engine file", sw_engine)
+    for rel in sw_engine:
+        check((ROOT / rel).is_file(), "engine precache source exists: " + rel)
+
+    script = (PLAYGROUND / "playground.js").read_text(encoding="utf-8")
+    for token in ("SW_WAIT_TIMEOUT = 3000",
+                  'register("sw.js", { scope: "./", updateViaCache: "none" })',
+                  "navigator.serviceWorker.ready", "controllerchange",
+                  'type: "SKIP_WAITING"', "beforeinstallprompt", "appinstalled",
+                  "setupServiceWorker", "renderUpdateBanner", "renderOfflineNote",
+                  "promptInstall", "reloadForUpdate", "pwa.readyPromise"):
+        check(token in script, "playground controller wires PWA token " + token)
 
 
 NODE_LOGIC_SCRIPT = r"""
@@ -574,6 +653,8 @@ def main():
     test_examples(data)
     print("== playground shell ==")
     test_shell()
+    print("== PWA manifest, service worker, and install hooks ==")
+    test_pwa()
     print("== vendored assets and syntax ==")
     test_vendor_and_scripts()
     print("== workspace and editor logic ==")

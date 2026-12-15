@@ -1,6 +1,6 @@
 # Playground spec (dedicated compiler page)
 
-Status: **approved; Phases 0–3 complete (Phases 4–5 pending)**.
+Status: **approved; Phases 0–4 complete (Phase 5 pending)**.
 
 Target URL: `https://ffrizzyy.github.io/kerinci-lang/playground/`
 
