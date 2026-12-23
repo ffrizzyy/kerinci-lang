@@ -5,7 +5,7 @@
 [![website](https://img.shields.io/badge/website-ffrizzyy.github.io%2Fkerinci--lang-A8492A)](https://ffrizzyy.github.io/kerinci-lang/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
-**A programming language with words from the Kerinci language, written in several dialects, built to help preserve and promote it.**
+**A programming language with words from the Kerinci language, written in several dialects, built to help preserve and promote it digitally.**
 
 ```
 barang buah = ["pisang", "apel", "jeruk"]
