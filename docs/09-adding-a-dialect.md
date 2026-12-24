@@ -294,10 +294,13 @@ speaker can see exactly which gaps remain.
 - `python3 make_highlight.py` reads every dialect through the loader and
   regenerates one union VS Code grammar. Your words are picked up
   automatically; do not hand-edit the grammar.
-- `python3 tools/buat_glosarium.py` remains the Siulak glossary. It is not
-  regenerated for a new dialect.
+- `python3 tools/buat_glosarium.py` remains the baseline Siulak glossary. It is
+  not regenerated for a new dialect.
 - A generated tutorial tree gets a glossary stub with local error-message
-  headings. A full glossary waits until the dialect is `approved`.
+  headings while the dialect is `review` or `draft`. Once the dialect is
+  `approved`, the generator writes the full glossary in English and Indonesian:
+  special words, comparisons, built-ins, reserved word, file modes, type names,
+  dialect examples, and all 68 error messages with English/Indonesian meanings.
 
 ## 11. Tests and CI
 

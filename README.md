@@ -114,7 +114,7 @@ Python change.
 
 ## Learn
 
-The **[tutorial](tutorial/README.md)** has 13 lessons, from "Hello, world" to a gradebook project, with exercises, answers and a [glossary](tutorial/glossary.md). The explanations are in English and the code uses Kerinci. Every code example is run automatically by the tests. An [Indonesian version](tutorial/id/README.md) is included. The same course is generated with Koto Payang, Siulak, Rawang, Semurup, Sungai Liuk, and Sungai Penuh code in `tutorial/en/<dialect>/` and `tutorial/id/<dialect>/`; all six dialects are `approved`.
+The **[tutorial](tutorial/README.md)** has 13 lessons, from "Hello, world" to a gradebook project, with exercises, answers and a [glossary](tutorial/glossary.md). The explanations are in English and the code uses Kerinci. Every code example is run automatically by the tests. An [Indonesian version](tutorial/id/README.md) is included. The same course is generated with Koto Payang, Siulak, Rawang, Semurup, Sungai Liuk, and Sungai Penuh code in `tutorial/en/<dialect>/` and `tutorial/id/<dialect>/`; all six dialects are `approved`, and each tree carries a full glossary in English (`glossary.md`) and Indonesian (`glosarium.md`).
 
 More example programs are in [`examples/`](examples/). The full language reference is [`docs/03-syntax-design.md`](docs/03-syntax-design.md).
 

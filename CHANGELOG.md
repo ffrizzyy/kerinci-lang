@@ -40,8 +40,20 @@ composed only from each speaker's own vocabulary and flagged in the CSV notes.
   status pills, an Incung brand mark and empty-state watermark. The Incung
   font (SIL OFL 1.1, from `font-incung`), its licence, and the window icon
   live in `assets/incung/` and ship in the starter pack and standalone apps.
+- `krc terjemah` now classifies mode- and type-looking strings from the parsed
+  program instead of refusing every bare literal: direct `bukak` modes and
+  direct `mecem` equality/`switch` strings are translated, plain data literals
+  are preserved when roles are unambiguous, and dynamic modes, first-class
+  `bukak`, imports, or unclassified type literals beside `mecem` are still
+  refused rather than guessed.
 
 **Added**
+- Full glossaries for all six approved dialects in
+  `tutorial/{en,id}/<dialect>/glossary.md` and `glosarium.md`: special words,
+  comparisons, built-ins, reserved word, file modes, type names, dialect
+  examples, and all 68 error messages with English and Indonesian meanings.
+  `tools/buat_glosarium.py` builds them from the catalogue and dialect data;
+  `review`/`draft` trees keep a stub until approved.
 - **Playground** at [ffrizzyy.github.io/kerinci-lang/playground/](https://ffrizzyy.github.io/kerinci-lang/playground/): a full browser IDE with multiple files and tabs, CodeMirror 6 highlighting/completion/hover/folding/find-replace/minimap, dialect picker, examples, recorded step debugger with breakpoints and variables/call stack, inline diagnostics and Problems panel, formatter, JSON/ZIP project import/export and `.krc` files, compressed share links, localStorage autosave, command palette, keyboard shortcuts, licenses dialog, English/Indonesian UI, light/dark themes, and a locally bundled editor. Pyodide loads automatically in a Web Worker after first paint; a manifest, icons, and scoped service worker cache the shell, engine, and pinned runtime for offline use and offer install/update prompts. The homepage header links to it as **Compiler** while the quick runner stays.
 - `dialects/rawang.json` and `dialects/rawang.md`: Rawang is `approved`,
   revision 2. All 137 IDs are answered from Muhammad Adjie Alfarisi's worksheet

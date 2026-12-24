@@ -2,8 +2,10 @@
 
 Status (2026-11-02): this is the original v1 vision, kept for history. The
 current status is in [`07-roadmap.md`](07-roadmap.md). The language now has a
-multi-dialect engine, Siulak is frozen at its v0.5 vocabulary, and Koto Payang
-is the second dialect, now `approved`; see [`09-adding-a-dialect.md`](09-adding-a-dialect.md).
+multi-dialect engine with six approved dialects (Siulak revision 3, Koto Payang
+revision 2, Rawang revision 2, Semurup, Sungai Liuk, and Sungai Penuh), a
+browser Playground/Compiler, and full glossaries; see
+[`09-adding-a-dialect.md`](09-adding-a-dialect.md).
 
 ## Purpose
 
@@ -42,16 +44,16 @@ Fill these in as you decide.
 
 - Language name: **KerinciLang** (alternative: KerinciScript)
 - File extension: **.krc**
-- Dialects: **no standard dialect.** Siulak is the first; its v0.5 vocabulary is the frozen compatibility default, and revision 3 is speaker-confirmed and `approved`. Koto Payang is the second, also `approved`. A new dialect is a data file with its own speakers.
+- Dialects: **no standard dialect.** Siulak is the first; its v0.5 vocabulary is the frozen compatibility default, and revision 3 is speaker-confirmed and `approved`. Koto Payang is the second, also `approved`, followed by Rawang, Semurup, Sungai Liuk, and Sungai Penuh (all `approved`). A new dialect is a data file with its own speakers.
 - Reference dictionary: *Kamus Indonesia-Kerinci, Dialek Siulak*, Gustia Mira, Rahmadina, Sabdanur (2023), recorded in `02`
 - Licence: see `06-community-and-preservation.md`
 
 ## Success criteria
 
 - [x] A "hello world" program runs with Siulak keywords
-- [ ] A native speaker has reviewed every keyword
-- [ ] A beginner tutorial exists in Siulak and Indonesian
-- [ ] At least five people outside the project have tried it
+- [x] A native speaker has reviewed every keyword (Siulak revision 3, 2026-11-24)
+- [x] A beginner tutorial exists in Siulak and Indonesian
+- [ ] At least five people outside the project have tried it **(community-blocked)**
 - [x] Source and documentation are public
 
 ## Naming the language

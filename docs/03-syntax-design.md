@@ -566,7 +566,7 @@ Kerinci translations of these messages are a good task for speakers (see `06`).
 - **`{` is a map at the start of an expression and a block after one.** `barang p = {"a": 1}` is a map; `kalu x { ... }` is a block. `kalu {} { ... }` works too, but is rarely useful.
 - **`bilangan` cuts decimals.** `bilangan(3.7)` is `3` and `bilangan(0 - 3.7)` is `-3`.
 - **Imports share names.** If two imported files define the same name, the later one wins (constants give an error instead).
-- **`mecem(betul)` returns `boolean`**, which is an English placeholder until speakers supply a word (see `02`).
+- **`mecem(betul)` returns the dialect's boolean type name.** Siulak's is `boolean`, which the speaker confirmed as the word to keep in revision 3; each other approved dialect has its own type word (for example Koto Payang's `betiu_salah`).
 - **`balik` is only allowed inside a function**, and `putuh` / `lanjut` only inside a loop; both are caught before the program runs.
 - **Write and read in the right order.** A file you are still writing to may not show all its text until you call `tutup`. Close it before reading it back.
 - **Reading twice.** After `baco(f)` on an open file, a second `baco(f)` returns empty text; the file has been read to its end. Reading by name (`baco("a.txt")`) always starts from the beginning.

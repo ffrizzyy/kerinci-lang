@@ -107,7 +107,8 @@ and attaches the results to tagged releases.
 | `README.md` (front page) | English | done |
 | Tutorial: 13 lessons, answers, glossary (`tutorial/`) | English, Kerinci code | done; every sample is tested |
 | The same tutorial in Indonesian (`tutorial/id/`) | Indonesian, Kerinci code | done; every sample is tested |
-| Generated approved-dialect tutorials (`tutorial/{en,id}/{koto-payang,rawang,siulak}/`) | English / Indonesian prose, that dialect's code | done; approved status, every block tested |
+| Generated approved-dialect tutorials (`tutorial/{en,id}/<dialect>/`) | English / Indonesian prose, that dialect's code | done for all six approved dialects; every block tested |
+| Generated dialect glossaries (`tutorial/{en,id}/<dialect>/glossary.md` or `glosarium.md`) | That dialect's words and messages, English / Indonesian meanings | done; full glossary for every approved dialect |
 | Tutorial prose in Kerinci | Kerinci | **needs speakers** (guide in `tutorial/kerinci/README.md`) |
 | Language reference (`docs/03-syntax-design.md`) | English | done |
 | Keyword glossary (`tutorial/glossary.md`, Indonesian: `tutorial/id/glosarium.md`) | Kerinci, English, Indonesian | done; checked against the language |
@@ -122,9 +123,9 @@ Every code sample in the tutorial is run by `tests/test_tutorial.py`, and the ou
 
 ```bash
 python3 tools/sinkron_tutorial.py --tulis   # refresh the printed outputs
-python3 tools/buat_glosarium.py             # rewrites both glossaries; fails if a new word is missing
+python3 tools/buat_glosarium.py             # rewrites both baseline glossaries; fails if a new word is missing
 python3 tests/test_tutorial.py
-python3 tools/sinkron_tutorial.py --semua-dialek           # regenerate Koto Payang and Rawang trees
+python3 tools/sinkron_tutorial.py --semua-dialek           # regenerate the non-Siulak approved trees
 python3 tools/sinkron_tutorial.py --bangun siulak          # regenerate the Siulak tree
 python3 tests/test_tutorial_dialects.py
 ```
@@ -132,13 +133,14 @@ python3 tests/test_tutorial_dialects.py
 `--bangun <code>` reads the baseline lessons, maps words by neutral ID, runs
 every generated block, and rewrites the committed `tutorial/{en,id}/<code>/`
 trees. `--semua-dialek` covers every `review`/`approved` dialect except Siulak,
-whose tree is built explicitly because the baseline prose is already Siulak. The
-generated index names any English base fallback the dialect still needs. All
-three approved dialects own every ID, so their builds report no fallback and
-print no warning. A future dialect that lacks a
-permitted word still gets one warning per ID on stderr and exit 0. A `.krc`
-helper gets a dialect header; raw-data helpers such as `nilai.txt` keep their
-bytes.
+whose tree is built explicitly because the baseline prose is already Siulak. An
+approved dialect's tree gets a full glossary from `tools/buat_glosarium.py`
+(English and Indonesian); a `review` or `draft` tree keeps a stub. The generated
+index names any English base fallback the dialect still needs. All six approved
+dialects own every ID, so their builds report no fallback and print no warning.
+A future dialect that lacks a permitted word still gets one warning per ID on
+stderr and exit 0. A `.krc` helper gets a dialect header; raw-data helpers such
+as `nilai.txt` keep their bytes.
 
 ## Siulak: legacy v0.5 and revision 3
 

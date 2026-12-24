@@ -84,7 +84,7 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
 - [x] `SPEC-cli-migration.md` approved; `cli-migration` implemented and green
       (`krc migrasi`, `tests/test_migration.py`); examples carry headers.
 - [x] `SPEC-translator.md` approved; `translator` implemented and green
-      (`krc terjemah`, `tests/test_translator.py`, 173 checks).
+      (`krc terjemah`, `tests/test_translator.py`, 189 checks).
 - [x] `SPEC-tutorial-multidialect.md` approved; `tutorial-multidialect`
       implemented and green (`tools/sinkron_tutorial.py`,
       `tutorial/{en,id}/{koto-payang,rawang,siulak}/`,
@@ -106,3 +106,17 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
 - [x] Rawang worksheet reviewed; `dialects/rawang.json` and `dialects/rawang.md`
       approved at revision 2, with generated tutorial trees and its VS Code
       grammar.
+- [x] Semurup, Sungai Liuk, and Sungai Penuh worksheets reviewed; approved at
+      revision 1, with generated tutorial trees, grammars, and site/playground
+      data.
+- [x] Full English and Indonesian glossaries generated for all six approved
+      dialects (special words, comparisons, built-ins, reserved word, modes,
+      type names, dialect examples, and the 68-message table).
+- [x] Browser Playground/Compiler, static website, launcher window, starter
+      pack, standalone apps, and Incung brand assets shipped.
+- [x] `krc terjemah` classifies mode/type literal roles safely: direct `bukak`
+      modes and direct `mecem` equality/`switch` strings translate; unambiguous
+      data literals are preserved; dynamic and mixed ambiguous cases are refused.
+- [ ] Released `v0.7.0` with six approved dialects, full glossaries, the browser
+      compiler, and the safe translator literal policy. **(release task in
+      progress)**
