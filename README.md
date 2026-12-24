@@ -33,7 +33,7 @@ The sample above is **Siulak**, the first dialect. Programs are written with wor
 
 ```mermaid
 flowchart LR
-  SRC["program.krc<br/>line 1: # dialek: siulak | koto-payang | rawang"] --> LEX["lexer"]
+  SRC["program.krc<br/>line 1: # dialek: <code>"] --> LEX["lexer"]
   LEX --> PAR["parser"]
   PAR --> AST["AST"]
   AST --> INT["interpreter<br/>kerincilang.py"]
@@ -46,7 +46,7 @@ flowchart LR
 
 ## Get started
 
-Visit **[ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/)** to read KerinciLang in English or Indonesian, compare the Siulak, Koto Payang, and Rawang versions of the examples, run snippets in the browser (Python loads on demand), and download the app. For the full workspace — multiple files, diagnostics, formatting, ZIP/share projects, and a step debugger, all in the browser and usable offline — open the **[Playground](https://ffrizzyy.github.io/kerinci-lang/playground/)**.
+Visit **[ffrizzyy.github.io/kerinci-lang](https://ffrizzyy.github.io/kerinci-lang/)** to read KerinciLang in English or Indonesian, compare the Siulak, Koto Payang, Rawang, Semurup, Sungai Liuk, and Sungai Penuh versions of the examples, run snippets in the browser (Python loads on demand), and download the app. For the full workspace — multiple files, diagnostics, formatting, ZIP/share projects, and a step debugger, all in the browser and usable offline — open the **[Playground](https://ffrizzyy.github.io/kerinci-lang/playground/)**.
 
 New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it takes you from downloading the interpreter to running your first program, step by step.
 
@@ -114,7 +114,7 @@ Python change.
 
 ## Learn
 
-The **[tutorial](tutorial/README.md)** has 13 lessons, from "Hello, world" to a gradebook project, with exercises, answers and a [glossary](tutorial/glossary.md). The explanations are in English and the code uses Kerinci. Every code example is run automatically by the tests. An [Indonesian version](tutorial/id/README.md) is included. The same course is generated with Koto Payang, Siulak, and Rawang code in `tutorial/en/<dialect>/` and `tutorial/id/<dialect>/`; all three dialects are `approved`.
+The **[tutorial](tutorial/README.md)** has 13 lessons, from "Hello, world" to a gradebook project, with exercises, answers and a [glossary](tutorial/glossary.md). The explanations are in English and the code uses Kerinci. Every code example is run automatically by the tests. An [Indonesian version](tutorial/id/README.md) is included. The same course is generated with Koto Payang, Siulak, Rawang, Semurup, Sungai Liuk, and Sungai Penuh code in `tutorial/en/<dialect>/` and `tutorial/id/<dialect>/`; all six dialects are `approved`.
 
 More example programs are in [`examples/`](examples/). The full language reference is [`docs/03-syntax-design.md`](docs/03-syntax-design.md).
 
@@ -133,6 +133,9 @@ speaker-gated axis.
 | Siulak | `siulak` | `approved` (revision 3) | 32/32 | 104/104 | 1/1 |
 | Koto Payang | `koto-payang` | `approved` | 32/32 | 104/104 | 1/1 |
 | Rawang | `rawang` | `approved` (revision 2) | 32/32 | 104/104 | 1/1 |
+| Semurup | `semurup` | `approved` | 32/32 | 104/104 | 1/1 |
+| Sungai Liuk | `sungai-liuk` | `approved` | 32/32 | 104/104 | 1/1 |
+| Sungai Penuh | `sungai-penuh` | `approved` | 32/32 | 104/104 | 1/1 |
 
 Siulak owns every ID and is revision 3, `approved`, mapped by hand from the
 2026-11-21 speaker worksheet and confirmed by speaker Daynafasa Mahasti on
@@ -151,9 +154,15 @@ type) instead of borrowing the base. The checklist Siulak speakers worked
 through is in [`docs/02-vocabulary-worksheet.md`](docs/02-vocabulary-worksheet.md);
 the Koto Payang record is in [`dialects/koto-payang.md`](dialects/koto-payang.md).
 
-Semurup and Sungai Liuk are **not in this release**: no speaker-approved file
-exists for them. Rawang is `approved`, revision 2: all 137 IDs are answered from
-Muhammad Adjie Alfarisi's worksheet and every row is reviewed. Its record is in
+Semurup, Sungai Liuk, and Sungai Penuh are `approved`, revision 1: all 137 IDs
+are answered and reviewed from speaker-filled worksheets (Alya Dwiva Juhari,
+Agung Afrizal, and Muhammad Tory Prasetya). Gaps left by the worksheets were
+composed only from each speaker's own words and are flagged `not attested` in
+the CSVs. Their records are in [`dialects/semurup.md`](dialects/semurup.md),
+[`dialects/sungai-liuk.md`](dialects/sungai-liuk.md), and
+[`dialects/sungai-penuh.md`](dialects/sungai-penuh.md). Rawang is `approved`,
+revision 2: all 137 IDs are answered from Muhammad Adjie Alfarisi's worksheet
+and every row is reviewed. Its record is in
 [`dialects/rawang.md`](dialects/rawang.md). The guide for adding a dialect is
 [`docs/09-adding-a-dialect.md`](docs/09-adding-a-dialect.md).
 

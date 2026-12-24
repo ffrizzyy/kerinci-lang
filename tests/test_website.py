@@ -31,9 +31,12 @@ SITE = pathlib.Path(ROOT) / "site"
 INDEX = SITE / "index.html"
 EXAMPLES_JS = SITE / "examples.js"
 GENERATOR = pathlib.Path(ROOT) / "tools" / "buat_data_situs.py"
-DIALECTS = ("siulak", "koto-payang", "rawang")
+DIALECTS = ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+            "sungai-penuh")
 SHOWN_EXAMPLES = ("contoh", "contoh-daftar", "contoh-peta", "contoh-teks")
-TONES = {"siulak": "gold", "koto-payang": "nila", "rawang": "moss"}
+TONES = {"siulak": "gold", "koto-payang": "nila", "rawang": "moss",
+         "semurup": "teal", "sungai-liuk": "clay",
+         "sungai-penuh": "plum"}
 LOCAL_FILES = (
     "index.html", "styles.css", "app.js", "runner.js", "runner-worker.js",
     "examples.js", "playground/data.js", "fonts/Incung-Regular.ttf",
@@ -297,7 +300,7 @@ def test_dialect_cards(data):
     cards = re.findall(
         r'<article class="([^"]*dialect-card[^"]*)" data-dialect="([^"]+)" '
         r'data-status="([^"]+)">(.*?)</article>', text, re.S)
-    check(len(cards) == 3, "three equal dialect cards", len(cards))
+    check(len(cards) == 6, "six equal dialect cards", len(cards))
     for card_class, code, status, body in cards:
         check(code in DIALECTS, "known dialect card " + code)
         check("tone-" + TONES[code] in card_class,

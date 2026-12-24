@@ -222,7 +222,8 @@ def test_siulak_build():
 
 # ---- 4b. every committed dialect tree matches a fresh build --------------
 def test_all_committed_trees():
-    codes = ("koto-payang", "rawang", "siulak")
+    codes = ("koto-payang", "rawang", "siulak", "semurup",
+             "sungai-liuk", "sungai-penuh")
     with tempdir() as tmp:
         repo = copy_baseline(pathlib.Path(tmp) / "repo")
         problems, total = [], 0
@@ -250,7 +251,7 @@ def test_all_committed_trees():
                         found, count = sinkron_tutorial.process(path, write=False)
                     problems += found
                     total += count
-        check(not problems and total == 1650,
+        check(not problems and total == 3300,
               "every committed dialect tree matches a fresh build and runs",
               {"problems": problems[:5], "blocks": total})
 
@@ -658,10 +659,11 @@ def test_usage_errors():
         for axis in ("en", "id"):
             found = sorted(p.name for p in (all_out / axis).iterdir()
                            if p.is_dir()) if (all_out / axis).exists() else []
-            if found != ["koto-payang", "rawang"]:
+            if found != ["koto-payang", "rawang", "semurup", "sungai-liuk",
+                         "sungai-penuh"]:
                 problems.append("--semua-dialek %s built %s" % (axis, found))
     check(not problems,
-          "bad usage exits 2 and --semua-dialek builds Koto Payang and Rawang",
+          "bad usage exits 2 and --semua-dialek builds every non-Siulak dialect",
           problems[:8])
 
 

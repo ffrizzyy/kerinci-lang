@@ -383,9 +383,9 @@ nyitek terbesar([3, 9, 4])
 
 ```krc
 # dialek: rawang
-artui balik_kata(masukan) {
+artui balik_kata(nilai_teks) {
     mendeklerasikan_ubeh hasil = ""
-    ndek huruf dali masukan {
+    ndek huruf dali nilai_teks {
         hasil = huruf + hasil
     }
     bageuh_baluik hasil

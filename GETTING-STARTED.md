@@ -131,7 +131,8 @@ The header wins over `--dialek`. A dialect that does not own a word uses the
 neutral English base and prints one warning per missing ID on stderr, so the
 program still runs. The dialects included in this release are `siulak`
 (revision 3, approved; a headerless file still uses the frozen v0.5 words),
-`koto-payang` (approved), and `rawang` (approved, revision 2).
+`koto-payang` (approved), `rawang` (approved, revision 2), `semurup`
+(approved), `sungai-liuk` (approved), and `sungai-penuh` (approved).
 
 ## 8. Learn the language
 
@@ -202,7 +203,7 @@ dist/kerinci-mulai-0.6.2.zip  the starter pack built by python3 build.py
 examples/              example programs
 tutorial/              the 13-lesson tutorial (English; Indonesian copy in tutorial/id/)
 docs/                  design documents; docs/02 is the Siulak vocabulary and docs/09 adds a dialect
-dialects/              the dialect data; siulak, koto-payang and rawang are included
+dialects/              the dialect data; siulak, koto-payang, rawang, semurup, sungai-liuk and sungai-penuh are included
 tests/                 automated tests
 tools/                 helpers that keep the tutorial, glossary and worksheets correct
 vscode-extension/      syntax highlighting for VS Code

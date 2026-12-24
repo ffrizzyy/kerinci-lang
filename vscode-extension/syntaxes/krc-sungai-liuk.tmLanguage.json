@@ -1,0 +1,49 @@
+{
+  "name": "KerinciLang (Sungai Liuk)",
+  "patterns": [
+    {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.krc"
+    },
+    {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.krc",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.krc"
+        }
+      ]
+    },
+    {
+      "match": "\\b\\d+(\\.\\d+)?\\b",
+      "name": "constant.numeric.krc"
+    },
+    {
+      "match": "\\b(akhir_blok_kode|ambaik|awal_blok_kode|baloik|cubeo|dalong|kalu|kecuali|laing|lanjut|muncul|pilih|selamu|sudeah|untuk)\\b",
+      "name": "keyword.control.krc"
+    },
+    {
+      "match": "\\b(jeloeh|jeloehkan_konstan|jeloehkan_variable)\\b",
+      "name": "storage.type.krc"
+    },
+    {
+      "match": "\\b(atu|dengu|ideak|ideak_samu_dengu|lebih_gedea_atau_samu_dengu|lebih_gedea_daripadu|lebih_nik_atau_samu_dengu|lebih_nik_daripadu|samu_dengu)\\b",
+      "name": "keyword.operator.word.krc"
+    },
+    {
+      "match": "\\b(cetak|masukan)\\b",
+      "name": "support.function.krc"
+    },
+    {
+      "match": "\\b(betew|kusaw|saloah)\\b",
+      "name": "constant.language.krc"
+    },
+    {
+      "match": "\\b(bacew|bagi|bilangan_buloik|bukeak|daftar|desimal|disatu|isi|jarak|kali|katu|kuhang|nantaik|ngapus_berkas|panjong|peta|pisah|tambah|tambuh|tebaloik|tesusun|tipe|tulas|tutamp)(?=\\()\\b",
+      "name": "support.function.builtin.krc"
+    }
+  ],
+  "scopeName": "source.krc.sungai_liuk"
+}

@@ -17,11 +17,35 @@
       "status": "approved"
     },
     {
+      "code": "semurup",
+      "grammar": "syntaxes/krc-semurup.tmLanguage.json",
+      "language": "kerincilang-semurup",
+      "name": "Semurup",
+      "scopeName": "source.krc.semurup",
+      "status": "approved"
+    },
+    {
       "code": "siulak",
       "grammar": "syntaxes/krc-siulak.tmLanguage.json",
       "language": "kerincilang-siulak",
       "name": "Siulak",
       "scopeName": "source.krc.siulak",
+      "status": "approved"
+    },
+    {
+      "code": "sungai-liuk",
+      "grammar": "syntaxes/krc-sungai-liuk.tmLanguage.json",
+      "language": "kerincilang-sungai-liuk",
+      "name": "Sungai Liuk",
+      "scopeName": "source.krc.sungai_liuk",
+      "status": "approved"
+    },
+    {
+      "code": "sungai-penuh",
+      "grammar": "syntaxes/krc-sungai-penuh.tmLanguage.json",
+      "language": "kerincilang-sungai-penuh",
+      "name": "Sungai Penuh",
+      "scopeName": "source.krc.sungai_penuh",
       "status": "approved"
     }
   ],

@@ -226,8 +226,9 @@ def test_available_dialects():
         check(available_dialects(root=tmp) == ["a", "b"],
               "available_dialects lists usable codes only",
               available_dialects(root=tmp))
-    check(available_dialects() == ["koto-payang", "rawang", "siulak"],
-          "the committed dialects/ contains siulak, koto-payang and draft rawang",
+    check(available_dialects() == ["koto-payang", "rawang", "semurup",
+                                   "siulak", "sungai-liuk", "sungai-penuh"],
+          "the committed dialects/ contains all six approved dialects",
           available_dialects())
 
 
@@ -566,7 +567,8 @@ def test_zipapp_default_root():
                                 capture_output=True, text=True)
         check(result.returncode == 0
               and result.stdout ==
-              "uji cetak ['koto-payang', 'rawang', 'siulak', 'uji']\n",
+              "uji cetak ['koto-payang', 'rawang', 'semurup', 'siulak', "
+              "'sungai-liuk', 'sungai-penuh', 'uji']\n",
               "load_dialect works from a zipapp with no checkout",
               (result.returncode, result.stdout, result.stderr))
 

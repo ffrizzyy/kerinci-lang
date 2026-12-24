@@ -279,6 +279,9 @@
       cmdDialectSiulak: "Dialect: Siulak",
       cmdDialectKotoPayang: "Dialect: Koto Payang",
       cmdDialectRawang: "Dialect: Rawang",
+      cmdDialectSemurup: "Dialect: Semurup",
+      cmdDialectSungaiLiuk: "Dialect: Sungai Liuk",
+      cmdDialectSungaiPenuh: "Dialect: Sungai Penuh",
       cmdTheme: "Switch theme (light/dark)",
       cmdLanguage: "Switch language (English/Indonesia)",
       cmdShortcuts: "Keyboard shortcuts",
@@ -575,6 +578,9 @@
       cmdDialectSiulak: "Dialek: Siulak",
       cmdDialectKotoPayang: "Dialek: Koto Payang",
       cmdDialectRawang: "Dialek: Rawang",
+      cmdDialectSemurup: "Dialek: Semurup",
+      cmdDialectSungaiLiuk: "Dialek: Sungai Liuk",
+      cmdDialectSungaiPenuh: "Dialek: Sungai Penuh",
       cmdTheme: "Ganti tema (terang/gelap)",
       cmdLanguage: "Ganti bahasa (English/Indonesia)",
       cmdShortcuts: "Pintasan papan ketik",
@@ -1815,7 +1821,7 @@
       var variants = el("div", "ex-variants");
       variants.setAttribute("role", "group");
       variants.setAttribute("aria-label", tr().exVariantsAria + " — " + titleOfExample(example));
-      ["siulak", "koto-payang", "rawang"].forEach(function (code) {
+      Object.keys(variantsMap).forEach(function (code) {
         if (!variantsMap[code]) return;
         var btn = el("button", "ex-variant", dialectName(code));
         btn.type = "button";
@@ -4005,7 +4011,10 @@
       auto: t.cmdDialectAuto,
       siulak: t.cmdDialectSiulak,
       "koto-payang": t.cmdDialectKotoPayang,
-      rawang: t.cmdDialectRawang
+      rawang: t.cmdDialectRawang,
+      semurup: t.cmdDialectSemurup,
+      "sungai-liuk": t.cmdDialectSungaiLiuk,
+      "sungai-penuh": t.cmdDialectSungaiPenuh
     };
     var nextDialect = WS.DIALECTS[(WS.DIALECTS.indexOf(state.dialect) + 1) % WS.DIALECTS.length] || "auto";
     add("dialect-next", t.cmdGroupSettings, format(t.cmdDialectNext, { name: dialectName(nextDialect) }), function () { setDialect(nextDialect); });

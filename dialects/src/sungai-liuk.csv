@@ -1,138 +1,138 @@
 id,tier,namespace,en,id_gloss,answer,notes,status
-kw.and,1,kw,and,dan,dengu,"worksheet row 17; first speaker pass, not reviewed",draft
-kw.begin,1,kw,begin block,mulai blok kode,,worksheet row 14 gives Indonesian ('Awal blok kode'); no Kerinci word,todo
-kw.break,1,kw,break,hentikan,sudeah,"worksheet row 7; chose sudeah, alternative 'selesai'; first speaker pass, not reviewed",draft
-kw.catch,1,kw,catch,tangkap,kecuali,"worksheet row 31; except maps to catch; first speaker pass, not reviewed",draft
-kw.const,1,kw,constant,konstanta,jeloehkan_konstan,"worksheet row 13; declaration phrase joined with _; first speaker pass, not reviewed",draft
-kw.continue,1,kw,continue,lanjutkan,lanjut,"worksheet row 8; first speaker pass, not reviewed",draft
-kw.else,1,kw,else,selain itu,laing,"worksheet row 3; first speaker pass, not reviewed",draft
-kw.end,1,kw,end block,akhiri blok kode,,worksheet row 15 gives Indonesian ('Akhir blok kode'); no Kerinci word,todo
-kw.false,1,kw,false,salah,saloah,"worksheet row 20; first speaker pass, not reviewed",draft
-kw.for,1,kw,for,untuk,untuk,"worksheet row 4; first speaker pass, not reviewed",draft
-kw.func,1,kw,function,fungsi,jeloeh,"worksheet row 10; parenthetical dropped; first speaker pass, not reviewed",draft
-kw.if,1,kw,if,jika,kalu,"worksheet row 1; first speaker pass, not reviewed",draft
-kw.import,1,kw,import,impor,ambaik,"worksheet row 33; both alternatives identical; first speaker pass, not reviewed",draft
-kw.in,1,kw,in,dalam,dalong,"worksheet row 6; first speaker pass, not reviewed",draft
-kw.input,1,kw,input,tanya,masukan,"worksheet row 29; first speaker pass, not reviewed",draft
-kw.not,1,kw,not,tidak,ideak,"worksheet row 16; chose ideak, alternative 'nti'; first speaker pass, not reviewed",draft
-kw.null,1,kw,null,kosong,kusaw,"worksheet row 21; first speaker pass, not reviewed",draft
-kw.or,1,kw,or,atau,atu,"worksheet row 18; first speaker pass, not reviewed",draft
-kw.print,1,kw,print,cetak,cetak,"worksheet row 28; first speaker pass, not reviewed",draft
-kw.raise,1,kw,raise,angkat,muncul,"worksheet row 32; first speaker pass, not reviewed",draft
-kw.return,1,kw,return,kembalikan,baloik,"worksheet row 9; first speaker pass, not reviewed",draft
-kw.switch,1,kw,switch,pilih,pilih,"worksheet row 11; match maps to switch; first speaker pass, not reviewed",draft
-kw.true,1,kw,true,benar,betew,"worksheet row 19; first speaker pass, not reviewed",draft
-kw.try,1,kw,try,coba,cubeo,"worksheet row 30; first speaker pass, not reviewed",draft
-kw.var,1,kw,variable,variabel,jeloehkan_variable,"worksheet row 12; declaration phrase joined with _; spelling preserved; first speaker pass, not reviewed",draft
-kw.while,1,kw,while,selama,selamu,"worksheet row 5; first speaker pass, not reviewed",draft
-op.eq,1,op,equal,sama dengan,samu_dengu,"worksheet row 22; first speaker pass, not reviewed",draft
-op.ge,1,op,greater or equal,lebih dari atau sama dengan,lebih_gedea_atau_samu_dengu,"worksheet row 27; first speaker pass, not reviewed",draft
-op.gt,1,op,greater than,lebih dari,lebih_gedea_daripadu,"worksheet row 25; first speaker pass, not reviewed",draft
-op.le,1,op,less or equal,kurang dari atau sama dengan,lebih_nik_atau_samu_dengu,"worksheet row 26; first speaker pass, not reviewed",draft
-op.lt,1,op,less than,kurang dari,lebih_nik_daripadu,"worksheet row 24; first speaker pass, not reviewed",draft
-op.ne,1,op,not equal,tidak sama dengan,ideak_samu_dengu,"worksheet row 23; first speaker pass, not reviewed",draft
-fn.add,2,fn,add,tambah,tambah,"worksheet row 43; + operator; first speaker pass, not reviewed",draft
-fn.append,2,fn,append,nambahkah,tambuh,"worksheet row 54; first speaker pass, not reviewed",draft
-fn.close,2,fn,close,tutup,tutamp,"worksheet row 62; first speaker pass, not reviewed",draft
-fn.contains,2,fn,contains,isi,isi,"worksheet row 57; first speaker pass, not reviewed",draft
-fn.delete,2,fn,delete,hapus,ngapus_berkas,"worksheet row 63; joined with _; first speaker pass, not reviewed",draft
-fn.div,2,fn,divide,bagi,bagi,"worksheet row 46; / operator; first speaker pass, not reviewed",draft
-fn.float,2,fn,decimal,pecahan,desimal,"worksheet row 52; first speaker pass, not reviewed",draft
-fn.int,2,fn,whole number,bilangan,bilangan_buloik,"worksheet row 51; first speaker pass, not reviewed",draft
-fn.join,2,fn,join,disatu,disatu,"worksheet row 56; first speaker pass, not reviewed",draft
-fn.length,2,fn,length,panjang,panjong,"worksheet row 47; first speaker pass, not reviewed",draft
-fn.list,2,fn,list,daftar,,"worksheet row 38 is the list type, not list()",todo
-fn.map,2,fn,map,peta,,worksheet row 144 is '-'; no map() answer,todo
-fn.mul,2,fn,multiply,kali,kali,"worksheet row 45; * operator; first speaker pass, not reviewed",draft
-fn.open,2,fn,open,bukak,bukeak,"worksheet row 59; first speaker pass, not reviewed",draft
-fn.range,2,fn,range,jarak,jarak,"worksheet row 48; first speaker pass, not reviewed",draft
-fn.read,2,fn,read,baco,bacew,"worksheet row 60; first speaker pass, not reviewed",draft
-fn.reverse,2,fn,reverse,pulang,tebaloik,"worksheet row 50; first speaker pass, not reviewed",draft
-fn.sort,2,fn,sort,milih,tesusun,"worksheet row 49; first speaker pass, not reviewed",draft
-fn.split,2,fn,split,pisah,pisah,"worksheet row 55; first speaker pass, not reviewed",draft
-fn.sub,2,fn,subtract,kurang,kuhang,"worksheet row 44; - operator; first speaker pass, not reviewed",draft
-fn.text,2,fn,text,kato,katu,"worksheet row 53; first speaker pass, not reviewed",draft
-fn.type,2,fn,type,mecem,tipe,"worksheet row 40; first speaker pass, not reviewed",draft
-fn.wait,2,fn,wait,nantik,nantaik,"worksheet row 58; first speaker pass, not reviewed",draft
-fn.write,2,fn,write,tulis,tulas,"worksheet row 61; first speaker pass, not reviewed",draft
-mode.append,2,mode,append,tambah,tambuh,"worksheet row 66; first speaker pass, not reviewed",draft
-mode.read,2,mode,read,baca,baceo,"worksheet row 64; first speaker pass, not reviewed",draft
-mode.write,2,mode,write,tulis,tulas,"worksheet row 65; first speaker pass, not reviewed",draft
-msg.call.arity,2,msg,"The function needs {arity} arguments, got {count}","Fungsi butuh {arity} argumen, diberi {count}","Fungsi butuh {arity} argument, dibagoih {count}","worksheet row 81; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.call.builtin_arity,2,msg,"Function {fn} needs {arity} arguments, got {count}","Fungsi {fn} butuh {arity} argumen, diberi {count}",,no matching worksheet row,todo
-msg.call.depth,2,msg,Function calls are too deep (more than {max}). Is a function calling itself without stopping?,Panggilan fungsi terlalu dalam (lebih dari {max}). Mungkin fungsi memanggil dirinya tanpa henti?,Panggilan fungsi terlalu dalong (leboih dari {max}),"worksheet row 83; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.call.depth_short,2,msg,Function calls are too deep,Panggilan fungsi terlalu dalam,,no matching worksheet row,todo
-msg.call.not_function,2,msg,What is being called is not a function,Yang dipanggil bukan fungsi,Yang dipanggai ideak fungsi,"worksheet row 82; first speaker pass, not reviewed",draft
-msg.dialect.header,2,msg,Line {line}: invalid dialect header: {text},Baris {line}: header dialek tidak valid: {text},,no matching worksheet row,todo
-msg.dialect.invalid,2,msg,Dialect {code} is not valid: {detail},Dialek {code} tidak valid: {detail},,no matching worksheet row,todo
-msg.dialect.unknown,2,msg,Unknown dialect: {code},Dialek tidak dikenal: {code},,no matching worksheet row,todo
-msg.file.closed,2,msg,File already closed: {path},Berkas sudah ditutup: {path},Berkas lah tetutap: {path},"worksheet row 85; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.file.handle_required,2,msg,'{fn}' needs a file opened with {open_fn},'{fn}' butuh berkas yang dibuka dengan {open_fn},,no matching worksheet row,todo
-msg.file.io,2,msg,File error {path}: {reason},Kesalahan berkas {path}: {reason},,no matching worksheet row,todo
-msg.file.is_dir,2,msg,"This is a folder, not a file: {path}","Ini folder, bukan berkas: {path}",,no matching worksheet row,todo
-msg.file.mode_invalid,2,msg,"Mode must be ""{read}"", ""{write}"", or ""{append}"", not {value}","Mode harus ""{read}"", ""{write}"", atau ""{append}"", bukan {value}",,no matching worksheet row,todo
-msg.file.not_found,2,msg,File not found: {path},Berkas tidak ditemukan: {path},Berkas sidik basobok: {path},"worksheet row 84; placeholders neutralized; colon added; first speaker pass, not reviewed",draft
-msg.file.not_utf8,2,msg,File is not UTF-8 text: {path},Berkas bukan teks UTF-8: {path},,no matching worksheet row,todo
-msg.file.path_type,2,msg,'{fn}' needs a file name as text,'{fn}' butuh nama berkas berupa teks,,no matching worksheet row,todo
-msg.file.permission,2,msg,No permission for file: {path},Tidak punya izin untuk berkas: {path},,no matching worksheet row,todo
-msg.file.wrong_mode,2,msg,"This file is open for '{mode}', so it cannot be used by '{fn}'","Berkas ini dibuka untuk '{mode}', tidak bisa dipakai oleh '{fn}'","Berkas inih dibukeak untuk '{mode}', idak bisa dipakae dengu '{fn}'","worksheet row 86; placeholders neutralized; curly quotes normalized; first speaker pass, not reviewed",draft
-msg.fn.contains_kind,2,msg,"'{fn}' is only for lists, maps, and text","'{fn}' hanya untuk daftar, peta, dan teks",,no matching worksheet row,todo
-msg.fn.contains_type,2,msg,"To search in text, what you search for must also be text","Untuk mencari dalam teks, yang dicari juga harus teks",,no matching worksheet row,todo
-msg.fn.join_arity,2,msg,"Function {fn} needs 1 or 2 arguments, got {count}","Fungsi {fn} butuh 1 atau 2 argumen, diberi {count}",,no matching worksheet row,todo
-msg.fn.length_kind,2,msg,"'{fn}' is only for lists, maps, and text","'{fn}' hanya untuk daftar, peta, dan teks",,no matching worksheet row,todo
-msg.fn.list_only,2,msg,'{fn}' is only for lists,'{fn}' hanya untuk daftar,,no matching worksheet row,todo
-msg.fn.open_arity,2,msg,"Function {fn} needs 1 or 2 arguments, got {count}","Fungsi {fn} butuh 1 atau 2 argumen, diberi {count}",,no matching worksheet row,todo
-msg.fn.range_args,2,msg,The arguments of {fn} must be whole numbers,Argumen {fn} harus bilangan bulat,,no matching worksheet row,todo
-msg.fn.range_arity,2,msg,"Function {fn} needs 1 to 3 arguments, got {count}","Fungsi {fn} butuh 1 sampai 3 argumen, diberi {count}",,no matching worksheet row,todo
-msg.fn.range_step,2,msg,The step of {fn} cannot be 0,Langkah {fn} tidak boleh 0,,no matching worksheet row,todo
-msg.fn.range_too_big,2,msg,Range is too large (maximum {max}),Jarak terlalu besar (maksimal {max}),,no matching worksheet row,todo
-msg.fn.reverse_kind,2,msg,'{fn}' is only for lists and text,'{fn}' hanya untuk daftar dan teks,,no matching worksheet row,todo
-msg.fn.sort_type,2,msg,"The list contains values that cannot be compared, so it cannot be sorted","Daftar berisi nilai yang tidak bisa dibandingkan, jadi tidak bisa diurutkan",,no matching worksheet row,todo
-msg.fn.split_arity,2,msg,"Function {fn} needs 1 or 2 arguments, got {count}","Fungsi {fn} butuh 1 atau 2 argumen, diberi {count}",,no matching worksheet row,todo
-msg.fn.split_kind,2,msg,'{fn}' is only for text,'{fn}' hanya untuk teks,,no matching worksheet row,todo
-msg.fn.wait_number,2,msg,'{fn}' needs a number of seconds,'{fn}' butuh bilangan detik,,no matching worksheet row,todo
-msg.fn.wait_range,2,msg,The wait time of {fn} must be between 0 and {max} seconds,Waktu {fn} harus antara 0 dan {max} detik,,no matching worksheet row,todo
-msg.func.return_outside,2,msg,Line {line}: '{word}' is only allowed inside a function,Baris {line}: '{word}' hanya boleh di dalam fungsi,Baris {line}: '{word}' hanyu buloih di dalong fungsi,"worksheet row 90; line prefix from row 68; placeholders neutralized; curly quotes normalized; trailing placeholder note dropped; first speaker pass, not reviewed",draft
-msg.import.circular,2,msg,Circular import: {name},Impor melingkar: {name},Impor melingkar: {name},"worksheet row 93; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.import.in_module,2,msg,In '{name}': {message},Dalam '{name}': {message},Dalong modul '{name}': {message},"worksheet row 69; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.import.not_found,2,msg,File not found: {name},Berkas tidak ditemukan: {name},,no matching worksheet row,todo
-msg.import.not_text,2,msg,'{kw}' needs a file name as text,'{kw}' butuh nama berkas berupa teks,,no matching worksheet row,todo
-msg.loop.break_outside,2,msg,Line {line}: '{word}' is only allowed inside a loop,Baris {line}: '{word}' hanya boleh di dalam perulangan,Baris {line}: '{word}' Hanyu buloih di diulang,"worksheet row 91; line prefix from row 68; placeholders neutralized; curly quotes normalized; first speaker pass, not reviewed",draft
-msg.loop.not_iterable,2,msg,This value cannot be repeated with '{for_word}',Nilai ini tidak bisa diulang dengan '{for_word}',,no matching worksheet row,todo
-msg.loop.use_range,2,msg,"To repeat several times, use {range_fn}(n): {for_word} i {in_word} {range_fn}(5)","Untuk mengulang beberapa kali, pakai {range_fn}(n): {for_word} i {in_word} {range_fn}(5)",,no matching worksheet row,todo
-msg.name.already_const,2,msg,'{name}' is already declared as a constant,'{name}' sudah dideklarasikan sebagai konstanta,,no matching worksheet row,todo
-msg.name.constant,2,msg,'{name}' is a constant ('{const_word}') and cannot be changed,'{name}' adalah konstanta ('{const_word}') dan tidak bisa diubah,"'{name}' adalah konstanta ('{const_word}'), dan tidak pandai diubah","worksheet row 72; const_word added; placeholders neutralized; curly quotes normalized; confirm; first speaker pass, not reviewed",draft
-msg.name.undeclared,2,msg,Name not declared: {name} (use '{var_word}' first),Nama belum dideklarasikan: {name} (pakai '{var_word}' dulu),Namu lau dijeloahkan: {name} (paki '{var_word}' duleo),"worksheet row 71; placeholders neutralized; curly quotes normalized; first speaker pass, not reviewed",draft
-msg.name.undefined,2,msg,Name not defined: {name},Nama belum didefinisikan: {name},Namu lau dijeloahkan: {name},"worksheet row 70; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.runtime.too_deep,2,msg,Too deep,Terlalu dalam,,no matching worksheet row,todo
-msg.runtime.unknown_expr,2,msg,Unknown expression: {op},Ekspresi tidak dikenal: {op},,no matching worksheet row,todo
-msg.syntax.assign_target,2,msg,Line {line}: the left side of '=' must be a name or a list element,Baris {line}: sisi kiri '=' harus nama atau elemen daftar,,no matching worksheet row,todo
-msg.syntax.bad_char,2,msg,Line {line}: unknown character {text},Baris {line}: karakter tidak dikenal {text},Baris {line}: Sidik tau karakter inih {text},"worksheet row 87; line prefix from row 68; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.syntax.escape,2,msg,Line {line}: unknown escape sequence: \{c},Baris {line}: urutan escape tidak dikenal: \{c},Baris {line}: Urutan escape sidik dikenal: \{c},"worksheet row 94; line prefix from row 68; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.syntax.expected,2,msg,"Line {line}: expected {what}, found {text}","Baris {line}: diharapkan {what}, ditemukan {text}","Baris {line}: Diharapkan {what}, basuaw {text}","worksheet row 89; line prefix from row 68; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.syntax.expected_after_name,2,msg,"Line {line}: expected '{word}' after the name, found {text}","Baris {line}: diharapkan '{word}' setelah nama, ditemukan {text}",,no matching worksheet row,todo
-msg.syntax.reserved,2,msg,Line {line}: '{text}' is a reserved word for a future feature,Baris {line}: '{text}' adalah kata cadangan untuk fitur berikutnya,,no matching worksheet row,todo
-msg.syntax.try_requires_catch,2,msg,Line {line}: block '{try_word}' must be followed by '{catch_word}' and a handler block,Baris {line}: blok '{try_word}' harus diikuti '{catch_word}' dan blok penanganan,Baris {line}: Blok '{try_word}' harus ngikum '{catch_word}' dengu blok penanganan,"worksheet row 92; line prefix from row 68; placeholders neutralized; curly quotes normalized; first speaker pass, not reviewed",draft
-msg.syntax.unexpected,2,msg,Line {line}: unexpected {text},Baris {line}: tidak terduga {text},Baris {line}: Ideak diduga {text},"worksheet row 88; line prefix from row 68; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.value.convert,2,msg,Cannot convert {value} to {target},Tidak bisa mengubah {value} menjadi {target},Ideak bisa ngubah {value} jadi {target},"worksheet row 75; target generalized; placeholders neutralized; confirm; first speaker pass, not reviewed",draft
-msg.value.div_zero,2,msg,Division by zero,Pembagian dengan nol,Pembagian dengu nol,"worksheet row 73; first speaker pass, not reviewed",draft
-msg.value.index_kind,2,msg,"Only lists, maps, and text can be indexed","Hanya daftar, peta, dan teks yang bisa diindeks",,no matching worksheet row,todo
-msg.value.index_range,2,msg,Index out of range: {index} (length {length}),Indeks di luar jangkauan: {index} (panjang {length}),Indeks di luoa jangku: {index} (panjoa {length}),"worksheet row 76; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.value.index_type,2,msg,The index must be a whole number,Indeks harus bilangan bulat,Indeks harus bilangan bulat,"worksheet row 77; first speaker pass, not reviewed",draft
-msg.value.key_missing,2,msg,Key not found: {key},Kunci tidak ditemukan: {key},Sidik basuaw kuncai: {key},"worksheet row 78; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.value.key_type,2,msg,Map keys must be text or whole numbers,Kunci peta harus teks atau bilangan bulat,Kuncai peta harus huruf atau bilangan bulat,"worksheet row 79; first speaker pass, not reviewed",draft
-msg.value.map_pair,2,msg,"Each map pair must be a list [key, value]","Setiap pasangan peta harus berupa daftar [kunci, nilai]",,no matching worksheet row,todo
-msg.value.neg_type,2,msg,"The minus sign is only for numbers, not {value}","Tanda minus hanya untuk bilangan, bukan {value}",,no matching worksheet row,todo
-msg.value.operator,2,msg,Operator {op} cannot be used on {left} and {right},Operator {op} tidak bisa dipakai pada {left} dan {right},Operator '{op}' ideak bisa dipaki dengu {left} dengu {right},"worksheet row 74; placeholders neutralized; first speaker pass, not reviewed",draft
-msg.value.separator,2,msg,The separator must be text,Pemisah harus berupa teks,,no matching worksheet row,todo
-msg.value.text_immutable,2,msg,Text cannot be changed character by character,Teks tidak bisa diubah per huruf,Katu ideak pandai diubah per huruf,"worksheet row 80; first speaker pass, not reviewed",draft
-type.bool,2,type,boolean,boolean,,worksheet row 37 is an open question (speaker wrote 'Boolean'); no Kerinci word chosen yet,todo
-type.file,2,type,file,berkas,berkas,"worksheet row 42; first speaker pass, not reviewed",draft
-type.float,2,type,float,pecahan,bilangan_desimal,"worksheet row 35; first speaker pass, not reviewed",draft
-type.func,2,type,function,fungsi,gunuk,"worksheet row 41; first speaker pass, not reviewed",draft
-type.int,2,type,int,bilangan,bilangan_buloik,"worksheet row 34; first speaker pass, not reviewed",draft
-type.list,2,type,list,daftar,daftar,"worksheet row 38; first speaker pass, not reviewed",draft
-type.map,2,type,map,peta,kamus,"worksheet row 39; dict maps to map; first speaker pass, not reviewed",draft
-type.null,2,type,null,kosong,kusaw,"no worksheet row; inferred from kw.null (row 21); confirm; first speaker pass, not reviewed",draft
-type.str,2,type,text,kato,katu,"worksheet row 36; chose katu, alternative 'huruf'; first speaker pass, not reviewed",draft
-reserved.error,3,reserved,error,kelihu,,no dedicated worksheet row; row 210 is '-'; tier 3,todo
+kw.and,1,kw,and,dan,dengu,worksheet row 17; speaker-filled worksheet,reviewed
+kw.begin,1,kw,begin block,mulai blok kode,awal_blok_kode,worksheet row 14; speaker wrote 'Awal blok kode'; joined with _; accepted speaker answer; speaker-filled worksheet,reviewed
+kw.break,1,kw,break,hentikan,sudeah,"worksheet row 7; chose sudeah, alternative 'selesai'; speaker-filled worksheet",reviewed
+kw.catch,1,kw,catch,tangkap,kecuali,worksheet row 31; except maps to catch; speaker-filled worksheet,reviewed
+kw.const,1,kw,constant,konstanta,jeloehkan_konstan,worksheet row 13; declaration phrase joined with _; speaker-filled worksheet,reviewed
+kw.continue,1,kw,continue,lanjutkan,lanjut,worksheet row 8; speaker-filled worksheet,reviewed
+kw.else,1,kw,else,selain itu,laing,worksheet row 3; speaker-filled worksheet,reviewed
+kw.end,1,kw,end block,akhiri blok kode,akhir_blok_kode,worksheet row 15; speaker wrote 'Akhir blok kode'; joined with _; accepted speaker answer; speaker-filled worksheet,reviewed
+kw.false,1,kw,false,salah,saloah,worksheet row 20; speaker-filled worksheet,reviewed
+kw.for,1,kw,for,untuk,untuk,worksheet row 4; speaker-filled worksheet,reviewed
+kw.func,1,kw,function,fungsi,jeloeh,worksheet row 10; parenthetical dropped; speaker-filled worksheet,reviewed
+kw.if,1,kw,if,jika,kalu,worksheet row 1; speaker-filled worksheet,reviewed
+kw.import,1,kw,import,impor,ambaik,worksheet row 33; both alternatives identical; speaker-filled worksheet,reviewed
+kw.in,1,kw,in,dalam,dalong,worksheet row 6; speaker-filled worksheet,reviewed
+kw.input,1,kw,input,tanya,masukan,worksheet row 29; speaker-filled worksheet,reviewed
+kw.not,1,kw,not,tidak,ideak,"worksheet row 16; chose ideak, alternative 'nti'; speaker-filled worksheet",reviewed
+kw.null,1,kw,null,kosong,kusaw,worksheet row 21; speaker-filled worksheet,reviewed
+kw.or,1,kw,or,atau,atu,worksheet row 18; speaker-filled worksheet,reviewed
+kw.print,1,kw,print,cetak,cetak,worksheet row 28; speaker-filled worksheet,reviewed
+kw.raise,1,kw,raise,angkat,muncul,worksheet row 32; speaker-filled worksheet,reviewed
+kw.return,1,kw,return,kembalikan,baloik,worksheet row 9; speaker-filled worksheet,reviewed
+kw.switch,1,kw,switch,pilih,pilih,worksheet row 11; match maps to switch; speaker-filled worksheet,reviewed
+kw.true,1,kw,true,benar,betew,worksheet row 19; speaker-filled worksheet,reviewed
+kw.try,1,kw,try,coba,cubeo,worksheet row 30; speaker-filled worksheet,reviewed
+kw.var,1,kw,variable,variabel,jeloehkan_variable,worksheet row 12; declaration phrase joined with _; spelling preserved; speaker-filled worksheet,reviewed
+kw.while,1,kw,while,selama,selamu,worksheet row 5; speaker-filled worksheet,reviewed
+op.eq,1,op,equal,sama dengan,samu_dengu,worksheet row 22; speaker-filled worksheet,reviewed
+op.ge,1,op,greater or equal,lebih dari atau sama dengan,lebih_gedea_atau_samu_dengu,worksheet row 27; speaker-filled worksheet,reviewed
+op.gt,1,op,greater than,lebih dari,lebih_gedea_daripadu,worksheet row 25; speaker-filled worksheet,reviewed
+op.le,1,op,less or equal,kurang dari atau sama dengan,lebih_nik_atau_samu_dengu,worksheet row 26; speaker-filled worksheet,reviewed
+op.lt,1,op,less than,kurang dari,lebih_nik_daripadu,worksheet row 24; speaker-filled worksheet,reviewed
+op.ne,1,op,not equal,tidak sama dengan,ideak_samu_dengu,worksheet row 23; speaker-filled worksheet,reviewed
+fn.add,2,fn,add,tambah,tambah,worksheet row 43; + operator; speaker-filled worksheet,reviewed
+fn.append,2,fn,append,nambahkah,tambuh,worksheet row 54; speaker-filled worksheet,reviewed
+fn.close,2,fn,close,tutup,tutamp,worksheet row 62; speaker-filled worksheet,reviewed
+fn.contains,2,fn,contains,isi,isi,worksheet row 57; speaker-filled worksheet,reviewed
+fn.delete,2,fn,delete,hapus,ngapus_berkas,worksheet row 63; joined with _; speaker-filled worksheet,reviewed
+fn.div,2,fn,divide,bagi,bagi,worksheet row 46; / operator; speaker-filled worksheet,reviewed
+fn.float,2,fn,decimal,pecahan,desimal,worksheet row 52; speaker-filled worksheet,reviewed
+fn.int,2,fn,whole number,bilangan,bilangan_buloik,worksheet row 51; speaker-filled worksheet,reviewed
+fn.join,2,fn,join,disatu,disatu,worksheet row 56; speaker-filled worksheet,reviewed
+fn.length,2,fn,length,panjang,panjong,worksheet row 47; speaker-filled worksheet,reviewed
+fn.list,2,fn,list,daftar,daftar,worksheet row 38; list type reused as list(); speaker word; speaker-filled worksheet,reviewed
+fn.map,2,fn,map,peta,peta,worksheet row 144 blank; reused speaker's row 79 message word 'peta'; not direct row answer; speaker-filled worksheet,reviewed
+fn.mul,2,fn,multiply,kali,kali,worksheet row 45; * operator; speaker-filled worksheet,reviewed
+fn.open,2,fn,open,bukak,bukeak,worksheet row 59; speaker-filled worksheet,reviewed
+fn.range,2,fn,range,jarak,jarak,worksheet row 48; speaker-filled worksheet,reviewed
+fn.read,2,fn,read,baco,bacew,worksheet row 60; speaker-filled worksheet,reviewed
+fn.reverse,2,fn,reverse,pulang,tebaloik,worksheet row 50; speaker-filled worksheet,reviewed
+fn.sort,2,fn,sort,milih,tesusun,worksheet row 49; speaker-filled worksheet,reviewed
+fn.split,2,fn,split,pisah,pisah,worksheet row 55; speaker-filled worksheet,reviewed
+fn.sub,2,fn,subtract,kurang,kuhang,worksheet row 44; - operator; speaker-filled worksheet,reviewed
+fn.text,2,fn,text,kato,katu,worksheet row 53; speaker-filled worksheet,reviewed
+fn.type,2,fn,type,mecem,tipe,worksheet row 40; speaker-filled worksheet,reviewed
+fn.wait,2,fn,wait,nantik,nantaik,worksheet row 58; speaker-filled worksheet,reviewed
+fn.write,2,fn,write,tulis,tulas,worksheet row 61; speaker-filled worksheet,reviewed
+mode.append,2,mode,append,tambah,tambuh,worksheet row 66; speaker-filled worksheet,reviewed
+mode.read,2,mode,read,baca,baceo,worksheet row 64; speaker-filled worksheet,reviewed
+mode.write,2,mode,write,tulis,tulas,worksheet row 65; speaker-filled worksheet,reviewed
+msg.call.arity,2,msg,"The function needs {arity} arguments, got {count}","Fungsi butuh {arity} argumen, diberi {count}","Fungsi butuh {arity} argument, dibagoih {count}",worksheet row 81; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.call.builtin_arity,2,msg,"Function {fn} needs {arity} arguments, got {count}","Fungsi {fn} butuh {arity} argumen, diberi {count}","Fungsi {fn} butuh {arity} argumen, dibagoih {count}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.call.depth,2,msg,Function calls are too deep (more than {max}). Is a function calling itself without stopping?,Panggilan fungsi terlalu dalam (lebih dari {max}). Mungkin fungsi memanggil dirinya tanpa henti?,Panggilan fungsi terlalu dalong (leboih dari {max}),worksheet row 83; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.call.depth_short,2,msg,Function calls are too deep,Panggilan fungsi terlalu dalam,Panggilan fungsi terlalu dalong,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.call.not_function,2,msg,What is being called is not a function,Yang dipanggil bukan fungsi,Yang dipanggai ideak fungsi,worksheet row 82; speaker-filled worksheet,reviewed
+msg.dialect.header,2,msg,Line {line}: invalid dialect header: {text},Baris {line}: header dialek tidak valid: {text},Baris {line}: header dialek ideak valid: {text},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.dialect.invalid,2,msg,Dialect {code} is not valid: {detail},Dialek {code} tidak valid: {detail},Dialek {code} ideak valid: {detail},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.dialect.unknown,2,msg,Unknown dialect: {code},Dialek tidak dikenal: {code},Dialek sidik dikenal: {code},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.closed,2,msg,File already closed: {path},Berkas sudah ditutup: {path},Berkas lah tetutap: {path},worksheet row 85; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.file.handle_required,2,msg,'{fn}' needs a file opened with {open_fn},'{fn}' butuh berkas yang dibuka dengan {open_fn},'{fn}' butuh berkas yang dibukeak dengu {open_fn},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.io,2,msg,File error {path}: {reason},Kesalahan berkas {path}: {reason},Eror berkas {path}: {reason},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.is_dir,2,msg,"This is a folder, not a file: {path}","Ini folder, bukan berkas: {path}","Inih folder, ideak berkas: {path}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.mode_invalid,2,msg,"Mode must be ""{read}"", ""{write}"", or ""{append}"", not {value}","Mode harus ""{read}"", ""{write}"", atau ""{append}"", bukan {value}","Mode harus ""{read}"", ""{write}"", atau ""{append}"", ideak {value}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.not_found,2,msg,File not found: {path},Berkas tidak ditemukan: {path},Berkas sidik basobok: {path},worksheet row 84; placeholders neutralized; colon added; speaker-filled worksheet,reviewed
+msg.file.not_utf8,2,msg,File is not UTF-8 text: {path},Berkas bukan teks UTF-8: {path},Berkas inih ideak katu UTF-8: {path},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.path_type,2,msg,'{fn}' needs a file name as text,'{fn}' butuh nama berkas berupa teks,'{fn}' butuh namu berkas jadi katu,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.permission,2,msg,No permission for file: {path},Tidak punya izin untuk berkas: {path},Sidik ado izin untuk berkas: {path},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.file.wrong_mode,2,msg,"This file is open for '{mode}', so it cannot be used by '{fn}'","Berkas ini dibuka untuk '{mode}', tidak bisa dipakai oleh '{fn}'","Berkas inih dibukeak untuk '{mode}', idak bisa dipakae dengu '{fn}'",worksheet row 86; placeholders neutralized; curly quotes normalized; speaker-filled worksheet,reviewed
+msg.fn.contains_kind,2,msg,"'{fn}' is only for lists, maps, and text","'{fn}' hanya untuk daftar, peta, dan teks","'{fn}' hanyu untuk daftar, peta, dengu katu",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.contains_type,2,msg,"To search in text, what you search for must also be text","Untuk mencari dalam teks, yang dicari juga harus teks","Untuk dalik di dalong katu, yang dicari harus katu",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.join_arity,2,msg,"Function {fn} needs 1 or 2 arguments, got {count}","Fungsi {fn} butuh 1 atau 2 argumen, diberi {count}","Fungsi {fn} butuh 1 atau 2 argumen, dibagoih {count}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.length_kind,2,msg,"'{fn}' is only for lists, maps, and text","'{fn}' hanya untuk daftar, peta, dan teks","'{fn}' hanyu untuk daftar, peta, dengu katu",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.list_only,2,msg,'{fn}' is only for lists,'{fn}' hanya untuk daftar,'{fn}' hanyu untuk daftar,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.open_arity,2,msg,"Function {fn} needs 1 or 2 arguments, got {count}","Fungsi {fn} butuh 1 atau 2 argumen, diberi {count}","Fungsi {fn} butuh 1 atau 2 argumen, dibagoih {count}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.range_args,2,msg,The arguments of {fn} must be whole numbers,Argumen {fn} harus bilangan bulat,Argumen {fn} harus bilangan bulat,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.range_arity,2,msg,"Function {fn} needs 1 to 3 arguments, got {count}","Fungsi {fn} butuh 1 sampai 3 argumen, diberi {count}","Fungsi {fn} butuh 1, 2, atau 3 argumen, dibagoih {count}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.range_step,2,msg,The step of {fn} cannot be 0,Langkah {fn} tidak boleh 0,Langkah {fn} ideak buloih 0,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.range_too_big,2,msg,Range is too large (maximum {max}),Jarak terlalu besar (maksimal {max}),Jarak terlalu gedea (maksimum {max}),composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.reverse_kind,2,msg,'{fn}' is only for lists and text,'{fn}' hanya untuk daftar dan teks,'{fn}' hanyu untuk daftar dengu katu,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.sort_type,2,msg,"The list contains values that cannot be compared, so it cannot be sorted","Daftar berisi nilai yang tidak bisa dibandingkan, jadi tidak bisa diurutkan","Daftar inih adeo nilai yang ideak bisa dibandingkan, jadi ideak bisa tesusun",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.split_arity,2,msg,"Function {fn} needs 1 or 2 arguments, got {count}","Fungsi {fn} butuh 1 atau 2 argumen, diberi {count}","Fungsi {fn} butuh 1 atau 2 argumen, dibagoih {count}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.split_kind,2,msg,'{fn}' is only for text,'{fn}' hanya untuk teks,'{fn}' hanyu untuk katu,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.wait_number,2,msg,'{fn}' needs a number of seconds,'{fn}' butuh bilangan detik,'{fn}' butuh bilangan detik,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.fn.wait_range,2,msg,The wait time of {fn} must be between 0 and {max} seconds,Waktu {fn} harus antara 0 dan {max} detik,Waktu nantaik {fn} harus antara 0 dengu {max} detik,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.func.return_outside,2,msg,Line {line}: '{word}' is only allowed inside a function,Baris {line}: '{word}' hanya boleh di dalam fungsi,Baris {line}: '{word}' hanyu buloih di dalong fungsi,worksheet row 90; line prefix from row 68; placeholders neutralized; curly quotes normalized; trailing placeholder note dropped; speaker-filled worksheet,reviewed
+msg.import.circular,2,msg,Circular import: {name},Impor melingkar: {name},Impor melingkar: {name},worksheet row 93; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.import.in_module,2,msg,In '{name}': {message},Dalam '{name}': {message},Dalong modul '{name}': {message},worksheet row 69; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.import.not_found,2,msg,File not found: {name},Berkas tidak ditemukan: {name},Berkas sidik basobok: {name},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.import.not_text,2,msg,'{kw}' needs a file name as text,'{kw}' butuh nama berkas berupa teks,'{kw}' butuh namu berkas jadi katu,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.loop.break_outside,2,msg,Line {line}: '{word}' is only allowed inside a loop,Baris {line}: '{word}' hanya boleh di dalam perulangan,Baris {line}: '{word}' Hanyu buloih di diulang,worksheet row 91; line prefix from row 68; placeholders neutralized; curly quotes normalized; speaker-filled worksheet,reviewed
+msg.loop.not_iterable,2,msg,This value cannot be repeated with '{for_word}',Nilai ini tidak bisa diulang dengan '{for_word}',Nilai inih ideak bisa diulang dengu '{for_word}',composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.loop.use_range,2,msg,"To repeat several times, use {range_fn}(n): {for_word} i {in_word} {range_fn}(5)","Untuk mengulang beberapa kali, pakai {range_fn}(n): {for_word} i {in_word} {range_fn}(5)","Untuk ngulang beberapa kali, paki {range_fn}(n): {for_word} i {in_word} {range_fn}(5)",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.name.already_const,2,msg,'{name}' is already declared as a constant,'{name}' sudah dideklarasikan sebagai konstanta,'{name}' lah dijeloahkan jadi konstanta,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.name.constant,2,msg,'{name}' is a constant ('{const_word}') and cannot be changed,'{name}' adalah konstanta ('{const_word}') dan tidak bisa diubah,"'{name}' adalah konstanta ('{const_word}'), dan tidak pandai diubah",worksheet row 72; const_word added; placeholders neutralized; curly quotes normalized; speaker-filled worksheet,reviewed
+msg.name.undeclared,2,msg,Name not declared: {name} (use '{var_word}' first),Nama belum dideklarasikan: {name} (pakai '{var_word}' dulu),Namu lau dijeloahkan: {name} (paki '{var_word}' duleo),worksheet row 71; placeholders neutralized; curly quotes normalized; speaker-filled worksheet,reviewed
+msg.name.undefined,2,msg,Name not defined: {name},Nama belum didefinisikan: {name},Namu lau dijeloahkan: {name},worksheet row 70; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.runtime.too_deep,2,msg,Too deep,Terlalu dalam,Terlalu dalong,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.runtime.unknown_expr,2,msg,Unknown expression: {op},Ekspresi tidak dikenal: {op},Ekspresi sidik dikenal: {op},composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.syntax.assign_target,2,msg,Line {line}: the left side of '=' must be a name or a list element,Baris {line}: sisi kiri '=' harus nama atau elemen daftar,Baris {line}: sisi kiri '=' harus namu atau elemen daftar,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.syntax.bad_char,2,msg,Line {line}: unknown character {text},Baris {line}: karakter tidak dikenal {text},Baris {line}: Sidik tau karakter inih {text},worksheet row 87; line prefix from row 68; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.syntax.escape,2,msg,Line {line}: unknown escape sequence: \{c},Baris {line}: urutan escape tidak dikenal: \{c},Baris {line}: Urutan escape sidik dikenal: \{c},worksheet row 94; line prefix from row 68; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.syntax.expected,2,msg,"Line {line}: expected {what}, found {text}","Baris {line}: diharapkan {what}, ditemukan {text}","Baris {line}: Diharapkan {what}, basuaw {text}",worksheet row 89; line prefix from row 68; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.syntax.expected_after_name,2,msg,"Line {line}: expected '{word}' after the name, found {text}","Baris {line}: diharapkan '{word}' setelah nama, ditemukan {text}","Baris {line}: diharapkan '{word}' setelah namu, basuaw {text}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.syntax.reserved,2,msg,Line {line}: '{text}' is a reserved word for a future feature,Baris {line}: '{text}' adalah kata cadangan untuk fitur berikutnya,Baris {line}: '{text}' adalah kata cadangan untuk fitur berikutnya,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.syntax.try_requires_catch,2,msg,Line {line}: block '{try_word}' must be followed by '{catch_word}' and a handler block,Baris {line}: blok '{try_word}' harus diikuti '{catch_word}' dan blok penanganan,Baris {line}: Blok '{try_word}' harus ngikum '{catch_word}' dengu blok penanganan,worksheet row 92; line prefix from row 68; placeholders neutralized; curly quotes normalized; speaker-filled worksheet,reviewed
+msg.syntax.unexpected,2,msg,Line {line}: unexpected {text},Baris {line}: tidak terduga {text},Baris {line}: Ideak diduga {text},worksheet row 88; line prefix from row 68; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.value.convert,2,msg,Cannot convert {value} to {target},Tidak bisa mengubah {value} menjadi {target},Ideak bisa ngubah {value} jadi {target},worksheet row 75; target generalized; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.value.div_zero,2,msg,Division by zero,Pembagian dengan nol,Pembagian dengu nol,worksheet row 73; speaker-filled worksheet,reviewed
+msg.value.index_kind,2,msg,"Only lists, maps, and text can be indexed","Hanya daftar, peta, dan teks yang bisa diindeks","Hanyu daftar, peta, dengu katu yang bisa diindeks",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.value.index_range,2,msg,Index out of range: {index} (length {length}),Indeks di luar jangkauan: {index} (panjang {length}),Indeks di luoa jangku: {index} (panjoa {length}),worksheet row 76; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.value.index_type,2,msg,The index must be a whole number,Indeks harus bilangan bulat,Indeks harus bilangan bulat,worksheet row 77; speaker-filled worksheet,reviewed
+msg.value.key_missing,2,msg,Key not found: {key},Kunci tidak ditemukan: {key},Sidik basuaw kuncai: {key},worksheet row 78; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.value.key_type,2,msg,Map keys must be text or whole numbers,Kunci peta harus teks atau bilangan bulat,Kuncai peta harus huruf atau bilangan bulat,worksheet row 79; speaker-filled worksheet,reviewed
+msg.value.map_pair,2,msg,"Each map pair must be a list [key, value]","Setiap pasangan peta harus berupa daftar [kunci, nilai]","Tiap pasangan peta harus daftar [kuncai, nilai]",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.value.neg_type,2,msg,"The minus sign is only for numbers, not {value}","Tanda minus hanya untuk bilangan, bukan {value}","Tanda minus hanyu untuk bilangan, ideak {value}",composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.value.operator,2,msg,Operator {op} cannot be used on {left} and {right},Operator {op} tidak bisa dipakai pada {left} dan {right},Operator '{op}' ideak bisa dipaki dengu {left} dengu {right},worksheet row 74; placeholders neutralized; speaker-filled worksheet,reviewed
+msg.value.separator,2,msg,The separator must be text,Pemisah harus berupa teks,Pemisah harus katu,composed from speaker vocabulary and worksheet patterns; not attested; no matching worksheet row; speaker-filled worksheet,reviewed
+msg.value.text_immutable,2,msg,Text cannot be changed character by character,Teks tidak bisa diubah per huruf,Katu ideak pandai diubah per huruf,worksheet row 80; speaker-filled worksheet,reviewed
+type.bool,2,type,boolean,boolean,boolean,worksheet row 37; speaker wrote 'Boolean'; accepted speaker answer; speaker-filled worksheet,reviewed
+type.file,2,type,file,berkas,berkas,worksheet row 42; speaker-filled worksheet,reviewed
+type.float,2,type,float,pecahan,bilangan_desimal,worksheet row 35; speaker-filled worksheet,reviewed
+type.func,2,type,function,fungsi,gunuk,worksheet row 41; speaker-filled worksheet,reviewed
+type.int,2,type,int,bilangan,bilangan_buloik,worksheet row 34; speaker-filled worksheet,reviewed
+type.list,2,type,list,daftar,daftar,worksheet row 38; speaker-filled worksheet,reviewed
+type.map,2,type,map,peta,kamus,worksheet row 39; dict maps to map; speaker-filled worksheet,reviewed
+type.null,2,type,null,kosong,kusaw,no worksheet row; inferred from kw.null (row 21); speaker-filled worksheet,reviewed
+type.str,2,type,text,kato,katu,"worksheet row 36; chose katu, alternative 'huruf'; speaker-filled worksheet",reviewed
+reserved.error,3,reserved,error,kelihu,eror,worksheet row 210 blank; reused speaker's row 67 error word 'Eror'; not dedicated row; speaker-filled worksheet,reviewed

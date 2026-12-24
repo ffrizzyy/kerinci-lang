@@ -79,9 +79,9 @@ Umurmu 25
 
 ```krc
 # dialek: siulak
-artikah ke_bilangan(masukan) {
+artikah ke_bilangan(nilai_teks) {
     nyubo {
-        balikkah bilangan(masukan)
+        balikkah bilangan(nilai_teks)
     } nangkap {
         balikkah kosong
     }

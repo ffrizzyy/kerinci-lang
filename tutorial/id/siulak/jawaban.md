@@ -383,9 +383,9 @@ nyetak terbesar([3, 9, 4])
 
 ```krc
 # dialek: siulak
-artikah balik_kata(masukan) {
+artikah balik_kata(nilai_teks) {
     barang hasil = ""
-    untuk huruf alem masukan {
+    untuk huruf alem nilai_teks {
         hasil = huruf + hasil
     }
     balikkah hasil

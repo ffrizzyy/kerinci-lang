@@ -1,0 +1,49 @@
+{
+  "name": "KerinciLang (Sungai Penuh)",
+  "patterns": [
+    {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.krc"
+    },
+    {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.krc",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.krc"
+        }
+      ]
+    },
+    {
+      "match": "\\b\\d+(\\.\\d+)?\\b",
+      "name": "constant.numeric.krc"
+    },
+    {
+      "match": "\\b(balikkan|bukiak_blok|cubo|dalon|imbehkan|impor|kalo|kirokan|laingnyo|lanjauk|ndok|ntai|salamo|tangkak|tutauk_blok)\\b",
+      "name": "keyword.control.krc"
+    },
+    {
+      "match": "\\b(adot|adot_konstanta|arti)\\b",
+      "name": "storage.type.krc"
+    },
+    {
+      "match": "\\b(atau|idak_suman_ntuk|lbih_gdiang|lbih_gdiang_atau_suman_ntuk|lbih_nek|lbih_nek_atau_sumang_ntuk|ngan|nio|samang_ntuk)\\b",
+      "name": "keyword.operator.word.krc"
+    },
+    {
+      "match": "\\b(bniakan|tamokkan)\\b",
+      "name": "support.function.krc"
+    },
+    {
+      "match": "\\b(bnia|kuso|salah)\\b",
+      "name": "constant.language.krc"
+    },
+    {
+      "match": "\\b(adea_dalon|baco|bagi|bukiak|bulangan_buliak|daftar|desimal|gabun|kali|kurang|ngapuh_alak|ntuk|panjan|pcah|peta|rentan|tabalik|tamboh|tambohkan|tantoak|teks|tesusun|tulih|tutauk)(?=\\()\\b",
+      "name": "support.function.builtin.krc"
+    }
+  ],
+  "scopeName": "source.krc.sungai_penuh"
+}

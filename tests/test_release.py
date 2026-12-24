@@ -1,4 +1,4 @@
-"""Wheel smoke test: build, inspect, install, and run all three dialects.
+"""Wheel smoke test: build, inspect, install, and run all six dialects.
 
 Run with: python3 tests/test_release.py
 
@@ -32,6 +32,12 @@ EXPECTED_MEMBERS = (
     "dialects/koto-payang.md",
     "dialects/rawang.json",
     "dialects/rawang.md",
+    "dialects/semurup.json",
+    "dialects/semurup.md",
+    "dialects/sungai-liuk.json",
+    "dialects/sungai-liuk.md",
+    "dialects/sungai-penuh.json",
+    "dialects/sungai-penuh.md",
 )
 
 
@@ -108,7 +114,7 @@ def install_wheel(wheel, target):
 
 
 def run_installed(target, work):
-    """Run all three dialects from a cwd outside the checkout."""
+    """Run all six dialects from a cwd outside the checkout."""
     outside = BASE / "outside"
     outside.mkdir()
     env = {"PYTHONPATH": str(target)}
@@ -139,8 +145,9 @@ def run_installed(target, work):
                  "print(','.join(sorted(available_dialects())))", env=env)
     codes = sorted(result.stdout.strip().split(","))
     check(result.returncode == 0 and
-          codes == ["koto-payang", "rawang", "siulak"],
-          "the installed package finds all three dialects", codes)
+          codes == ["koto-payang", "rawang", "semurup", "siulak",
+                    "sungai-liuk", "sungai-penuh"],
+          "the installed package finds all six dialects", codes)
 
     result = run(outside, "-c",
                  "import kerincilang; print(kerincilang.__version__)", env=env)

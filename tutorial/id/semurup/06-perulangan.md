@@ -1,0 +1,196 @@
+# Pelajaran 6: Mengulang
+
+Komputer paling hebat dalam mengerjakan hal yang sama berkali-kali tanpa bosan.
+
+## `selamu`: ulangi selama syarat benar
+
+```krc
+# dialek: semurup
+netapka_variabel i = 1
+selamu i lebih_kecik_atau_samu_nge 5 {
+    citak i
+    i = i + 1
+}
+```
+
+```hasil
+1
+2
+3
+4
+5
+```
+
+`selamu` memeriksa syarat. Kalau benar, isi `{ }` dijalankan, lalu syarat diperiksa lagi. Kalau lupa mengubah `i`, perulangan tidak akan pernah berhenti!
+
+## `ntuk ... dalom`: untuk setiap anggota
+
+`ntuk x dalom sesuatu { ... }` mengerjakan isi `{ }` sekali untuk tiap anggota. `dalom` berarti "dalam".
+
+```krc
+# dialek: semurup
+ntuk buah dalom ["pisang", "apel", "jeruk"] {
+    citak "Saya suka " + buah
+}
+```
+
+```hasil
+Saya suka pisang
+Saya suka apel
+Saya suka jeruk
+```
+
+Teks juga bisa diulang huruf demi huruf:
+
+```krc
+# dialek: semurup
+ntuk huruf dalom "kerinci" {
+    citak huruf
+}
+```
+
+```hasil
+k
+e
+r
+i
+n
+c
+i
+```
+
+## `rentang`: menghitung
+
+`rentang` membuat daftar bilangan, dan sangat cocok dipakai dengan `ntuk`.
+
+| Tulis | Hasil |
+|---|---|
+| `rentang(5)` | `[0, 1, 2, 3, 4]` |
+| `rentang(2, 6)` | `[2, 3, 4, 5]` |
+| `rentang(0, 10, 3)` | `[0, 3, 6, 9]` |
+
+Perhatikan: bilangan terakhir **tidak** ikut. `rentang(5)` mulai dari 0 dan berhenti sebelum 5.
+
+```krc
+# dialek: semurup
+ntuk i dalom rentang(1, 6) {
+    citak "Hitungan " + i
+}
+citak rentang(0, 10, 3)
+citak rentang(5, 0, 0 - 1)
+```
+
+```hasil
+Hitungan 1
+Hitungan 2
+Hitungan 3
+Hitungan 4
+Hitungan 5
+[0, 3, 6, 9]
+[5, 4, 3, 2, 1]
+```
+
+## `benti` dan `lanjutka`
+
+- `benti` menghentikan perulangan sekarang juga.
+- `lanjutka` melewati sisa isi perulangan dan langsung ke putaran berikutnya.
+
+```krc
+# dialek: semurup
+ntuk i dalom rentang(1, 11) {
+    kalu i % 2 samu_nge 0 { lanjutka }
+    kalu i lebih_gedang_jak 7 { benti }
+    citak i
+}
+```
+
+```hasil
+1
+3
+5
+7
+```
+
+Ini mencetak bilangan ganjil dan berhenti setelah lewat 7.
+
+> Hati-hati memakai `lanjutka` di dalam `selamu`: kalau penambahan `i = i + 1` ada **setelah** `lanjutka`, penambahan itu terlewati dan perulangan tidak pernah berhenti. Taruh penambahan di awal isi perulangan.
+
+## Perulangan di dalam perulangan
+
+```krc
+# dialek: semurup
+ntuk baris dalom rentang(1, 4) {
+    netapka_variabel garis = ""
+    ntuk kolom dalom rentang(1, 4) {
+        garis = garis + (baris * kolom) + "\t"
+    }
+    citak garis
+}
+```
+
+```hasil
+1	2	3	
+2	4	6	
+3	6	9	
+```
+
+## Contoh: menjumlahkan dan menebak
+
+```krc
+# dialek: semurup
+netapka_variabel total = 0
+ntuk angka dalom rentang(1, 101) {
+    total = total + angka
+}
+citak "Jumlah 1 sampai 100: " + total
+```
+
+```hasil
+Jumlah 1 sampai 100: 5050
+```
+
+```krc masukan=50|80|77|25
+# dialek: semurup
+netapka_nilai_konstan rahasia = 77
+netapka_variabel tebakan = 0
+netapka_variabel percobaan = 0
+selamu tebakan nyado_samu_nge rahasia {
+    citak "Tebak angka (1-100):"
+    tebakan = bilangan_bulat(masukka())
+    percobaan = percobaan + 1
+    kalu tebakan lebih_kecik_jak rahasia {
+        citak "Terlalu kecil"
+    } nge_lain kalu tebakan lebih_gedang_jak rahasia {
+        citak "Terlalu besar"
+    }
+}
+citak "Benar! Percobaan: " + percobaan
+```
+
+```hasil
+Tebak angka (1-100):
+Terlalu kecil
+Tebak angka (1-100):
+Terlalu besar
+Tebak angka (1-100):
+Benar! Percobaan: 3
+```
+
+## Ringkasan
+
+- `selamu syarat { }` mengulang selama syarat benar.
+- `ntuk x dalom daftar { }` mengulang untuk setiap anggota.
+- `rentang(a, b)` menghasilkan bilangan dari a sampai sebelum b.
+- `benti` berhenti; `lanjutka` melompat ke putaran berikutnya.
+
+## Latihan
+
+1. Cetak bilangan 10 sampai 1 (hitung mundur).
+2. Cetak tabel kali 7, dari 7 x 1 sampai 7 x 10.
+3. Jumlahkan semua bilangan genap dari 1 sampai 50.
+
+Jawaban: [jawaban.md](jawaban.md#pelajaran-6). Lanjut ke [Pelajaran 7](07-daftar.md).
+
+---
+*Dibuat dari pelajaran Siulak. Kode dan kode sebaris memakai Semurup
+(status: approved).*

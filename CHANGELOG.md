@@ -9,6 +9,17 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
 (`jarak`), and `reserved.error` (`kelihu`) as `draft` by mistake; all three are
 `reviewed` now.
 
+Semurup, Sungai Liuk, and Sungai Penuh are now `approved`, revision 1. All 137
+IDs are answered and reviewed from speaker-filled worksheets (Alya Dwiva Juhari,
+Agung Afrizal, and Muhammad Tory Prasetya). Gaps left by the worksheets were
+composed only from each speaker's own vocabulary and flagged in the CSV notes.
+
+| Dialect | Code | Status | Tier 1 | Tier 2 | Tier 3 |
+|---|---|---|---|---|---|
+| Semurup | `semurup` | `approved` | 32/32 | 104/104 | 1/1 |
+| Sungai Liuk | `sungai-liuk` | `approved` | 32/32 | 104/104 | 1/1 |
+| Sungai Penuh | `sungai-penuh` | `approved` | 32/32 | 104/104 | 1/1 |
+
 **Changed**
 - `dialects/src/siulak.csv` has 137 `reviewed` rows; the three former
   placeholders carry the confirmed v0.5 answers.
@@ -16,8 +27,13 @@ all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`
   words and 68 messages.
 - The README, dialect notes, and roadmap record the correction and the new
   status.
-- The `teks` parameter in the errors lesson and answer is now `masukan`, so
-  Rawang's `teks` type word does not collide with a user name.
+- Added `dialects/{semurup,sungai-liuk,sungai-penuh}.json` and `.md`, completed
+  `dialects/src/{semurup,sungai-liuk,sungai-penuh}.csv` to 137 reviewed rows,
+  generated their tutorial trees, grammars, website/playground data, and updated
+  the README, launcher, engine staging lists, and tests for six dialects.
+- The `teks` parameter in the errors lesson and answer is now `nilai_teks`, so
+  Rawang's `teks` type word and Sungai Liuk's `masukan` input word do not
+  collide with a user name.
 - The launcher window shares the sibling Incung projects' look: warm
   parchment/ink/terracotta palette, serif headings, ink-bordered cards with
   gold and nila offset shadows, a **Mode gelap** toggle, styled dropdowns,

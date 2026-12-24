@@ -91,7 +91,8 @@
 - [x] One union VS Code grammar, `docs/09-adding-a-dialect.md`, and `RELEASING.md`
 - [x] Tag and publish `v0.6.0`
 - [x] Rawang: speaker-approved file, generated tutorial trees, and grammar (approved, revision 2)
-- [ ] Semurup, Sungai Liuk: speaker-approved files first, then the new-dialect guide
+- [x] Semurup, Sungai Liuk, Sungai Penuh: speaker-approved files (approved,
+      revision 1), generated tutorial trees, grammars, and site data
 
 ## Milestone 9: v0.6.1, Koto Payang approved (released 2026-11-19)
 

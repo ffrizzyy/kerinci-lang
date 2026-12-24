@@ -200,7 +200,7 @@ Kesalahan: Panggile fungsui dalo niau (lebeuh darui 400)
 
 1. Buat fungsi `genap(n)` yang mengembalikan `betoi` kalau `n` genap.
 2. Buat fungsi `terbesar(daftar)` yang mengembalikan anggota terbesar.
-3. Buat fungsi `balik_kata(masukan)` yang mengembalikan teks terbalik tanpa memakai `tebaleuk` (petunjuk: perulangan).
+3. Buat fungsi `balik_kata(nilai_teks)` yang mengembalikan teks terbalik tanpa memakai `tebaleuk` (petunjuk: perulangan).
 
 Jawaban: [jawaban.md](jawaban.md#pelajaran-8). Lanjut ke [Pelajaran 9](09-peta-dan-pilih.md).
 

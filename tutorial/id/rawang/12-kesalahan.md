@@ -79,9 +79,9 @@ Umurmu 25
 
 ```krc
 # dialek: rawang
-artui ke_bilangan(masukan) {
+artui ke_bilangan(nilai_teks) {
     cube {
-        bageuh_baluik bilange_bulauk(masukan)
+        bageuh_baluik bilange_bulauk(nilai_teks)
     } selaing {
         bageuh_baluik kusau
     }

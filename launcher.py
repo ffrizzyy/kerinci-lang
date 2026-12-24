@@ -62,7 +62,8 @@ SAMPLE = """\
 nyetak "Halo, dunia"
 """
 
-DIALECTS = ("siulak", "koto-payang", "rawang")
+DIALECTS = ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+            "sungai-penuh")
 
 
 def _with_dialect(code, dialect):
@@ -570,7 +571,9 @@ class _Select:
 
     VALUES = ("Ikuti header",) + DIALECTS
     LABELS = {"Ikuti header": "Ikuti header", "siulak": "Siulak",
-              "koto-payang": "Koto Payang", "rawang": "Rawang"}
+              "koto-payang": "Koto Payang", "rawang": "Rawang",
+              "semurup": "Semurup", "sungai-liuk": "Sungai Liuk",
+              "sungai-penuh": "Sungai Penuh"}
 
     def __init__(self, parent, app, value="Ikuti header", surface="paper",
                  register=True):

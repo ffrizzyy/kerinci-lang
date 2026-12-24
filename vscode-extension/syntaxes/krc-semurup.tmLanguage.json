@@ -1,0 +1,49 @@
+{
+  "name": "KerinciLang (Semurup)",
+  "patterns": [
+    {
+      "match": "#.*$",
+      "name": "comment.line.number-sign.krc"
+    },
+    {
+      "begin": "\"",
+      "end": "\"",
+      "name": "string.quoted.double.krc",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.krc"
+        }
+      ]
+    },
+    {
+      "match": "\\b\\d+(\\.\\d+)?\\b",
+      "name": "constant.numeric.krc"
+    },
+    {
+      "match": "\\b(akhir_blok|angkatka|awal_mulai_blok|balikka|benti|cubo|cucokka|dalom|impor|kalu|kecuali|lanjutka|nge_lain|ntuk|selamu)\\b",
+      "name": "keyword.control.krc"
+    },
+    {
+      "match": "\\b(jlehka|netapka_nilai_konstan|netapka_variabel)\\b",
+      "name": "storage.type.krc"
+    },
+    {
+      "match": "\\b(atau|dan|idak|lebih_gedang_atau_samu_nge|lebih_gedang_jak|lebih_kecik_atau_samu_nge|lebih_kecik_jak|nyado_samu_nge|samu_nge)\\b",
+      "name": "keyword.operator.word.krc"
+    },
+    {
+      "match": "\\b(citak|masukka)\\b",
+      "name": "support.function.krc"
+    },
+    {
+      "match": "\\b(betul|kosong|salah)\\b",
+      "name": "constant.language.krc"
+    },
+    {
+      "match": "\\b(baco|bagi|bilangan_bulat|bukak|daftar|desimal|gabung|kali|kurang|mecom|merikso|nantik_sbnta_nit|ngapus_berkas|panjang|pecah|pemetaan|rentang|tambah|tambahka|tebalik|tek|trurut|tulih|tutup)(?=\\()\\b",
+      "name": "support.function.builtin.krc"
+    }
+  ],
+  "scopeName": "source.krc.semurup"
+}

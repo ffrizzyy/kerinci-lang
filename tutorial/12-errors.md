@@ -74,9 +74,9 @@ Umurmu 25
 ## Giving a fallback value
 
 ```krc
-guno ke_bilangan(masukan) {
+guno ke_bilangan(nilai_teks) {
     cubo {
-        balik bilangan(masukan)
+        balik bilangan(nilai_teks)
     } tangkap {
         balik kosong
     }

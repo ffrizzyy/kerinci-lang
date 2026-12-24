@@ -1,7 +1,7 @@
 {
   "name": "kerincilang",
   "displayName": "KerinciLang",
-  "description": "Syntax highlighting and a per-file dialect picker for KerinciLang (.krc): Siulak, Koto Payang and Rawang",
+  "description": "Syntax highlighting and a per-file dialect picker for KerinciLang (.krc): Siulak, Koto Payang, Rawang, Semurup, Sungai Liuk and Sungai Penuh",
   "version": "0.6.2",
   "engines": {
     "vscode": "^1.70.0"
@@ -15,6 +15,9 @@
     "onLanguage:kerincilang-siulak",
     "onLanguage:kerincilang-koto-payang",
     "onLanguage:kerincilang-rawang",
+    "onLanguage:kerincilang-semurup",
+    "onLanguage:kerincilang-sungai-liuk",
+    "onLanguage:kerincilang-sungai-penuh",
     "onCommand:kerincilang.pilihDialek"
   ],
   "contributes": {
@@ -53,6 +56,30 @@
           "krc (Rawang)"
         ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "kerincilang-semurup",
+        "aliases": [
+          "KerinciLang (Semurup)",
+          "krc (Semurup)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "kerincilang-sungai-liuk",
+        "aliases": [
+          "KerinciLang (Sungai Liuk)",
+          "krc (Sungai Liuk)"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "kerincilang-sungai-penuh",
+        "aliases": [
+          "KerinciLang (Sungai Penuh)",
+          "krc (Sungai Penuh)"
+        ],
+        "configuration": "./language-configuration.json"
       }
     ],
     "grammars": [
@@ -75,6 +102,21 @@
         "language": "kerincilang-rawang",
         "scopeName": "source.krc.rawang",
         "path": "./syntaxes/krc-rawang.tmLanguage.json"
+      },
+      {
+        "language": "kerincilang-semurup",
+        "scopeName": "source.krc.semurup",
+        "path": "./syntaxes/krc-semurup.tmLanguage.json"
+      },
+      {
+        "language": "kerincilang-sungai-liuk",
+        "scopeName": "source.krc.sungai_liuk",
+        "path": "./syntaxes/krc-sungai-liuk.tmLanguage.json"
+      },
+      {
+        "language": "kerincilang-sungai-penuh",
+        "scopeName": "source.krc.sungai_penuh",
+        "path": "./syntaxes/krc-sungai-penuh.tmLanguage.json"
       }
     ],
     "commands": [

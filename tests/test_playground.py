@@ -25,7 +25,8 @@ import siapkan_engine  # noqa: E402
 SITE = ROOT / "site"
 DATA_JS = SITE / "playground" / "data.js"
 EXAMPLES_JS = SITE / "examples.js"
-DIALECTS = ("siulak", "koto-payang", "rawang")
+DIALECTS = ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+            "sungai-penuh")
 
 FAILED = []
 
@@ -142,7 +143,7 @@ def test_legacy(data):
 def test_dialects(data):
     entries = data.get("dialects") or {}
     check(set(entries) == set(DIALECTS),
-          "playground data lists the three dialects", sorted(entries))
+          "playground data lists the six dialects", sorted(entries))
     catalog = data.get("catalog") or {}
     for code in DIALECTS:
         raw = json.loads((ROOT / "dialects" / ("%s.json" % code))

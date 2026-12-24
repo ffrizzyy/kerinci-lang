@@ -30,6 +30,9 @@ the extension ships one grammar per dialect next to the union grammar:
 | KerinciLang (Siulak) | `syntaxes/krc-siulak.tmLanguage.json` | line 1 `# dialek: siulak` |
 | KerinciLang (Koto Payang) | `syntaxes/krc-koto-payang.tmLanguage.json` | line 1 `# dialek: koto-payang` |
 | KerinciLang (Rawang) | `syntaxes/krc-rawang.tmLanguage.json` | line 1 `# dialek: rawang` |
+| KerinciLang (Semurup) | `syntaxes/krc-semurup.tmLanguage.json` | line 1 `# dialek: semurup` |
+| KerinciLang (Sungai Liuk) | `syntaxes/krc-sungai-liuk.tmLanguage.json` | line 1 `# dialek: sungai-liuk` |
+| KerinciLang (Sungai Penuh) | `syntaxes/krc-sungai-penuh.tmLanguage.json` | line 1 `# dialek: sungai-penuh` |
 
 When a `.krc` file opens, and whenever line 1 changes, the extension reads the
 same rule as the interpreter:
@@ -58,7 +61,8 @@ language name in the status bar. The list has:
 
 - **Otomatis (ikuti baris 1)** - go back to following the header.
 - **Union (semua dialek)** - color every dialect's words.
-- **Siulak**, **Koto Payang**, **Rawang** - use that dialect's grammar.
+- **Siulak**, **Koto Payang**, **Rawang**, **Semurup**, **Sungai Liuk**,
+  **Sungai Penuh** - use that dialect's grammar.
 
 A manual choice lasts until the file is closed. It changes the language mode in
 the editor only; the file is never edited. Set `kerincilang.autoDetectDialect`

@@ -21,27 +21,27 @@
       "name": "constant.numeric.krc"
     },
     {
-      "match": "\\b(abih|alem|ambik|anu_laing|bageuh_baluik|balikkah|baluikka|bape_lamiw|bukek_blok|cocokka|cocokkah|cube|cubea|cuceukkan|dali|daling|impor|kalew|kalu|kecuali|lain|lanjutka|menti|mulai|nangkap|ndek|ndik|nga_laen|ngangkat|nto|nyubo|selaing|selamo|selamu|selesai|slese|terauh|teruskah|timbaoka|tuok|tutangk_blok|untuk)\\b",
+      "match": "\\b(abih|akhir_blok|akhir_blok_kode|alem|ambaik|ambik|angkatka|anu_laing|awal_blok_kode|awal_mulai_blok|bageuh_baluik|balikka|balikkah|balikkan|baloik|baluikka|bape_lamiw|benti|bukek_blok|bukiak_blok|cocokka|cocokkah|cube|cubea|cubeo|cubo|cuceukkan|cucokka|dali|daling|dalom|dalon|dalong|imbehkan|impor|kalew|kalo|kalu|kecuali|kirokan|lain|laing|laingnyo|lanjauk|lanjut|lanjutka|menti|mulai|muncul|nangkap|ndek|ndik|ndok|nga_laen|ngangkat|nge_lain|ntai|nto|ntuk|nyubo|pilih|salamo|selaing|selamo|selamu|selesai|slese|sudeah|tangkak|terauh|teruskah|timbaoka|tuok|tutangk_blok|tutauk_blok|untuk)\\b",
       "name": "keyword.control.krc"
     },
     {
-      "match": "\\b(artikah|artui|barang|jeloehka|mendeklerasikan_konstanta|mendeklerasikan_ubeh|netakka_konstanta|netakka_variabel|tetap)\\b",
+      "match": "\\b(adot|adot_konstanta|arti|artikah|artui|barang|jeloeh|jeloehka|jeloehkan_konstan|jeloehkan_variable|jlehka|mendeklerasikan_konstanta|mendeklerasikan_ubeh|netakka_konstanta|netakka_variabel|netapka_nilai_konstan|netapka_variabel|tetap)\\b",
       "name": "storage.type.krc"
     },
     {
-      "match": "\\b(apo|atau|dak_samo|idak|idok|idok_samiw_jangi|iduak|iduak_samu_dinga|jangi|kurang_samo|lebih_gedang_dari_pado|lebih_geduang_atau_samu_dinga|lebih_geduang_dari|lebih_kecik_dari_pado|lebih_nik_atau_samu_dinga|lebih_nik_dari|lebih_samo|lebuih_gedo_atau_samiu_jangi|lebuih_gedo_jangi|lebuih_nek_atau_samiu_jangi|lebuih_nek_jangi|nga|ngan|samiw_janggi|samo|samu_dinga)\\b",
+      "match": "\\b(apo|atau|atu|dak_samo|dan|dengu|idak|idak_suman_ntuk|ideak|ideak_samu_dengu|idok|idok_samiw_jangi|iduak|iduak_samu_dinga|jangi|kurang_samo|lbih_gdiang|lbih_gdiang_atau_suman_ntuk|lbih_nek|lbih_nek_atau_sumang_ntuk|lebih_gedang_atau_samu_nge|lebih_gedang_dari_pado|lebih_gedang_jak|lebih_gedea_atau_samu_dengu|lebih_gedea_daripadu|lebih_geduang_atau_samu_dinga|lebih_geduang_dari|lebih_kecik_atau_samu_nge|lebih_kecik_dari_pado|lebih_kecik_jak|lebih_nik_atau_samu_dengu|lebih_nik_atau_samu_dinga|lebih_nik_dari|lebih_nik_daripadu|lebih_samo|lebuih_gedo_atau_samiu_jangi|lebuih_gedo_jangi|lebuih_nek_atau_samiu_jangi|lebuih_nek_jangi|nga|ngan|nio|nyado_samu_nge|samang_ntuk|samiw_janggi|samo|samu_dengu|samu_dinga|samu_nge)\\b",
       "name": "keyword.operator.word.krc"
     },
     {
-      "match": "\\b(masukka|nyetak|nyitek|nytak|tamek|tanyo)\\b",
+      "match": "\\b(bniakan|cetak|citak|masukan|masukka|nyetak|nyitek|nytak|tamek|tamokkan|tanyo)\\b",
       "name": "support.function.krc"
     },
     {
-      "match": "\\b(betiu|betoi|betul|kosong|kusao|kusau|salah|salauh)\\b",
+      "match": "\\b(betew|betiu|betoi|betul|bnia|kosong|kusao|kusau|kusaw|kuso|salah|salauh|saloah)\\b",
       "name": "constant.language.krc"
     },
     {
-      "match": "\\b(apus|bacea|baco|bagi|bagui|basatau|bilangan|bilangan_buluak|bilange_bulauk|bukak|bukek|bukuak|daftar|decimal|desimal|disatu|isi|jarak|kali|kalui|kato_kato|kura|kurang|mecem|meriksu|meriseuh|nambahkah|nantik|ngapih_berkas|ngapuih_berkas|nunggu|panja|panjang|panjau|pecah|pecahan|pecauh|pemetaan|peta|rentang|selumpok|tambah|tambahka|tambeh|tambeh_baluik|tantok_bento|tebaleuk|tebaluik|teks|terurut|tesusang|tibalik|tipe|tulaih|tulih|tulisan|tuloh|tutamp|tutangk|tutut)(?=\\()\\b",
+      "match": "\\b(adea_dalon|apus|bacea|bacew|baco|bagi|bagui|basatau|bilangan|bilangan_bulat|bilangan_buloik|bilangan_buluak|bilange_bulauk|bukak|bukeak|bukek|bukiak|bukuak|bulangan_buliak|daftar|decimal|desimal|disatu|gabun|gabung|isi|jarak|kali|kalui|kato_kato|katu|kuhang|kura|kurang|mecem|mecom|merikso|meriksu|meriseuh|nambahkah|nantaik|nantik|nantik_sbnta_nit|ngapih_berkas|ngapuh_alak|ngapuih_berkas|ngapus_berkas|ntuk|nunggu|panja|panjan|panjang|panjau|panjong|pcah|pecah|pecahan|pecauh|pemetaan|peta|pisah|rentan|rentang|selumpok|tabalik|tambah|tambahka|tambeh|tambeh_baluik|tamboh|tambohkan|tambuh|tantoak|tantok_bento|tebaleuk|tebalik|tebaloik|tebaluik|tek|teks|terurut|tesusang|tesusun|tibalik|tipe|trurut|tulaih|tulas|tulih|tulisan|tuloh|tutamp|tutangk|tutauk|tutup|tutut)(?=\\()\\b",
       "name": "support.function.builtin.krc"
     }
   ],

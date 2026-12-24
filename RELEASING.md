@@ -69,9 +69,12 @@ This copies the repository without `.git`, `build`, `dist`, `*.egg-info`,
 `__pycache__`, and `*.pyc`; builds a wheel with `python -m pip wheel . --no-deps`;
 checks that the wheel contains `core/ids.json`, `dialects/siulak.json`,
 `dialects/siulak.md`, `dialects/koto-payang.json`,
-`dialects/koto-payang.md`, `dialects/rawang.json`, and `dialects/rawang.md`;
+`dialects/koto-payang.md`, `dialects/rawang.json`, `dialects/rawang.md`,
+`dialects/semurup.json`, `dialects/semurup.md`, `dialects/sungai-liuk.json`,
+`dialects/sungai-liuk.md`, `dialects/sungai-penuh.json`, and
+`dialects/sungai-penuh.md`;
 checks that it contains no `dialects/src/*.csv`, no `__pycache__`, and no
-`.pyc`; installs it into a target directory; and runs all three dialects from a
+`.pyc`; installs it into a target directory; and runs all six dialects from a
 cwd outside the checkout.
 
 CI runs this suite on Ubuntu with Python 3.12. The other matrix jobs and the
@@ -86,10 +89,13 @@ python3 /path/to/kerinci-lang/dist/krc.pyz --version
 python3 /path/to/kerinci-lang/dist/krc.pyz program-siulak.krc
 python3 /path/to/kerinci-lang/dist/krc.pyz program-koto-payang.krc
 python3 /path/to/kerinci-lang/dist/krc.pyz program-rawang.krc
+python3 /path/to/kerinci-lang/dist/krc.pyz program-semurup.krc
+python3 /path/to/kerinci-lang/dist/krc.pyz program-sungai-liuk.krc
+python3 /path/to/kerinci-lang/dist/krc.pyz program-sungai-penuh.krc
 ```
 
-Use one program per dialect; the Koto Payang and Rawang programs need a
-`# dialek: koto-payang` or `# dialek: rawang` header. All must print the
+Use one program per dialect; the Koto Payang, Rawang, Semurup, Sungai Liuk, and
+Sungai Penuh programs need a `# dialek: <code>` header. All must print the
 expected output and exit 0. A missing word warning belongs on stderr, never in
 stdout.
 

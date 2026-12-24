@@ -43,7 +43,13 @@ const ENGINE_FILES = [
   "dialects/koto-payang.json",
   "dialects/koto-payang.md",
   "dialects/rawang.json",
-  "dialects/rawang.md"
+  "dialects/rawang.md",
+  "dialects/semurup.json",
+  "dialects/semurup.md",
+  "dialects/sungai-liuk.json",
+  "dialects/sungai-liuk.md",
+  "dialects/sungai-penuh.json",
+  "dialects/sungai-penuh.md"
 ];
 
 function precacheEngine(cache) {

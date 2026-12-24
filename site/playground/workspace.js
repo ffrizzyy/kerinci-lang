@@ -16,7 +16,8 @@
   var MAX_NAME_LENGTH = 64;
   var MAX_WORKSPACE_NAME = 80;
   var MAX_STDIN_BYTES = 256 * 1024;
-  var DIALECTS = ["auto", "siulak", "koto-payang", "rawang"];
+  var DIALECTS = ["auto", "siulak", "koto-payang", "rawang", "semurup",
+    "sungai-liuk", "sungai-penuh"];
   var PANELS = ["output", "input", "problems", "debugger"];
   var PANES = ["files", "editor", "input", "output", "problems", "debugger"];
   var SIDE_MIN = 190;

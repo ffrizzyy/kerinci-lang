@@ -3,6 +3,7 @@
 :root{
   --paper:#F7F1E1; --card:#FFFDF4; --ink:#211E15; --muted:#6D6553;
   --line:#DED3B8; --nila:#2F45E0; --coral:#F0563A; --gold:#F3B32B; --moss:#3D6B4E;
+  --teal:#1F7A75; --clay:#B85C38; --plum:#6E4A8E;
   --accent:#A8492A; --on-accent:#FFFFFF;
   --tok-kw:#A8492A; --tok-fn:#2F45E0; --tok-str:#2E6443; --tok-num:#8A5600; --tok-com:#6D6553;
   --wash-gold:rgba(243,179,43,.22); --wash-nila:rgba(47,69,224,.12);
@@ -16,6 +17,7 @@
 [data-theme="dark"]{
   --paper:#0F1209; --card:#191D11; --ink:#F2ECD8; --muted:#A69E86;
   --line:#2C3220; --nila:#91A4FF; --coral:#FF8161; --gold:#F2C14E; --moss:#8FBE9C;
+  --teal:#7FD6CF; --clay:#E8916B; --plum:#C4A3E3;
   --accent:#E28B5D; --on-accent:#211E15;
   --tok-kw:#E28B5D; --tok-fn:#91A4FF; --tok-str:#8FBE9C; --tok-num:#F2C14E; --tok-com:#A69E86;
   --wash-gold:rgba(243,179,43,.10); --wash-nila:rgba(47,69,224,.16);
@@ -51,9 +53,15 @@ img{max-width:100%}
 .tone-nila{--tone:var(--nila);--tone-ink:#FFFFFF}
 .tone-coral{--tone:var(--coral);--tone-ink:#FFFFFF}
 .tone-moss{--tone:var(--moss);--tone-ink:#FFFFFF}
+.tone-teal{--tone:var(--teal);--tone-ink:#FFFFFF}
+.tone-clay{--tone:var(--clay);--tone-ink:#FFFFFF}
+.tone-plum{--tone:var(--plum);--tone-ink:#FFFFFF}
 [data-theme="dark"] .tone-nila{--tone-ink:#0F1626}
 [data-theme="dark"] .tone-coral{--tone-ink:#2A130C}
 [data-theme="dark"] .tone-moss{--tone-ink:#0D1A11}
+[data-theme="dark"] .tone-teal{--tone-ink:#0B2725}
+[data-theme="dark"] .tone-clay{--tone-ink:#2C140B}
+[data-theme="dark"] .tone-plum{--tone-ink:#1E132B}
 
 /* ---------- floating Incung glyphs ---------- */
 .floaties{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}

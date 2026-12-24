@@ -4,8 +4,14 @@ tutorial/en/koto-payang/** text eol=lf
 tutorial/id/koto-payang/** text eol=lf
 tutorial/en/rawang/** text eol=lf
 tutorial/id/rawang/** text eol=lf
+tutorial/en/semurup/** text eol=lf
+tutorial/id/semurup/** text eol=lf
 tutorial/en/siulak/** text eol=lf
 tutorial/id/siulak/** text eol=lf
+tutorial/en/sungai-liuk/** text eol=lf
+tutorial/id/sungai-liuk/** text eol=lf
+tutorial/en/sungai-penuh/** text eol=lf
+tutorial/id/sungai-penuh/** text eol=lf
 
 # The generated grammars and the extension catalogue are compared byte for
 # byte by the offline suite. Without this, a Windows checkout gets CRLF and the
@@ -26,6 +32,8 @@ dialects/src/*.csv text eol=lf
 site/*.html text eol=lf
 site/*.css text eol=lf
 site/*.js text eol=lf
+site/playground/*.html text eol=lf
+site/playground/*.js text eol=lf
 site/fonts/OFL.txt text eol=lf
 
 # The shell launchers must stay LF so macOS and Linux can run them; the

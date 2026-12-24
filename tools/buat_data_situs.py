@@ -25,14 +25,17 @@ sys.path.insert(0, str(ROOT))
 import kerincilang  # noqa: E402
 
 SITE = ROOT / "site"
-DIALECTS = ("siulak", "koto-payang", "rawang")
+DIALECTS = ("siulak", "koto-payang", "rawang", "semurup",
+            "sungai-liuk", "sungai-penuh")
 EXAMPLES = (
     ("contoh", "contoh.krc", "Basics", "Dasar"),
     ("contoh-daftar", "contoh-daftar.krc", "Lists", "Daftar"),
     ("contoh-peta", "contoh-peta.krc", "Maps", "Peta"),
     ("contoh-teks", "contoh-teks.krc", "Text", "Teks"),
 )
-TONES = {"siulak": "gold", "koto-payang": "nila", "rawang": "moss"}
+TONES = {"siulak": "gold", "koto-payang": "nila", "rawang": "moss",
+         "semurup": "teal", "sungai-liuk": "clay",
+         "sungai-penuh": "plum"}
 
 
 def _env():

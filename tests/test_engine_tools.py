@@ -136,7 +136,8 @@ def test_locations():
 def test_diagnose():
     check(kerincilang.diagnose("barang x = 1\nnyetak x") == [],
           "valid legacy source has no diagnostics")
-    for code in ("siulak", "koto-payang", "rawang"):
+    for code in ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+                 "sungai-penuh"):
         src, _ = source_for(code)
         diags = kerincilang.diagnose(src)
         check(diags == [], "valid %s source has no diagnostics" % code, diags)
@@ -186,7 +187,8 @@ def test_diagnose():
     check(diags and diags[0]["code"] == "msg.syntax.try_requires_catch",
           "try without catch is diagnosed", diags)
 
-    for code in ("siulak", "koto-payang", "rawang"):
+    for code in ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+                 "sungai-penuh"):
         vocab = load_dialect(code).vocab
         src = "# dialek: %s\n%s x = @\n" % (code, vocab.word("kw.var"))
         diags = kerincilang.diagnose(src)
@@ -198,7 +200,8 @@ def test_diagnose():
               diags)
 
     for example in examples_data()["examples"]:
-        for code in ("siulak", "koto-payang", "rawang"):
+        for code in ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+                 "sungai-penuh"):
             src = example["dialects"][code]["code"]
             diags = kerincilang.diagnose(src)
             check(diags == [], "example %s/%s has no diagnostics"
@@ -284,7 +287,8 @@ def test_formatter():
                                             "diagnostics": []},
           "empty source formats to empty")
 
-    for code in ("siulak", "koto-payang", "rawang"):
+    for code in ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+                 "sungai-penuh"):
         src, vocab = source_for(code)
         first = kerincilang.format_source(src)
         check(first["diagnostics"] == [], "formatter accepts %s source" % code, first)
@@ -302,7 +306,8 @@ def test_formatter():
               ((rc1, out1, err1), (rc2, out2, err2)))
 
     for example in examples_data()["examples"]:
-        for code in ("siulak", "koto-payang", "rawang"):
+        for code in ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+                 "sungai-penuh"):
             src = example["dialects"][code]["code"]
             formatted = kerincilang.format_source(src)
             check(formatted["diagnostics"] == [],
@@ -505,7 +510,8 @@ def test_debugger_errors_and_caps():
           "long strings are truncated", last_globals.get("teks"))
 
     # Headerless dialect selection by code, and dialect error messages.
-    for code in ("siulak", "koto-payang", "rawang"):
+    for code in ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+                 "sungai-penuh"):
         vocab = load_dialect(code).vocab
         w = vocab.word
         program = ("%s a = 6\n"

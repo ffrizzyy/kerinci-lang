@@ -442,8 +442,10 @@ def test_extension_metadata():
     extension = json.loads(read(os.path.join(ROOT, "vscode-extension",
                                              "package.json")))
     description = extension.get("description", "")
-    check(all(name in description for name in ("Siulak", "Koto Payang", "Rawang")),
-          "extension description names all three dialects", description)
+    check(all(name in description for name in
+              ("Siulak", "Koto Payang", "Rawang", "Semurup", "Sungai Liuk",
+               "Sungai Penuh")),
+          "extension description names all six dialects", description)
     readme = read(os.path.join(ROOT, "vscode-extension", "README.md"))
     check("union" in readme.lower(), "extension README explains the union rule")
     check("picker" in readme.lower(),
