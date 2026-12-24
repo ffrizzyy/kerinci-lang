@@ -123,7 +123,7 @@ def ensure_header(code, code_name):
     return "# dialek: %s\n%s" % (code_name, code)
 
 
-DEPTH_RE = re.compile(r"\((?:lebih dari|lebeuh darui) \d+\)")
+DEPTH_RE = re.compile(r"\(([^()]*?) (?:80|400)\)")
 
 
 def normalize_depth(text):

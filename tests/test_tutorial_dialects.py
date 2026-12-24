@@ -4,6 +4,7 @@ Run with: python3 tests/test_tutorial_dialects.py
 """
 import contextlib
 import io
+import json
 import os
 import pathlib
 import re
@@ -743,6 +744,21 @@ def test_failed_build_is_transactional():
               (result.returncode, tree_files(out), result.stderr[-300:]))
 
 
+def test_depth_normalization():
+    problems = []
+    for path in sorted(pathlib.Path(ROOT, "dialects").glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        template = (data.get("messages") or {}).get("msg.call.depth")
+        if not template:
+            continue
+        old = sinkron_tutorial.normalize_depth(template.replace("{max}", "80"))
+        new = sinkron_tutorial.normalize_depth(template.replace("{max}", "400"))
+        if old != new or "400" not in new:
+            problems.append((path.name, template, old, new))
+    check(not problems, "every dialect depth message normalizes across Python versions",
+          problems)
+
+
 def main_test():
     test_determinism()
     test_committed_tree()
@@ -752,6 +768,7 @@ def main_test():
     test_generated_blocks_run()
     test_helper_files()
     test_normalized_equivalence()
+    test_depth_normalization()
     test_fallbacks()
     test_headers()
     test_links_and_index()
