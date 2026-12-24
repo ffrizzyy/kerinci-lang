@@ -120,7 +120,7 @@
 - [x] Tag and publish `v0.6.2` (revision 2 as a draft; revision 3 is `approved`
       after the release)
 
-## Milestone 11: v0.7.0, six approved dialects and the browser compiler
+## Milestone 11: v0.7.0, six approved dialects and the browser compiler (released 2026-12-24)
 
 - [x] Siulak revision 3 `approved`: all 137 rows reviewed; `type.bool`,
       `fn.range`, and `reserved.error` corrected; worksheet speaker confirmed on
@@ -144,7 +144,7 @@
       ZIP/JSON projects, share links, autosave, offline PWA; site quick runner
 - [x] Launcher window, starter pack, standalone Windows/macOS/Linux apps, and
       Incung brand assets
-- [ ] Tag and publish `v0.7.0` **(release task in progress)**
+- [x] Tag and publish `v0.7.0`
 
 ## Known limitations
 
