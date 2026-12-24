@@ -26,7 +26,10 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+TOOLS = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
 import kerincilang  # noqa: E402
 from kerincilang import LangError  # noqa: E402
 
@@ -641,7 +644,12 @@ def build(code, prose="semua", out_root=None, source_root=None):
         for src in baseline[axis]:
             dest = out_root / axis / code / src.name
             if src.name == GLOSSARY_NAMES[axis]:
-                contents[dest] = _glossary_stub(axis, code, name, status)
+                if status == "approved":
+                    import buat_glosarium
+                    contents[dest] = buat_glosarium.build_dialect(
+                        target_dialect, axis)
+                else:
+                    contents[dest] = _glossary_stub(axis, code, name, status)
                 continue
             text, runnable = _render_file(
                 src, dest, source_vocab, target_vocab, source_maps,

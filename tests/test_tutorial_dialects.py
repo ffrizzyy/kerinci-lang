@@ -506,7 +506,7 @@ def test_headers():
           {"headered": headered, "problems": problems[:5]})
 
 
-# ---- 10. links, index, and glossary stubs --------------------------------
+# ---- 10. links, index, and full glossaries --------------------------------
 def anchors(text):
     found, fenced = set(), False
     for line in text.split("\n"):
@@ -558,19 +558,52 @@ def test_links_and_index():
     if "](../../en/koto-payang/README.md)" not in id_readme:
         problems.append("the Indonesian index does not link the English tree")
 
-    en_stub = read_text(generated_dir("en") / "glossary.md")
-    id_stub = read_text(generated_dir("id") / "glosarium.md")
-    if "## Error messages" not in en_stub:
-        problems.append("the English glossary stub has no error-messages anchor")
-    if "## Kesalahan" not in id_stub:
-        problems.append("the Indonesian glossary stub has no kesalahan anchor")
-    if "](../../glossary.md#error-messages)" not in en_stub:
-        problems.append("the English glossary stub does not link the Siulak glossary")
-    if "](../../id/glosarium.md)" not in id_stub:
-        problems.append("the Indonesian glossary stub does not link the Siulak glossary")
+    en_glossary = read_text(generated_dir("en") / "glossary.md")
+    id_glossary = read_text(generated_dir("id") / "glosarium.md")
+    if "## Error messages" not in en_glossary:
+        problems.append("the English glossary has no error-messages section")
+    if "## Kesalahan" not in id_glossary:
+        problems.append("the Indonesian glossary has no kesalahan section")
+    if "](../../glossary.md)" not in en_glossary:
+        problems.append("the English glossary does not link the Siulak glossary")
+    if "](../../id/glosarium.md)" not in id_glossary:
+        problems.append("the Indonesian glossary does not link the Siulak glossary")
 
-    check(not problems, "every link, index lesson, and glossary stub resolves",
+    check(not problems, "every link, index lesson, and glossary resolves",
           problems[:8])
+
+
+def test_full_glossaries():
+    problems = []
+    codes = ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
+             "sungai-penuh")
+    for code in codes:
+        dialect = load_dialect(code)
+        words = sorted(set(dialect.words.values()))
+        for axis, name, error_heading, mode_heading in (
+                ("en", "glossary.md", "## Error messages", "## File modes"),
+                ("id", "glosarium.md", "## Kesalahan", "## Mode berkas")):
+            path = pathlib.Path(ROOT) / "tutorial" / axis / code / name
+            if not path.exists():
+                problems.append("%s/%s: missing" % (axis, code))
+                continue
+            text = read_text(path).replace("\r\n", "\n")
+            if error_heading not in text:
+                problems.append("%s/%s: missing %r" % (axis, code, error_heading))
+            if mode_heading not in text:
+                problems.append("%s/%s: missing %r" % (axis, code, mode_heading))
+            if "not generated yet" in text or "belum dibuat" in text:
+                problems.append("%s/%s: still a stub" % (axis, code))
+            for word in words:
+                if "`%s`" % word not in text:
+                    problems.append("%s/%s: missing word %s"
+                                    % (axis, code, word))
+            for message in dialect.messages.values():
+                if message not in text:
+                    problems.append("%s/%s: missing message %r"
+                                    % (axis, code, message[:50]))
+    check(not problems, "all dialect glossaries list every word and message",
+          problems[:10])
 
 
 # ---- 11. prose fidelity ---------------------------------------------------
@@ -678,6 +711,8 @@ def make_full_repo(base):
                     ignore=shutil.ignore_patterns("__pycache__"))
     (repo / "tools").mkdir()
     shutil.copy2(TOOL, repo / "tools" / "sinkron_tutorial.py")
+    shutil.copy2(os.path.join(ROOT, "tools", "buat_glosarium.py"),
+                 repo / "tools" / "buat_glosarium.py")
     copy_baseline(repo)
     return repo
 
@@ -720,6 +755,7 @@ def main_test():
     test_fallbacks()
     test_headers()
     test_links_and_index()
+    test_full_glossaries()
     test_prose_fidelity()
     test_usage_errors()
     test_failed_build_is_transactional()

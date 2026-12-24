@@ -174,10 +174,206 @@ def build(lang):
     return "\n".join(out)
 
 
-(ROOT / "tutorial" / "glossary.md").write_text(build("en"), encoding="utf-8")
-languages = "English"
-if (ROOT / "tutorial" / "id").is_dir():            # the Indonesian copy is optional
-    (ROOT / "tutorial" / "id" / "glosarium.md").write_text(build("id"), encoding="utf-8")
-    languages = "English + Indonesian"
-print(f"glossary written ({languages}): {len(KEYWORDS)} special words, "
-      f"{len(COMPARISONS)} comparisons, {len(FUNCTIONS)} functions")
+MODE_INFO = [
+    ("mode.read",
+     "mode baca: membuka berkas untuk dibaca; dipakai sebagai argumen kedua `{open}`",
+     "read mode: open a file for reading; used as the second argument of `{open}`"),
+    ("mode.write",
+     "mode tulis: membuat atau mengganti isi berkas; dipakai sebagai argumen kedua `{open}`",
+     "write mode: create or replace a file's contents; used as the second argument of `{open}`"),
+    ("mode.append",
+     "mode tambah: menambah isi di ujung berkas; dipakai sebagai argumen kedua `{open}`",
+     "append mode: add to the end of a file; used as the second argument of `{open}`"),
+]
+
+TYPE_ROWS = [
+    ("type.int", "whole number", "bilangan bulat"),
+    ("type.float", "decimal number", "desimal"),
+    ("type.str", "text", "teks"),
+    ("type.list", "list", "daftar"),
+    ("type.map", "map", "peta"),
+    ("type.func", "function", "fungsi"),
+    ("type.null", "no value", "tidak ada nilai"),
+    ("type.file", "open file", "berkas terbuka"),
+    ("type.bool", "true / false", "benar / salah"),
+]
+
+
+def _table_ids(prefix, rows):
+    by_word = {word: id for id, word in kerincilang.LEGACY_WORDS.items()
+               if id.startswith(prefix)}
+    return {row[0]: by_word[row[0]] for row in rows}
+
+
+KEYWORD_IDS = _table_ids("kw.", KEYWORDS)
+FUNCTION_IDS = _table_ids("fn.", FUNCTIONS)
+RESERVED_IDS = _table_ids("reserved.", RESERVED)
+COMPARISON_IDS = {word: id for id, (word, _symbol)
+                  in kerincilang.LEGACY_OPERATORS.items()}
+
+
+def _localize_meaning(text, target_words, id):
+    if id == "kw.else":
+        text = text.replace("`lain kalu`",
+                            "`%s %s`" % (target_words["kw.else"],
+                                         target_words["kw.if"]))
+    elif id == "kw.in":
+        text = text.replace("`untuk`", "`%s`" % target_words["kw.for"])
+    elif id == "kw.catch":
+        text = text.replace("`cubo`", "`%s`" % target_words["kw.try"])
+    elif id == "fn.read":
+        text = text.replace('`"baco"`', '`"%s"`' % target_words["mode.read"])
+    elif id == "fn.write":
+        text = text.replace('`"tulis"`', '`"%s"`' % target_words["mode.write"])
+    return text
+
+
+def build_dialect(dialect, lang):
+    """Build the full glossary for an approved dialect in one language."""
+    if lang not in ("en", "id"):
+        raise ValueError("unknown glossary language: %s" % lang)
+    en = lang == "en"
+    t = (lambda e, i: e if en else i)
+    code, name = dialect.code, dialect.name
+    words = dialect.words
+    target_vocab = dialect.vocab
+    source_vocab = kerincilang.LegacySiulak()
+    siulak_link = "../../glossary.md" if en else "../../id/glosarium.md"
+
+    def example(text):
+        return kerincilang.rewrite_dialect_words(
+            text, source_vocab, target_vocab)[0]
+
+    out = [t("# Glossary", "# Glosarium"), "",
+           t("This is the full glossary for **%s** (status: `%s`, revision %d), "
+             "generated from `dialects/%s.json` and `core/ids.json`. It lists "
+             "every special word, comparison, built-in function, reserved word, "
+             "type name, file mode, and all %d error messages in the %s dialect. "
+             "For the original Siulak reference, see the [Siulak glossary](%s)."
+             % (name, dialect.status, dialect.revision, code,
+                len(dialect.messages), name, siulak_link),
+             "Ini glosarium lengkap untuk **%s** (status: `%s`, revisi %d), "
+             "dibuat dari `dialects/%s.json` dan `core/ids.json`. Glosarium ini "
+             "memuat semua kata khusus, perbandingan, fungsi bawaan, kata yang "
+             "dicadangkan, nama jenis, mode berkas, dan seluruh %d pesan "
+             "kesalahan dalam dialek %s. Untuk acuan Siulak asli, lihat "
+             "[glosarium Siulak](%s)."
+             % (name, dialect.status, dialect.revision, code,
+                len(dialect.messages), name, siulak_link)), "",
+           t("## Special words (cannot be used as variable names)",
+             "## Kata khusus (tidak boleh dipakai sebagai nama barang)"), "",
+           t("| %s | Meaning | Indonesian | Example |" % name,
+             "| %s | Arti | English | Contoh |" % name),
+           "|---|---|---|---|"]
+    for source_word, id_meaning, en_meaning, source_example in KEYWORDS:
+        id = KEYWORD_IDS[source_word]
+        i = _localize_meaning(id_meaning, words, id)
+        e = _localize_meaning(en_meaning, words, id)
+        out.append("| `%s` | %s | %s | `%s` |"
+                   % (words[id], e if en else i, i if en else e,
+                      example(source_example)))
+
+    out += ["", t("## Comparison words", "## Kata perbandingan"), "",
+            t("Exactly the same as their symbols, and the two styles can be mixed.",
+              "Sama persis dengan simbolnya, dan boleh dicampur."), "",
+            t("| %s | Meaning | Indonesian | Symbol | Example |" % name,
+              "| %s | Arti | English | Simbol | Contoh |" % name),
+            "|---|---|---|---|---|"]
+    for source_word, id_meaning, en_meaning, symbol, source_example in COMPARISONS:
+        id = COMPARISON_IDS[source_word]
+        out.append("| `%s` | %s | %s | `%s` | `%s` |"
+                   % (words[id],
+                      en_meaning if en else id_meaning,
+                      id_meaning if en else en_meaning,
+                      symbol, example(source_example)))
+
+    out += ["", t("## Built-in functions", "## Fungsi bawaan"), "",
+            t("These are ordinary names, not special words, so you may create "
+              "your own variable or function with the same name; yours is used "
+              "in your program.",
+              "Ini nama biasa, bukan kata khusus, jadi kamu boleh membuat barang "
+              "atau fungsi dengan nama yang sama; milikmu akan dipakai di "
+              "programmu."), "",
+            t("| %s | Meaning | Indonesian | Example |" % name,
+              "| %s | Arti | English | Contoh |" % name),
+            "|---|---|---|---|"]
+    for source_word, id_meaning, en_meaning, source_example in FUNCTIONS:
+        id = FUNCTION_IDS[source_word]
+        i = _localize_meaning(id_meaning, words, id)
+        e = _localize_meaning(en_meaning, words, id)
+        out.append("| `%s` | %s | %s | `%s` |"
+                   % (words[id], e if en else i, i if en else e,
+                      example(source_example)))
+
+    out += ["", t("## Reserved words", "## Kata yang dicadangkan"), "",
+            t("Not used yet, but they cannot be used as names, so that programs "
+              "do not break in a later version.",
+              "Belum dipakai, tetapi tidak boleh dipakai sebagai nama supaya "
+              "program tidak rusak di versi berikutnya."), "",
+            t("| %s | Meaning | Indonesian |" % name,
+              "| %s | Arti | English |" % name), "|---|---|---|"]
+    for source_word, id_meaning, en_meaning in RESERVED:
+        id = RESERVED_IDS[source_word]
+        out.append("| `%s` | %s | %s |"
+                   % (words[id], en_meaning if en else id_meaning,
+                      id_meaning if en else en_meaning))
+
+    open_word = words["fn.open"]
+    out += ["", t("## File modes", "## Mode berkas"), "",
+            t("These words are passed as the second argument of `%s`." % open_word,
+              "Kata-kata ini dipakai sebagai argumen kedua `%s`." % open_word), "",
+            t("| %s | Meaning | Indonesian | Example |" % name,
+              "| %s | Arti | English | Contoh |" % name),
+            "|---|---|---|---|"]
+    for id, id_meaning, en_meaning in MODE_INFO:
+        out.append("| `%s` | %s | %s | `%s` |"
+                   % (words[id],
+                      en_meaning.format(open=open_word) if en
+                      else id_meaning.format(open=open_word),
+                      id_meaning.format(open=open_word) if en
+                      else en_meaning.format(open=open_word),
+                      '%s("a.txt", "%s")' % (open_word, words[id])))
+
+    type_word = words["fn.type"]
+    out += ["",
+            t("## Type names returned by `%s`" % type_word,
+              "## Nama jenis dari `%s`" % type_word), "",
+            t("| Value | Result |", "| Nilai | Hasil |"), "|---|---|"]
+    for id, en_value, id_value in TYPE_ROWS:
+        out.append("| %s | `%s` |"
+                   % (en_value if en else id_value, words[id]))
+
+    heading = "## Error messages" if en else "## Kesalahan"
+    intro = (
+        "The interpreter prints these messages in %s's own words. Placeholders "
+        "in braces are filled at runtime; the last two columns give the English "
+        "and Indonesian meaning." % name if en else
+        "Pesan-pesan ini dicetak oleh interpreter memakai kata-kata %s "
+        "sendiri. Placeholder dalam kurung kurawal diisi saat program berjalan; "
+        "dua kolom terakhir memberi arti bahasa Inggris dan Indonesia." % name)
+    table_head = ("| Message in %s | English | Indonesian |" % name if en
+                  else "| Pesan dalam %s | Inggris | Indonesia |" % name)
+    out += ["", heading, "", intro, "", table_head, "|---|---|---|"]
+    for id, entry in kerincilang.CATALOG["ids"].items():
+        if not id.startswith("msg."):
+            continue
+        message = dialect.messages[id].replace("|", "\\|")
+        english = entry.get("en", "").replace("|", "\\|")
+        indonesian = entry.get("id_gloss", "").replace("|", "\\|")
+        out.append("| `%s` | %s | %s |" % (message, english, indonesian))
+    return "\n".join(out) + "\n"
+
+
+def main():
+    (ROOT / "tutorial" / "glossary.md").write_text(build("en"), encoding="utf-8")
+    languages = "English"
+    if (ROOT / "tutorial" / "id").is_dir():            # the Indonesian copy is optional
+        (ROOT / "tutorial" / "id" / "glosarium.md").write_text(build("id"),
+                                                               encoding="utf-8")
+        languages = "English + Indonesian"
+    print(f"glossary written ({languages}): {len(KEYWORDS)} special words, "
+          f"{len(COMPARISONS)} comparisons, {len(FUNCTIONS)} functions")
+
+
+if __name__ == "__main__":
+    main()
