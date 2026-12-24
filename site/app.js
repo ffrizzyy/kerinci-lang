@@ -9,7 +9,7 @@
   var META = {
     en: {
       title: "KerinciLang — write and run Kerinci code in your browser",
-      desc: "Write KerinciLang with words from the Kerinci language, switch between Siulak, Koto Payang, and Rawang, and run verified examples in your browser.",
+      desc: "A programming language in Kerinci words with six approved dialects. Write and run code in your browser, or download the app.",
       copied: "Copied",
       copy: "Copy",
       copyStatus: "Code copied to clipboard",
@@ -19,7 +19,7 @@
     },
     id: {
       title: "KerinciLang — tulis dan jalankan kode Kerinci di peramban",
-      desc: "Tulis KerinciLang dengan kata-kata bahasa Kerinci, ganti antara dialek Siulak, Koto Payang, dan Rawang, lalu jalankan contoh terverifikasi di peramban.",
+      desc: "Bahasa pemrograman dengan kata-kata Kerinci dan enam dialek resmi. Tulis dan jalankan kode di peramban, atau unduh aplikasinya.",
       copied: "Tersalin",
       copy: "Salin",
       copyStatus: "Kode disalin ke papan klip",
@@ -121,11 +121,17 @@
     if (!navSections.length) return;
     var marker = window.scrollY + Math.min(window.innerHeight * 0.22, 180);
     var current = navSections[0];
-    navSections.forEach(function (section) {
-      if (section.getBoundingClientRect().top + window.scrollY <= marker) {
-        current = section;
-      }
-    });
+    var atBottom = window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 2;
+    if (atBottom) {
+      current = navSections[navSections.length - 1];
+    } else {
+      navSections.forEach(function (section) {
+        if (section.getBoundingClientRect().top + window.scrollY <= marker) {
+          current = section;
+        }
+      });
+    }
     navLinks.forEach(function (link) {
       if (link.getAttribute("href") === "#" + current.id) {
         link.setAttribute("aria-current", "location");

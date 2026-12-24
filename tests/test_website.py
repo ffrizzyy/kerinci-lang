@@ -191,8 +191,12 @@ def test_structure_and_accessibility():
     for target in re.findall(r'class="nav".*?</nav>', text, re.S)[:1]:
         for href in re.findall(r'<a[^>]*href="#([^"]+)"', target):
             check('id="%s"' % href in text, "nav target #%s exists" % href)
-        check('<a href="playground/"' in target,
-              "navigation starts with the Playground compiler link")
+        check('<a href="#compiler"' in target,
+              "navigation starts with the Compiler section")
+    header = re.search(r"<header\b.*?</header>", text, re.S)
+    check(header is not None and
+          'class="btn small header-play" href="playground/"' in header.group(0),
+          "header links to the Playground")
 
     tablist = re.search(r'role="tablist".*?</div>', text, re.S)
     check(tablist is not None, "tablist exists")
@@ -230,13 +234,12 @@ def test_structure_and_accessibility():
           "the hero action starts the compiler")
     nav = re.search(r'<nav class="nav".*?</nav>', text, re.S)
     check(nav is not None and
-          re.search(r'<a href="playground/"><svg[^>]*>.*?data-en="Compiler"',
-                    nav.group(0), re.S) is not None,
-          "the Compiler nav link opens the Playground")
-    check(text.count('href="playground/"') >= 3 and
-          text.count('data-en="Open playground"') >= 2 and
-          text.count('data-id="Buka playground"') >= 2,
-          "homepage hero and quick runner link to the Playground")
+          re.search(r'<a href="#compiler"><span data-en="Compiler"', nav.group(0)) is not None,
+          "the Compiler nav link jumps to the on-page compiler")
+    check(text.count('href="playground/"') >= 2 and
+          text.count('data-en="Playground"') >= 2 and
+          text.count('data-id="Playground"') >= 2,
+          "header and hero link to the Playground")
     check(text.index('id="runner"') < text.index('class="viewer"'),
           "the live compiler comes before the static examples")
     check('<details class="examples" id="examples">' in text,

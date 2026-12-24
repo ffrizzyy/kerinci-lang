@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KerinciLang — a programming language in Kerinci words</title>
-<meta id="meta-desc" name="description" content="A programming language with words from the Kerinci language, written in Siulak, Koto Payang, and Rawang. Download the app, read the tutorial, and try verified examples.">
+<title>KerinciLang — write and run Kerinci code in your browser</title>
+<meta id="meta-desc" name="description" content="A programming language in Kerinci words with six approved dialects. Write and run code in your browser, or download the app.">
 <meta name="color-scheme" content="light dark">
 <meta id="theme-meta" name="theme-color" content="#F7F1E1">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ffrizzyy.github.io/kerinci-lang/">
-<meta property="og:title" content="KerinciLang — a programming language in Kerinci words">
-<meta property="og:description" content="A programming language with words from the Kerinci language, written in Siulak, Koto Payang, and Rawang.">
+<meta property="og:title" content="KerinciLang — write and run Kerinci code in your browser">
+<meta property="og:description" content="A programming language in Kerinci words with six approved dialects. Write and run code in your browser.">
 <meta property="og:image" content="https://ffrizzyy.github.io/kerinci-lang/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KerinciLang — a programming language in Kerinci words">
-<meta name="twitter:description" content="A programming language with words from the Kerinci language, written in Siulak, Koto Payang, and Rawang.">
+<meta name="twitter:title" content="KerinciLang — write and run Kerinci code in your browser">
+<meta name="twitter:description" content="A programming language in Kerinci words with six approved dialects. Write and run code in your browser.">
 <meta name="twitter:image" content="https://ffrizzyy.github.io/kerinci-lang/img/og.png">
 <link rel="canonical" href="https://ffrizzyy.github.io/kerinci-lang/">
 <link rel="icon" href="img/favicon.ico" sizes="16x16 32x32 48x48">
@@ -84,12 +84,16 @@
       <span class="vtag">v0.7.0</span>
     </a>
     <nav class="nav" aria-label="Page sections" data-en-aria="Page sections" data-id-aria="Bagian halaman">
-      <a href="playground/"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg><span data-en="Compiler" data-id="Kompiler">Compiler</span></a>
-      <a href="#kata"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg><span data-en="Words" data-id="Kata">Words</span></a>
-      <a href="#dialek"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg><span data-en="Dialects" data-id="Dialek">Dialects</span></a>
-      <a href="#mulai"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Get app" data-id="Aplikasi">Get app</span></a>
-      <a href="#belajar"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Learn" data-id="Belajar">Learn</span></a>
+      <a href="#compiler"><span data-en="Compiler" data-id="Kompiler">Compiler</span></a>
+      <a href="#kata"><span data-en="Words" data-id="Kata">Words</span></a>
+      <a href="#dialek"><span data-en="Dialects" data-id="Dialek">Dialects</span></a>
+      <a href="#mulai"><span data-en="Get started" data-id="Mulai">Get started</span></a>
+      <a href="#belajar"><span data-en="Learn" data-id="Belajar">Learn</span></a>
     </nav>
+    <a class="btn small header-play" href="playground/">
+      <svg class="i" aria-hidden="true"><use href="#i-braces"/></svg>
+      <span data-en="Playground" data-id="Playground">Playground</span>
+    </a>
     <div class="hactions">
       <div class="langseg" role="group" aria-label="Language" data-en-aria="Language" data-id-aria="Bahasa">
         <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
@@ -107,12 +111,12 @@
 </header>
 
 <main id="main" tabindex="-1">
-  <section class="hero wrap" id="compiler" aria-labelledby="compiler-title">
+  <section class="hero wrap" aria-labelledby="hero-title">
     <div class="hero-top">
       <div class="hero-copy">
-        <h1>KerinciLang</h1>
+        <h1 id="hero-title">KerinciLang</h1>
         <svg class="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M6 16 C 60 4, 110 22, 160 12 S 260 4, 314 14"/></svg>
-        <p class="lede" data-en="Write in Kerinci words, run it in your browser, and see the result instantly." data-id="Tulis dengan kata-kata Kerinci, jalankan di peramban, dan lihat hasilnya langsung.">Write in Kerinci words, run it in your browser, and see the result instantly.</p>
+        <p class="lede" data-en="Write in Kerinci words and run it in your browser." data-id="Tulis dengan kata-kata Kerinci dan jalankan di peramban.">Write in Kerinci words and run it in your browser.</p>
         <div class="facts">
           <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg>MIT</span>
           <span class="fact"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Python 3.9+</span>
@@ -122,22 +126,20 @@
       <div class="hero-actions">
         <a class="btn primary" href="#runner" data-runner-start>
           <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
-          <span data-en="Start compiler" data-id="Mulai kompiler">Start compiler</span>
+          <span data-en="Open compiler" data-id="Buka kompiler">Open compiler</span>
         </a>
         <a class="btn secondary" href="playground/">
           <svg class="i" aria-hidden="true"><use href="#i-braces"/></svg>
-          <span data-en="Open playground" data-id="Buka playground">Open playground</span>
-        </a>
-        <a class="btn secondary" href="#mulai">
-          <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
-          <span data-en="Get started" data-id="Mulai">Get started</span>
+          <span data-en="Playground" data-id="Playground">Playground</span>
         </a>
         <a class="btn icon" href="https://github.com/ffrizzyy/kerinci-lang" aria-label="KerinciLang on GitHub" data-en-aria="KerinciLang on GitHub" data-id-aria="KerinciLang di GitHub" rel="noopener" target="_blank">
           <svg class="i" aria-hidden="true"><use href="#i-github"/></svg>
         </a>
       </div>
     </div>
+  </section>
 
+  <section class="compiler wrap" id="compiler" aria-labelledby="compiler-title">
     <div class="compiler-head">
       <span class="ico-badge tone-coral" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span>
       <h2 id="compiler-title" data-en="Compiler" data-id="Kompiler">Compiler</h2>
@@ -151,17 +153,12 @@
       <div class="runner-launch" id="runner-launch">
         <span class="runner-ic" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span>
         <div class="runner-copy">
-          <strong data-en="Browser compiler" data-id="Kompiler peramban">Browser compiler</strong>
-          <span data-en="Write KerinciLang, press Run, see output. Code stays in this tab." data-id="Tulis KerinciLang, tekan Jalankan, lihat hasilnya. Kode tetap di tab ini.">Write KerinciLang, press Run, see output. Code stays in this tab.</span>
+          <strong data-en="Write KerinciLang, press Run, see the output." data-id="Tulis KerinciLang, tekan Jalankan, lihat hasilnya.">Write KerinciLang, press Run, see the output.</strong>
         </div>
         <button class="btn primary" id="runner-start" type="button">
           <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
           <span data-en="Open compiler" data-id="Buka kompiler">Open compiler</span>
         </button>
-        <a class="btn secondary" href="playground/">
-          <svg class="i" aria-hidden="true"><use href="#i-braces"/></svg>
-          <span data-en="Open playground" data-id="Buka playground">Open playground</span>
-        </a>
       </div>
       <div class="runner-app" id="runner-app" hidden>
         <div class="runner-bar">
@@ -231,14 +228,11 @@
       </div>
     </div>
 
-    <p class="hint"><span data-en="Want to run your own program? Download the app in" data-id="Ingin menjalankan program sendiri? Unduh aplikasinya di">Want to run your own program? Download the app in</span> <a href="#mulai" data-en="Get started" data-id="Mulai">Get started</a>.</p>
-
     <details class="examples" id="examples">
       <summary>
         <span class="ico-badge tone-gold" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
         <span class="examples-copy">
-          <strong data-en="Example library" data-id="Pustaka contoh">Example library</strong>
-          <span data-en="Inspect verified sample code and output." data-id="Lihat kode contoh terverifikasi dan hasilnya.">Inspect verified sample code and output.</span>
+          <strong data-en="Examples" data-id="Contoh">Examples</strong>
         </span>
         <svg class="i examples-chevron" aria-hidden="true"><use href="#i-arrow"/></svg>
       </summary>
@@ -548,10 +542,7 @@ icnirek
   <section class="block wrap reveal" id="kata">
     <div class="head">
       <span class="ico-badge tone-gold" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
-      <h2 data-en="Reads like Kerinci" data-id="Terbaca seperti Kerinci">Reads like Kerinci</h2>
-      <a class="ghost-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-en-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-id-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/glosarium.md" target="_blank" rel="noopener">
-        <svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Glossary" data-id="Glosarium">Glossary</span>
-      </a>
+      <h2 data-en="Words" data-id="Kata">Words</h2>
     </div>
     <div class="word-grid">
       <article class="word-card">
@@ -585,9 +576,6 @@ icnirek
     <div class="head">
       <span class="ico-badge tone-nila" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
       <h2 data-en="Dialects" data-id="Dialek">Dialects</h2>
-      <a class="ghost-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/docs/09-adding-a-dialect.md" target="_blank" rel="noopener">
-        <svg class="i" aria-hidden="true"><use href="#i-braces"/></svg><span data-en="Add a dialect" data-id="Tambah dialek">Add a dialect</span>
-      </a>
     </div>
     <div class="dialect-grid">
       <article class="dialect-card tone-gold" data-dialect="siulak" data-status="approved">
@@ -687,10 +675,10 @@ icnirek
         <a class="ghost-link small" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/dialects/sungai-penuh.md" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg><span data-en="Notes" data-id="Catatan">Notes</span></a>
       </article>
     </div>
-    <div class="notes-strip">
-      <p class="note-item"><span class="note-ic tone-nila" aria-hidden="true"><svg><use href="#i-code"/></svg></span><span><code># dialek: &lt;kode&gt;</code> <span data-en="on line 1, or use" data-id="di baris 1, atau pakai">on line 1, or use</span> <code>--dialek</code>.</span></p>
-      <p class="note-item"><span class="note-ic tone-gold" aria-hidden="true"><svg><use href="#i-lock"/></svg></span><span data-en="No header keeps the frozen v0.5 Siulak default." data-id="Tanpa header tetap memakai bawaan Siulak v0.5 yang dibekukan.">No header keeps the frozen v0.5 Siulak default.</span></p>
-    </div>
+    <p class="dialect-note">
+      <span class="note-ic tone-nila" aria-hidden="true"><svg><use href="#i-code"/></svg></span>
+      <span><code># dialek: &lt;kode&gt;</code> <span data-en="on line 1, or" data-id="di baris 1, atau">on line 1, or</span> <code>--dialek</code><span data-en=". No header uses the frozen v0.5 Siulak default." data-id=". Tanpa header memakai bawaan Siulak v0.5 yang dibekukan.">. No header uses the frozen v0.5 Siulak default.</span></span>
+    </p>
   </section>
 
   <section class="block wrap reveal" id="mulai">
@@ -704,11 +692,6 @@ icnirek
           <div class="card-head">
             <span class="card-badge tone-gold" aria-hidden="true"><svg><use href="#i-laptop"/></svg></span>
             <h3 data-en="Standalone app" data-id="Aplikasi mandiri">Standalone app</h3>
-          </div>
-          <div class="os-row">
-            <span class="os-chip"><svg class="i" aria-hidden="true"><use href="#i-windows"/></svg>Windows</span>
-            <span class="os-chip"><span class="osglyph" aria-hidden="true">&#8984;</span>macOS</span>
-            <span class="os-chip"><svg class="i" aria-hidden="true"><use href="#i-terminal"/></svg>Linux</span>
           </div>
           <div class="asset-chips">
             <code class="mono-chip">KerinciLang-windows.exe</code>
@@ -725,13 +708,6 @@ icnirek
           </div>
           <div class="asset-chips">
             <code class="mono-chip">kerinci-mulai-0.7.0.zip</code>
-            <code class="mono-chip">Mulai.bat</code>
-            <code class="mono-chip">Mulai.command</code>
-            <code class="mono-chip">./mulai.sh</code>
-          </div>
-          <div class="tag-row">
-            <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>Python 3.9+</span>
-            <span class="pill"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Mode gelap</span>
           </div>
           <p class="card-note"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg><span data-en="Unzip, then double-click" data-id="Ekstrak, lalu klik dua kali">Unzip, then double-click</span></p>
           <a class="card-link" href="https://github.com/ffrizzyy/kerinci-lang/releases/latest" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Download" data-id="Unduh">Download</span></a>
@@ -749,11 +725,6 @@ icnirek
         <figure class="shot-card">
           <img src="img/launcher.png" width="1120" height="780" loading="lazy" alt="KerinciLang launcher window showing a program and its output" data-en-alt="KerinciLang launcher window showing a program and its output" data-id-alt="Jendela peluncur KerinciLang menampilkan sebuah program dan hasilnya">
         </figure>
-        <div class="steps" aria-label="Write, run, see output" data-en-aria="Write, run, see output" data-id-aria="Tulis, jalankan, lihat hasil">
-          <span class="step"><span class="step-ic tone-gold" aria-hidden="true"><svg><use href="#i-code"/></svg></span><span data-en="Write" data-id="Tulis">Write</span></span>
-          <span class="step"><span class="step-ic tone-coral" aria-hidden="true"><svg><use href="#i-play"/></svg></span>F5</span>
-          <span class="step"><span class="step-ic tone-moss" aria-hidden="true"><svg><use href="#i-terminal"/></svg></span><span data-en="Output" data-id="Hasil">Output</span></span>
-        </div>
       </div>
     </div>
   </section>
@@ -765,11 +736,11 @@ icnirek
     </div>
     <div class="learn-grid">
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/README.md" target="_blank" rel="noopener">
-        <span class="learn-ic tone-gold" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
         <span class="learn-label"><span data-en="Tutorial" data-id="Tutorial">Tutorial</span><span class="lang-tag">EN</span></span>
       </a>
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/README.md" target="_blank" rel="noopener">
-        <span class="learn-ic tone-coral" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-book"/></svg></span>
         <span class="learn-label"><span data-en="Tutorial" data-id="Tutorial">Tutorial</span><span class="lang-tag">ID</span></span>
       </a>
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-en-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/glossary.md" data-id-href="https://github.com/ffrizzyy/kerinci-lang/blob/main/tutorial/id/glosarium.md" target="_blank" rel="noopener">
@@ -777,11 +748,11 @@ icnirek
         <span class="learn-label"><span data-en="Glossary" data-id="Glosarium">Glossary</span></span>
       </a>
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/docs/03-syntax-design.md" target="_blank" rel="noopener">
-        <span class="learn-ic tone-moss" aria-hidden="true"><svg><use href="#i-code"/></svg></span>
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-code"/></svg></span>
         <span class="learn-label"><span data-en="Reference" data-id="Referensi">Reference</span></span>
       </a>
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/GETTING-STARTED.md" target="_blank" rel="noopener">
-        <span class="learn-ic tone-gold" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
         <span class="learn-label"><span data-en="Getting started" data-id="Panduan mulai">Getting started</span></span>
       </a>
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/docs/09-adding-a-dialect.md" target="_blank" rel="noopener">
@@ -789,11 +760,11 @@ icnirek
         <span class="learn-label"><span data-en="Add a dialect" data-id="Tambah dialek">Add a dialect</span></span>
       </a>
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
-        <span class="learn-ic tone-coral" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-heart"/></svg></span>
         <span class="learn-label"><span data-en="Contributing" data-id="Kontribusi">Contributing</span></span>
       </a>
       <a class="learn-link" href="https://github.com/ffrizzyy/kerinci-lang/tree/main/vscode-extension" target="_blank" rel="noopener">
-        <span class="learn-ic tone-moss" aria-hidden="true"><svg><use href="#i-braces"/></svg></span>
+        <span class="learn-ic tone-nila" aria-hidden="true"><svg><use href="#i-braces"/></svg></span>
         <span class="learn-label"><span data-en="VS Code extension" data-id="Ekstensi VS Code">VS Code extension</span></span>
       </a>
     </div>
