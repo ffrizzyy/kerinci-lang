@@ -4,6 +4,9 @@ name: standalone
 # install anything. Every run uploads the apps as artifacts; a tag push also
 # attaches them and the starter pack to the release named by the tag.
 
+permissions:
+  contents: write
+
 on:
   workflow_dispatch:
   push:
