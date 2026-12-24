@@ -347,9 +347,6 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(1.55rem,3.4vw,2.2r
   background:var(--card);color:var(--ink);font:.78rem var(--mono);padding:.42rem .5rem;
   resize:vertical;outline:none}
 .runner-input textarea:focus-visible{box-shadow:0 0 0 3px var(--nila)}
-.runner-privacy{display:flex;align-items:center;gap:.28rem;margin:0;white-space:nowrap;
-  font:700 .7rem var(--ui);color:var(--muted)}
-.runner-privacy .i{width:.85rem;height:.85rem;color:var(--moss)}
 @media(min-width:56rem){
   .runner-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
   .runner-out-pane{border-top:0;border-left:2px solid var(--line)}
@@ -373,14 +370,9 @@ html:not(.js) .runner{display:none}
 .pill .i{width:.78rem;height:.78rem}
 .pill.ok{border-color:var(--ink);background:var(--moss);color:#FFFFFF}
 [data-theme="dark"] .pill.ok{color:#0D1A11}
-.d-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
 .reviewer{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--muted)}
-.reviewer .i{width:.85rem;height:.85rem}
-.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;margin-top:auto}
-.tier{display:flex;flex-direction:column;gap:.05rem;border:1.5px solid var(--line);border-radius:10px;
-  background:var(--paper);padding:.4rem .45rem;text-align:center}
-.tlab{font:700 .62rem var(--ui);letter-spacing:.1em;color:var(--muted)}
-.tval{font:700 .78rem var(--mono);color:var(--ink)}
+.reviewer .i{width:.85rem;height:.85rem;flex:0 0 auto}
+.dialect-card .ghost-link{margin-top:auto}
 .dialect-note{display:flex;align-items:center;gap:.55rem;margin:.9rem 0 0;padding:.62rem .75rem;
   border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:.82rem;color:var(--muted)}
 .dialect-note code{font:.76rem var(--mono);background:var(--paper);border:1px solid var(--line);
@@ -524,7 +516,6 @@ footer{position:relative;z-index:1;border-top:2px solid var(--ink);background:va
   .runner-run{margin-left:auto}
   .runner-code{min-height:12rem}
   .runner-out{min-height:8rem}
-  .runner-privacy{margin-left:auto}
   .examples .code,.examples .output{max-height:16rem}
 }
 

@@ -313,23 +313,14 @@ def test_dialect_cards(data):
               (status, dialect.status))
         heading = re.search(r"<h3>([^<]+)</h3>", body)
         dcode = re.search(r'<code class="d-code">([^<]+)</code>', body)
-        revision = re.search(r'data-revision="(\d+)"', body)
         reviewer = re.search(
-            r'data-en="Reviewer"[^>]*>Reviewer</span>:\s*([^<]+)</span>', body)
+            r'data-en="Reviewed by"[^>]*>Reviewed by</span>\s*([^<]+)</span>', body)
         check(heading and html.unescape(heading.group(1)) == dialect.name,
               "%s name matches JSON" % code)
         check(dcode and dcode.group(1) == code, "%s code matches" % code)
-        check(revision and int(revision.group(1)) == dialect.revision,
-              "%s revision matches JSON" % code)
         check(reviewer and reviewer.group(1).strip() ==
               dialect.data.get("reviewer"),
               "%s reviewer matches JSON" % code, reviewer and reviewer.group(1))
-        tiers = {int(tier): (int(got), int(total)) for tier, got, total in
-                 re.findall(
-                     r'data-tier="(\d)"><span class="tlab">T\d</span>'
-                     r'<span class="tval">(\d+)/(\d+)</span>', body)}
-        check(tiers == dialect.report.tiers(),
-              "%s tier counts match the checker" % code, (tiers, dialect.report.tiers()))
         listed = data.get("dialects", {}).get(code, {})
         check(listed.get("status") == dialect.status and
               listed.get("revision") == dialect.revision and
