@@ -27,16 +27,16 @@
       engineDebugging: "Debugging…",
       engineError: "Engine error",
       engineTimeout: "Engine timed out",
-      bootFailedNotice: "The engine could not load. Check your connection, then press Run to try again.",
-      bootFailedAnnounce: "Engine failed to load. Check your connection and try Run again.",
-      bootTimeoutNotice: "The engine took more than 60 seconds to load. Check your connection, then press Run to try again.",
+      bootFailedNotice: "The engine could not load. Check your connection, then press Run.",
+      bootFailedAnnounce: "Engine failed to load. Check your connection, then press Run.",
+      bootTimeoutNotice: "Engine load timed out after 60 seconds. Check your connection, then press Run.",
       bootTimeoutAnnounce: "Engine load timed out. Press Run to try again.",
       bootTimeoutMeta: "Engine load timed out",
       engineFailedMeta: "Engine failed to load",
       workerUnsupportedNotice: "This browser does not support Web Workers, so code cannot run here.",
-      engineCrashNotice: "The engine stopped unexpectedly. Press Run to try again.",
+      engineCrashNotice: "The engine stopped unexpectedly. Press Run to retry.",
       engineCrashAnnounce: "Engine stopped unexpectedly.",
-      outputCrashNotice: "The engine stopped unexpectedly. Press Run to try again.",
+      outputCrashNotice: "The engine stopped unexpectedly. Press Run to retry.",
       emptyCodeNotice: "Nothing to run — the active file is empty.",
       waitingEngineMeta: "Waiting for the engine to load…",
       waitingEngineAnnounce: "Engine is loading. Your code will run when it is ready.",
@@ -47,16 +47,16 @@
       runFailedAnnounce: "Finished with errors in {ms}.",
       runStoppedAnnounce: "Run stopped.",
       runStoppedMeta: "Stopped",
-      runTimeoutNotice: "Timed out after 5 seconds. The engine was stopped.",
+      runTimeoutNotice: "Timed out after 5 seconds; engine stopped.",
       runTimeoutMeta: "Timed out after 5 s",
       runTimeoutAnnounce: "Run timed out after 5 seconds.",
       outputNoOutputNotice: "Program finished without printing anything.",
       outputFailedNotice: "Program finished with errors and no output.",
       outputStoppedNotice: "Run stopped.",
-      outputTimeoutNotice: "Timed out after 5 seconds. The engine was stopped.",
-      outputBootFailedNotice: "The engine could not load. Check your connection, then press Run to try again.",
-      outputBootTimeoutNotice: "The engine took more than 60 seconds to load. Check your connection, then press Run to try again.",
-      outputInitialPrompt: "Press Run to see program output here.",
+      outputTimeoutNotice: "Timed out after 5 seconds; engine stopped.",
+      outputBootFailedNotice: "The engine could not load. Check your connection, then press Run.",
+      outputBootTimeoutNotice: "Engine load timed out after 60 seconds. Check your connection, then press Run.",
+      outputInitialPrompt: "Press Run to see output.",
       outputClearedAnnounce: "Output cleared.",
       copyOk: "Output copied.",
       copyEmpty: "Nothing to copy yet.",
@@ -66,7 +66,7 @@
       dialectSelected: "{name} (picker)",
       dialectConflict: "{header} header → {picker} run",
       dialectUnknown: "Header “{name}” not recognised — using {fallback}",
-      conflictText: "Line 1 header says {header}, but the dialect picker says {picker}. Run uses {picker} for this run without changing your code; highlighting follows the header.",
+      conflictText: "The line 1 header says {header}, but the dialect picker says {picker}. Run uses {picker} without changing your code; highlighting follows the header.",
       cursorPos: "Ln {line}, Col {col}",
       cursorSelection: "Sel {n}",
       cursorSelectionMany: "Sel {n} · {c} cursors",
@@ -75,7 +75,7 @@
       problemInfo: "Info",
       problemHint: "Hint",
       runtimeErrorFallback: "Runtime error",
-      importUnsupported: "Import (ambik) is not available in the browser workspace. Run this file with the KerinciLang CLI app instead.",
+      importUnsupported: "Import (ambik) isn't supported in the browser. Run this file with the CLI app.",
       problemLocation: "{severity} · Ln {line}, Col {col}",
       renameFile: "Rename {name}",
       duplicateFile: "Duplicate {name}",
@@ -84,7 +84,7 @@
       newFileTitle: "New file",
       renameTitle: "Rename file",
       fileNameLabel: "File name",
-      fileNameHint: "Names end in .krc and can be up to 64 characters. Letters, digits, spaces, - and _ are safe.",
+      fileNameHint: "Names end in .krc (max 64 characters). Letters, digits, spaces, - and _ are safe.",
       createBtn: "Create",
       renameBtn: "Rename",
       cancelBtn: "Cancel",
@@ -124,24 +124,23 @@
       importTooLarge: "The project file is larger than the allowed workspace size.",
       importReadError: "The project file could not be read.",
       importConfirmTitle: "Import project?",
-      importConfirmMessage: "Import “{name}” ({files})? This replaces the current workspace files.",
+      importConfirmMessage: "Import “{name}” ({files})? This replaces your current files.",
       projectImportedAnnounce: "Project imported.",
       resetTitle: "Reset workspace?",
-      resetMessage: "Replace the current workspace with the starter example? Your files, input text, and layout will be reset.",
+      resetMessage: "Replace this workspace with the starter example? Files, input, and layout will be reset.",
       resetAnnounce: "Workspace reset.",
       stdinTooLarge: "Input is limited to 256 KB.",
-      exOpen: "Open in new tab",
+      exOpen: "Open",
       exSource: "Source",
-      exOutput: "Output",
-      exVariantsAria: "Dialect variant",
+      exDialectAria: "Dialect for {title}",
       exOpenAnnounce: "Opened example {title} ({dialect}) as {file}.",
       shortcutsEmpty: "No shortcuts match.",
       scGeneral: "General",
       scEditor: "Editor",
       scRun: "Run active file",
       scStop: "Stop running code",
-      scSave: "Save active file as .krc",
-      scOpen: "Open a .krc file",
+      scSave: "Save as .krc",
+      scOpen: "Open .krc file",
       scShortcuts: "Keyboard shortcuts",
       scFind: "Find and replace",
       scGoto: "Go to line",
@@ -154,7 +153,7 @@
       scUnfold: "Unfold block",
       resultClean: "No problems found.",
       formatNotReadyTitle: "Engine is not ready",
-      formatReadyNotice: "The engine is still loading. Try Format again when it is ready.",
+      formatReadyNotice: "Engine still loading. Try Format again when ready.",
       formatDoneAnnounce: "Formatted {name}.",
       formatUnchangedAnnounce: "{name} is already formatted.",
       formatFailedAnnounce: "Could not format {name} — fix the problems first.",
@@ -179,7 +178,7 @@
       debugStatusLimit: "Trace stopped at the 20,000 step limit",
       debugCounter: "Step {step} / {total}",
       debugNoteTraceTruncated: "The trace reached the 20,000 step limit; later steps are not recorded.",
-      debugNoteOutputTruncated: "Program output was shortened to 64 KB.",
+      debugNoteOutputTruncated: "Output shortened to 64 KB.",
       debugNoLocals: "No local variables at this step.",
       debugNoGlobals: "No global variables at this step.",
       debugNoStack: "No stack frames recorded.",
@@ -198,9 +197,9 @@
       scStepInto: "Step into",
       scStepOut: "Step out",
       scBreakpoint: "Toggle breakpoint on cursor line",
-      updateAvailableText: "A new version of Playground is ready. Reload to update.",
-      updateAvailableAnnounce: "A new version of Playground is ready.",
-      offlineUnsupportedNote: "Offline caching is not available in this browser; Playground still works while online.",
+      updateAvailableText: "A new version is ready. Reload to update.",
+      updateAvailableAnnounce: "A new version is ready.",
+      offlineUnsupportedNote: "Offline caching is unavailable; Playground still works online.",
       offlineAnnounce: "You are offline.",
       onlineAnnounce: "Back online.",
       installApp: "Install Playground app",
@@ -225,28 +224,28 @@
         entry: "The archive contains an unsupported file.",
         compression: "The archive uses an unsupported compression method.",
         missing: "A file listed in the archive project is missing.",
-        extra: "The archive contains a .krc file that the manifest does not list.",
+        extra: "The archive contains an unlisted .krc file.",
         duplicate: "The archive contains duplicate file names.",
         manifest: "The project.json manifest is not valid.",
         total: "The archive contents exceed the workspace size limit."
       },
-      shareMeta: "{files} · {chars} characters in the link",
-      shareWarn: "This link is long ({chars} characters) and may not open in every app or browser. If it fails, export a ZIP project instead.",
+      shareMeta: "{files} · {chars} characters in link",
+      shareWarn: "This link is long ({chars} characters) and may not open everywhere. Export a ZIP if it fails.",
       shareCopiedAnnounce: "Share link copied.",
-      shareCopyFailed: "Could not copy the link. Select it and copy manually.",
+      shareCopyFailed: "Could not copy the link. Select and copy it manually.",
       shareTooLargeTitle: "Link is too large",
-      shareTooLargeMessage: "This workspace is too large to fit in a share link. Export it as a ZIP project instead.",
+      shareTooLargeMessage: "This workspace is too large for a share link. Export a ZIP instead.",
       shareCodecError: "Share links are unavailable in this browser.",
       shareLoadTitle: "Open shared workspace?",
-      shareLoadMessage: "This link contains the workspace “{name}” ({files}). Opening it replaces your current files, input text, and layout.",
-      shareLoadBtn: "Open shared workspace",
+      shareLoadMessage: "This link contains “{name}” ({files}). Opening it replaces your current files, input, and layout.",
+      shareLoadBtn: "Open workspace",
       shareLoadedAnnounce: "Shared workspace opened.",
       shareKeptAnnounce: "Kept your current workspace.",
       shareInvalidTitle: "Could not open share link",
       shareInvalidIntro: "This share link is not valid:",
       shareBuildFailed: "The share link could not be created:",
       cmdGroupRun: "Run",
-      cmdGroupFile: "Files and projects",
+      cmdGroupFile: "Files",
       cmdGroupEditor: "Editor",
       cmdGroupView: "View",
       cmdGroupSettings: "Settings",
@@ -254,17 +253,17 @@
       cmdRun: "Run active file",
       cmdStop: "Stop running code",
       cmdFormat: "Format active file",
-      cmdShare: "Share workspace link…",
+      cmdShare: "Share workspace…",
       cmdCopyLink: "Copy share link",
       cmdNewFile: "New file…",
       cmdRenameFile: "Rename active file…",
       cmdDeleteFile: "Delete active file…",
       cmdOpenKrc: "Open .krc file…",
-      cmdSaveKrc: "Save active file as .krc",
-      cmdExportJson: "Export project JSON",
-      cmdImportJson: "Import project JSON",
-      cmdExportZip: "Export ZIP project",
-      cmdImportZip: "Import ZIP project",
+      cmdSaveKrc: "Save as .krc",
+      cmdExportJson: "Export JSON",
+      cmdImportJson: "Import JSON",
+      cmdExportZip: "Export ZIP",
+      cmdImportZip: "Import ZIP",
       cmdFind: "Find",
       cmdReplace: "Find and replace",
       cmdGoto: "Go to line",
@@ -275,19 +274,19 @@
       cmdPanel: "Toggle output panel",
       cmdExamples: "Open examples",
       cmdDialectNext: "Switch dialect → {name}",
-      cmdDialectAuto: "Dialect: Auto (header)",
+      cmdDialectAuto: "Dialect: Auto",
       cmdDialectSiulak: "Dialect: Siulak",
       cmdDialectKotoPayang: "Dialect: Koto Payang",
       cmdDialectRawang: "Dialect: Rawang",
       cmdDialectSemurup: "Dialect: Semurup",
       cmdDialectSungaiLiuk: "Dialect: Sungai Liuk",
       cmdDialectSungaiPenuh: "Dialect: Sungai Penuh",
-      cmdTheme: "Switch theme (light/dark)",
-      cmdLanguage: "Switch language (English/Indonesia)",
+      cmdTheme: "Switch theme",
+      cmdLanguage: "Switch language",
       cmdShortcuts: "Keyboard shortcuts",
       cmdLicenses: "Licenses",
       cmdReset: "Reset workspace…",
-      paletteEmpty: "No commands match.",
+      paletteEmpty: "No matching commands.",
       scPalette: "Command palette",
       projectErrors: {
         json: "The file is not valid JSON.",
@@ -326,9 +325,9 @@
       engineDebugging: "Men-debug…",
       engineError: "Kesalahan mesin",
       engineTimeout: "Mesin kehabisan waktu",
-      bootFailedNotice: "Mesin tidak dapat dimuat. Periksa koneksi Anda, lalu tekan Jalankan untuk mencoba lagi.",
-      bootFailedAnnounce: "Mesin gagal dimuat. Periksa koneksi Anda dan coba Jalankan lagi.",
-      bootTimeoutNotice: "Mesin memerlukan lebih dari 60 detik untuk dimuat. Periksa koneksi Anda, lalu tekan Jalankan untuk mencoba lagi.",
+      bootFailedNotice: "Mesin tidak dapat dimuat. Periksa koneksi, lalu tekan Jalankan.",
+      bootFailedAnnounce: "Mesin gagal dimuat. Periksa koneksi, lalu tekan Jalankan.",
+      bootTimeoutNotice: "Pemuatan mesin melewati 60 detik. Periksa koneksi, lalu tekan Jalankan.",
       bootTimeoutAnnounce: "Pemuatan mesin kehabisan waktu. Tekan Jalankan untuk mencoba lagi.",
       bootTimeoutMeta: "Pemuatan mesin kehabisan waktu",
       engineFailedMeta: "Mesin gagal dimuat",
@@ -346,16 +345,16 @@
       runFailedAnnounce: "Selesai dengan kesalahan dalam {ms}.",
       runStoppedAnnounce: "Proses dihentikan.",
       runStoppedMeta: "Dihentikan",
-      runTimeoutNotice: "Kehabisan waktu setelah 5 detik. Mesin dihentikan.",
+      runTimeoutNotice: "Kehabisan waktu setelah 5 detik; mesin dihentikan.",
       runTimeoutMeta: "Kehabisan waktu setelah 5 dtk",
       runTimeoutAnnounce: "Proses kehabisan waktu setelah 5 detik.",
       outputNoOutputNotice: "Program selesai tanpa mencetak apa pun.",
       outputFailedNotice: "Program selesai dengan kesalahan tanpa keluaran.",
       outputStoppedNotice: "Proses dihentikan.",
-      outputTimeoutNotice: "Kehabisan waktu setelah 5 detik. Mesin dihentikan.",
-      outputBootFailedNotice: "Mesin tidak dapat dimuat. Periksa koneksi Anda, lalu tekan Jalankan untuk mencoba lagi.",
-      outputBootTimeoutNotice: "Mesin memerlukan lebih dari 60 detik untuk dimuat. Periksa koneksi Anda, lalu tekan Jalankan untuk mencoba lagi.",
-      outputInitialPrompt: "Tekan Jalankan untuk melihat keluaran program di sini.",
+      outputTimeoutNotice: "Kehabisan waktu setelah 5 detik; mesin dihentikan.",
+      outputBootFailedNotice: "Mesin tidak dapat dimuat. Periksa koneksi, lalu tekan Jalankan.",
+      outputBootTimeoutNotice: "Pemuatan mesin melewati 60 detik. Periksa koneksi, lalu tekan Jalankan.",
+      outputInitialPrompt: "Tekan Jalankan untuk melihat keluaran.",
       outputClearedAnnounce: "Keluaran dibersihkan.",
       copyOk: "Keluaran disalin.",
       copyEmpty: "Belum ada yang bisa disalin.",
@@ -365,7 +364,7 @@
       dialectSelected: "{name} (pemilih)",
       dialectConflict: "header {header} → jalankan {picker}",
       dialectUnknown: "Header “{name}” tidak dikenali — memakai {fallback}",
-      conflictText: "Header baris 1 menyebut {header}, tetapi pemilih dialek menyebut {picker}. Jalankan memakai {picker} untuk proses ini tanpa mengubah kode Anda; pewarnaan mengikuti header.",
+      conflictText: "Header baris 1 menyebut {header}, tetapi pemilih dialek memilih {picker}. Jalankan memakai {picker} tanpa mengubah kode Anda; pewarnaan mengikuti header.",
       cursorPos: "Baris {line}, Kol {col}",
       cursorSelection: "Pilih {n}",
       cursorSelectionMany: "Pilih {n} · {c} kursor",
@@ -374,7 +373,7 @@
       problemInfo: "Info",
       problemHint: "Petunjuk",
       runtimeErrorFallback: "Kesalahan runtime",
-      importUnsupported: "Impor (ambik) tidak tersedia di ruang kerja peramban. Jalankan berkas ini dengan aplikasi CLI KerinciLang.",
+      importUnsupported: "Impor (ambik) tidak didukung di peramban. Jalankan berkas ini dengan aplikasi CLI.",
       problemLocation: "{severity} · Baris {line}, Kol {col}",
       renameFile: "Ganti nama {name}",
       duplicateFile: "Duplikat {name}",
@@ -383,7 +382,7 @@
       newFileTitle: "Berkas baru",
       renameTitle: "Ganti nama berkas",
       fileNameLabel: "Nama berkas",
-      fileNameHint: "Nama berakhiran .krc dan maksimal 64 karakter. Huruf, angka, spasi, - dan _ aman.",
+      fileNameHint: "Nama berakhiran .krc (maks. 64 karakter). Huruf, angka, spasi, - dan _ aman.",
       createBtn: "Buat",
       renameBtn: "Ganti nama",
       cancelBtn: "Batal",
@@ -423,23 +422,22 @@
       importTooLarge: "Berkas proyek lebih besar dari ukuran ruang kerja yang diizinkan.",
       importReadError: "Berkas proyek tidak dapat dibaca.",
       importConfirmTitle: "Impor proyek?",
-      importConfirmMessage: "Impor “{name}” ({files})? Ini menggantikan berkas ruang kerja saat ini.",
+      importConfirmMessage: "Impor “{name}” ({files})? Ini menggantikan berkas Anda saat ini.",
       projectImportedAnnounce: "Proyek diimpor.",
       resetTitle: "Atur ulang ruang kerja?",
-      resetMessage: "Ganti ruang kerja saat ini dengan contoh awal? Berkas, teks masukan, dan tata letak Anda akan diatur ulang.",
+      resetMessage: "Ganti ruang kerja dengan contoh awal? Berkas, masukan, dan tata letak akan diatur ulang.",
       resetAnnounce: "Ruang kerja diatur ulang.",
       stdinTooLarge: "Masukan dibatasi 256 KB.",
-      exOpen: "Buka di tab baru",
+      exOpen: "Buka",
       exSource: "Sumber",
-      exOutput: "Keluaran",
-      exVariantsAria: "Varian dialek",
+      exDialectAria: "Dialek untuk {title}",
       exOpenAnnounce: "Membuka contoh {title} ({dialect}) sebagai {file}.",
       shortcutsEmpty: "Tidak ada pintasan yang cocok.",
       scGeneral: "Umum",
       scEditor: "Editor",
       scRun: "Jalankan berkas aktif",
       scStop: "Hentikan kode yang berjalan",
-      scSave: "Simpan berkas aktif sebagai .krc",
+      scSave: "Simpan sebagai .krc",
       scOpen: "Buka berkas .krc",
       scShortcuts: "Pintasan papan ketik",
       scFind: "Cari dan ganti",
@@ -478,7 +476,7 @@
       debugStatusLimit: "Jejak berhenti di batas 20.000 langkah",
       debugCounter: "Langkah {step} / {total}",
       debugNoteTraceTruncated: "Jejak mencapai batas 20.000 langkah; langkah berikutnya tidak direkam.",
-      debugNoteOutputTruncated: "Keluaran program dipendekkan ke 64 KB.",
+      debugNoteOutputTruncated: "Keluaran dipendekkan ke 64 KB.",
       debugNoLocals: "Tidak ada variabel lokal pada langkah ini.",
       debugNoGlobals: "Tidak ada variabel global pada langkah ini.",
       debugNoStack: "Tidak ada bingkai tumpukan tercatat.",
@@ -497,9 +495,9 @@
       scStepInto: "Masuk langkah",
       scStepOut: "Keluar langkah",
       scBreakpoint: "Alihkan titik henti di baris kursor",
-      updateAvailableText: "Versi baru Playground tersedia. Muat ulang untuk memperbarui.",
-      updateAvailableAnnounce: "Versi baru Playground tersedia.",
-      offlineUnsupportedNote: "Cache luring tidak tersedia di peramban ini; Playground tetap berjalan saat daring.",
+      updateAvailableText: "Versi baru siap. Muat ulang untuk memperbarui.",
+      updateAvailableAnnounce: "Versi baru siap.",
+      offlineUnsupportedNote: "Cache luring tidak tersedia; Playground tetap berjalan saat daring.",
       offlineAnnounce: "Anda sedang luring.",
       onlineAnnounce: "Kembali daring.",
       installApp: "Pasang aplikasi Playground",
@@ -524,28 +522,28 @@
         entry: "Arsip berisi berkas yang tidak didukung.",
         compression: "Arsip memakai metode kompresi yang tidak didukung.",
         missing: "Berkas yang tercantum dalam proyek arsip tidak ada.",
-        extra: "Arsip berisi berkas .krc yang tidak tercantum dalam manifes.",
+        extra: "Arsip berisi berkas .krc yang tidak tercantum di manifes.",
         duplicate: "Arsip berisi nama berkas ganda.",
         manifest: "Manifes project.json tidak valid.",
         total: "Isi arsip melebihi batas ukuran ruang kerja."
       },
       shareMeta: "{files} · {chars} karakter di tautan",
-      shareWarn: "Tautan ini panjang ({chars} karakter) dan mungkin tidak terbuka di setiap aplikasi atau peramban. Jika gagal, ekspor proyek ZIP saja.",
+      shareWarn: "Tautan ini panjang ({chars} karakter) dan mungkin tidak terbuka di semua aplikasi. Jika gagal, ekspor ZIP saja.",
       shareCopiedAnnounce: "Tautan berbagi disalin.",
       shareCopyFailed: "Tidak dapat menyalin tautan. Pilih dan salin secara manual.",
       shareTooLargeTitle: "Tautan terlalu besar",
-      shareTooLargeMessage: "Ruang kerja ini terlalu besar untuk dimasukkan ke tautan berbagi. Ekspor sebagai proyek ZIP saja.",
+      shareTooLargeMessage: "Ruang kerja ini terlalu besar untuk tautan berbagi. Ekspor ZIP saja.",
       shareCodecError: "Tautan berbagi tidak tersedia di peramban ini.",
       shareLoadTitle: "Buka ruang kerja bersama?",
-      shareLoadMessage: "Tautan ini berisi ruang kerja “{name}” ({files}). Membukanya menggantikan berkas, teks masukan, dan tata letak Anda saat ini.",
-      shareLoadBtn: "Buka ruang kerja bersama",
+      shareLoadMessage: "Tautan ini berisi “{name}” ({files}). Membukanya menggantikan berkas, masukan, dan tata letak Anda saat ini.",
+      shareLoadBtn: "Buka ruang kerja",
       shareLoadedAnnounce: "Ruang kerja bersama dibuka.",
       shareKeptAnnounce: "Tetap memakai ruang kerja Anda saat ini.",
       shareInvalidTitle: "Tidak dapat membuka tautan berbagi",
       shareInvalidIntro: "Tautan berbagi ini tidak valid:",
       shareBuildFailed: "Tautan berbagi tidak dapat dibuat:",
       cmdGroupRun: "Jalankan",
-      cmdGroupFile: "Berkas dan proyek",
+      cmdGroupFile: "Berkas",
       cmdGroupEditor: "Editor",
       cmdGroupView: "Tampilan",
       cmdGroupSettings: "Pengaturan",
@@ -553,17 +551,17 @@
       cmdRun: "Jalankan berkas aktif",
       cmdStop: "Hentikan kode yang berjalan",
       cmdFormat: "Rapikan berkas aktif",
-      cmdShare: "Bagikan tautan ruang kerja…",
+      cmdShare: "Bagikan ruang kerja…",
       cmdCopyLink: "Salin tautan berbagi",
       cmdNewFile: "Berkas baru…",
       cmdRenameFile: "Ganti nama berkas aktif…",
       cmdDeleteFile: "Hapus berkas aktif…",
       cmdOpenKrc: "Buka berkas .krc…",
-      cmdSaveKrc: "Simpan berkas aktif sebagai .krc",
-      cmdExportJson: "Ekspor JSON proyek",
-      cmdImportJson: "Impor JSON proyek",
-      cmdExportZip: "Ekspor proyek ZIP",
-      cmdImportZip: "Impor proyek ZIP",
+      cmdSaveKrc: "Simpan sebagai .krc",
+      cmdExportJson: "Ekspor JSON",
+      cmdImportJson: "Impor JSON",
+      cmdExportZip: "Ekspor ZIP",
+      cmdImportZip: "Impor ZIP",
       cmdFind: "Cari",
       cmdReplace: "Cari dan ganti",
       cmdGoto: "Ke baris",
@@ -574,15 +572,15 @@
       cmdPanel: "Tampilkan atau sembunyikan panel keluaran",
       cmdExamples: "Buka contoh",
       cmdDialectNext: "Ganti dialek → {name}",
-      cmdDialectAuto: "Dialek: Otomatis (header)",
+      cmdDialectAuto: "Dialek: Otomatis",
       cmdDialectSiulak: "Dialek: Siulak",
       cmdDialectKotoPayang: "Dialek: Koto Payang",
       cmdDialectRawang: "Dialek: Rawang",
       cmdDialectSemurup: "Dialek: Semurup",
       cmdDialectSungaiLiuk: "Dialek: Sungai Liuk",
       cmdDialectSungaiPenuh: "Dialek: Sungai Penuh",
-      cmdTheme: "Ganti tema (terang/gelap)",
-      cmdLanguage: "Ganti bahasa (English/Indonesia)",
+      cmdTheme: "Ganti tema",
+      cmdLanguage: "Ganti bahasa",
       cmdShortcuts: "Pintasan papan ketik",
       cmdLicenses: "Lisensi",
       cmdReset: "Atur ulang ruang kerja…",
@@ -1794,53 +1792,41 @@
     return titles[lang] || titles.en || example.id;
   }
 
-  function updateExampleCard(card, example) {
-    var chosen = exampleState[example.id] || "siulak";
-    var variants = example.dialects || {};
-    var variant = variants[chosen] || variants.siulak || {};
-    Array.prototype.forEach.call(card.querySelectorAll(".ex-variant"), function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-dialect") === chosen ? "true" : "false");
-    });
-    var preview = card.querySelector(".ex-preview");
-    if (preview) preview.textContent = variant.code || "";
-    var out = card.querySelector(".ex-out");
-    if (out) out.textContent = variant.output || "";
-  }
-
   function renderExamples() {
     if (!D.exampleList) return;
     D.exampleList.textContent = "";
     var examples = DATA.examples || [];
     examples.forEach(function (example) {
-      var chosen = exampleState[example.id] || "siulak";
       var variantsMap = example.dialects || {};
-      var variant = variantsMap[chosen] || variantsMap.siulak || {};
+      var chosen = exampleState[example.id];
+      if (!chosen || !variantsMap[chosen]) {
+        chosen = variantsMap.siulak ? "siulak" : (Object.keys(variantsMap).filter(function (code) { return !!variantsMap[code]; })[0] || "siulak");
+      }
+      var titleText = titleOfExample(example);
       var card = el("article", "ex-card");
       card.setAttribute("data-example", example.id);
-      var title = el("h3", "ex-title", titleOfExample(example));
-      var variants = el("div", "ex-variants");
-      variants.setAttribute("role", "group");
-      variants.setAttribute("aria-label", tr().exVariantsAria + " — " + titleOfExample(example));
+      var head = el("div", "ex-head");
+      head.appendChild(el("h3", "ex-title", titleText));
+      var source = el("a", "ex-source");
+      source.href = "https://github.com/ffrizzyy/kerinci-lang/blob/main/" + example.source;
+      source.target = "_blank";
+      source.rel = "noopener";
+      source.appendChild(icon("external"));
+      source.appendChild(el("span", null, tr().exSource));
+      head.appendChild(source);
+      var actions = el("div", "ex-actions");
+      var select = el("select", "ex-dialect");
+      select.setAttribute("aria-label", format(tr().exDialectAria, { title: titleText }));
       Object.keys(variantsMap).forEach(function (code) {
         if (!variantsMap[code]) return;
-        var btn = el("button", "ex-variant", dialectName(code));
-        btn.type = "button";
-        btn.setAttribute("data-dialect", code);
-        btn.setAttribute("aria-pressed", code === chosen ? "true" : "false");
-        btn.addEventListener("click", function () {
-          exampleState[example.id] = code;
-          updateExampleCard(card, example);
-        });
-        variants.appendChild(btn);
+        var option = el("option", null, dialectName(code));
+        option.value = code;
+        select.appendChild(option);
       });
-      var preview = el("pre", "ex-preview");
-      preview.tabIndex = 0;
-      preview.textContent = variant.code || "";
-      var outLabel = el("p", "ex-out-label", tr().exOutput);
-      var out = el("pre", "ex-out");
-      out.tabIndex = 0;
-      out.textContent = variant.output || "";
-      var actions = el("div", "ex-actions");
+      select.value = chosen;
+      select.addEventListener("change", function () {
+        exampleState[example.id] = select.value;
+      });
       var open = el("button", "ex-open");
       open.type = "button";
       open.appendChild(icon("plus"));
@@ -1848,19 +1834,9 @@
       open.addEventListener("click", function () {
         openExample(example, exampleState[example.id] || "siulak");
       });
-      var source = el("a", "ex-source");
-      source.href = "https://github.com/ffrizzyy/kerinci-lang/blob/main/" + example.source;
-      source.target = "_blank";
-      source.rel = "noopener";
-      source.appendChild(icon("external"));
-      source.appendChild(el("span", null, tr().exSource));
+      actions.appendChild(select);
       actions.appendChild(open);
-      actions.appendChild(source);
-      card.appendChild(title);
-      card.appendChild(variants);
-      card.appendChild(preview);
-      card.appendChild(outLabel);
-      card.appendChild(out);
+      card.appendChild(head);
       card.appendChild(actions);
       D.exampleList.appendChild(card);
     });
@@ -4386,6 +4362,7 @@
       case "import-zip": D.inputOpenZip.click(); break;
       case "format-file": formatActive(); break;
       case "share-workspace": openShareDialog(); break;
+      case "palette": openPalette(); break;
       case "shortcuts": openShortcuts(); break;
       case "licenses": openDialog(D.dialogLicenses); break;
       case "install-app": promptInstall(); break;
@@ -4574,16 +4551,13 @@
     D.btnDebug = byId("btn-debug");
     D.btnStop = byId("btn-stop");
     D.btnFormat = byId("btn-format");
-    D.btnShare = byId("btn-share");
     D.btnToggleSide = byId("btn-toggle-side");
     D.btnTogglePanel = byId("btn-toggle-panel");
     D.btnMenu = byId("btn-menu");
     D.menuWrap = D.btnMenu ? D.btnMenu.parentNode : null;
     D.menuPop = byId("menu-pop");
-    D.btnPalette = byId("btn-palette");
     D.langBtns = document.querySelectorAll(".langseg button[data-lang]");
     D.btnTheme = byId("btn-theme");
-    D.btnShortcuts = byId("btn-shortcuts");
     D.metaDesc = byId("meta-desc");
     D.themeMeta = byId("theme-meta");
 
@@ -4607,10 +4581,6 @@
     D.btnOpenKrc = byId("btn-open-krc");
     D.fileList = byId("file-list");
     D.btnSaveKrc = byId("btn-save-krc");
-    D.btnExportJson = byId("btn-export-json");
-    D.btnImportJson = byId("btn-import-json");
-    D.btnExportZip = byId("btn-export-zip");
-    D.btnImportZip = byId("btn-import-zip");
     D.exampleList = byId("example-list");
     D.splitLeft = byId("split-left");
     D.splitRight = byId("split-right");
@@ -4737,15 +4707,12 @@
     D.btnRun.addEventListener("click", runActive);
     if (D.btnDebug) D.btnDebug.addEventListener("click", startDebug);
     D.btnStop.addEventListener("click", stopExecution);
-    D.btnFormat.addEventListener("click", formatActive);
     if (D.dbgContinue) D.dbgContinue.addEventListener("click", debugContinue);
     if (D.dbgOver) D.dbgOver.addEventListener("click", debugStepOver);
     if (D.dbgInto) D.dbgInto.addEventListener("click", debugStepInto);
     if (D.dbgOut) D.dbgOut.addEventListener("click", debugStepOut);
     if (D.dbgRestart) D.dbgRestart.addEventListener("click", debugRestart);
     if (D.dbgStop) D.dbgStop.addEventListener("click", stopExecution);
-    D.btnShare.addEventListener("click", openShareDialog);
-    D.btnPalette.addEventListener("click", openPalette);
     D.btnToggleSide.addEventListener("click", toggleSidebar);
     D.btnTogglePanel.addEventListener("click", togglePanel);
 
@@ -4801,7 +4768,6 @@
       if (editor) editor.openSearch();
     });
     D.btnWordInfo.addEventListener("click", openWordInfo);
-    D.btnShortcuts.addEventListener("click", openShortcuts);
 
     D.btnMenu.addEventListener("click", function (evt) {
       evt.stopPropagation();
@@ -4824,10 +4790,6 @@
     D.btnNewFile.addEventListener("click", newFile);
     D.btnOpenKrc.addEventListener("click", function () { D.inputOpenKrc.click(); });
     D.btnSaveKrc.addEventListener("click", saveActiveKrc);
-    D.btnExportJson.addEventListener("click", exportProjectJson);
-    D.btnImportJson.addEventListener("click", function () { D.inputOpenJson.click(); });
-    D.btnExportZip.addEventListener("click", exportProjectZip);
-    D.btnImportZip.addEventListener("click", function () { D.inputOpenZip.click(); });
 
     D.inputOpenKrc.addEventListener("change", function () {
       var file = D.inputOpenKrc.files && D.inputOpenKrc.files[0];

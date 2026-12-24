@@ -91,7 +91,6 @@
     <a class="brand pg-brand" href="../" data-en-aria="Back to KerinciLang home" data-id-aria="Kembali ke beranda KerinciLang" data-en-title="Back to main site" data-id-title="Kembali ke situs utama">
       <span class="logo small" aria-hidden="true">&#xe02d;</span>
       <b>KerinciLang</b>
-      <span class="vtag" data-en="Playground" data-id="Playground">Playground</span>
     </a>
     <div class="ws-title-wrap">
       <label class="sr-only" for="workspace-name" data-en="Workspace name" data-id="Nama ruang kerja">Workspace name</label>
@@ -101,7 +100,7 @@
       <span class="sr-only" data-en="Dialect" data-id="Dialek">Dialect</span>
       <svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>
       <select id="dialect-select" data-en-aria="Dialect" data-id-aria="Dialek">
-        <option value="auto" data-en="Auto (header)" data-id="Otomatis (header)">Auto (header)</option>
+        <option value="auto" data-en="Auto" data-id="Otomatis">Auto</option>
         <option value="siulak">Siulak</option>
         <option value="koto-payang">Koto Payang</option>
         <option value="rawang">Rawang</option>
@@ -116,20 +115,13 @@
         <svg class="i" aria-hidden="true"><use href="#i-play"/></svg>
         <span class="pg-btn-label" data-en="Run" data-id="Jalankan">Run</span>
       </button>
-      <button id="btn-debug" class="pg-btn" type="button" data-en-title="Start debugging active file (F5)" data-id-title="Mulai men-debug berkas aktif (F5)">
+      <button id="btn-debug" class="pg-btn" type="button" data-en-title="Debug active file (F5)" data-id-title="Debug berkas aktif (F5)">
         <svg class="i" aria-hidden="true"><use href="#i-bug"/></svg>
         <span class="pg-btn-label" data-en="Debug" data-id="Debug">Debug</span>
       </button>
       <button id="btn-stop" class="pg-btn danger" type="button" disabled data-en-title="Stop running code (Esc)" data-id-title="Hentikan kode yang berjalan (Esc)">
         <svg class="i" aria-hidden="true"><use href="#i-stop"/></svg>
         <span class="pg-btn-label" data-en="Stop" data-id="Hentikan">Stop</span>
-      </button>
-      <button id="btn-format" class="pg-btn quiet" type="button" data-en-title="Format active file" data-id-title="Rapikan berkas aktif">
-        <svg class="i" aria-hidden="true"><use href="#i-format"/></svg>
-        <span class="pg-btn-label" data-en="Format" data-id="Rapikan">Format</span>
-      </button>
-      <button id="btn-share" class="ibtn small pg-icon-btn" type="button" data-en-aria="Share workspace link" data-id-aria="Bagikan tautan ruang kerja" data-en-title="Share workspace link" data-id-title="Bagikan tautan ruang kerja">
-        <svg class="i" aria-hidden="true"><use href="#i-share"/></svg>
       </button>
     </div>
     <div class="pg-utils">
@@ -148,24 +140,22 @@
           <button type="button" class="menu-item" role="menuitem" data-action="open-krc"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg><span data-en="Open .krc…" data-id="Buka .krc…">Open .krc…</span></button>
           <button type="button" class="menu-item" role="menuitem" data-action="save-krc"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Save .krc" data-id="Simpan .krc">Save .krc</span></button>
           <div class="menu-sep" role="separator"></div>
-          <button type="button" class="menu-item" role="menuitem" data-action="export-json"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span data-en="Export project JSON" data-id="Ekspor JSON proyek">Export project JSON</span></button>
-          <button type="button" class="menu-item" role="menuitem" data-action="import-json"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span data-en="Import project JSON" data-id="Impor JSON proyek">Import project JSON</span></button>
-          <button type="button" class="menu-item" role="menuitem" data-action="export-zip"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Export ZIP project" data-id="Ekspor proyek ZIP">Export ZIP project</span></button>
-          <button type="button" class="menu-item" role="menuitem" data-action="import-zip"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span data-en="Import ZIP project" data-id="Impor proyek ZIP">Import ZIP project</span></button>
+          <button type="button" class="menu-item" role="menuitem" data-action="export-json"><svg class="i" aria-hidden="true"><use href="#i-save"/></svg><span data-en="Export JSON" data-id="Ekspor JSON">Export JSON</span></button>
+          <button type="button" class="menu-item" role="menuitem" data-action="export-zip"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Export ZIP" data-id="Ekspor ZIP">Export ZIP</span></button>
+          <button type="button" class="menu-item" role="menuitem" data-action="import-json"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span data-en="Import JSON" data-id="Impor JSON">Import JSON</span></button>
+          <button type="button" class="menu-item" role="menuitem" data-action="import-zip"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg><span data-en="Import ZIP" data-id="Impor ZIP">Import ZIP</span></button>
           <div class="menu-sep" role="separator"></div>
-          <button type="button" class="menu-item" role="menuitem" data-action="format-file"><svg class="i" aria-hidden="true"><use href="#i-format"/></svg><span data-en="Format active file" data-id="Rapikan berkas aktif">Format active file</span></button>
-          <button type="button" class="menu-item" role="menuitem" data-action="share-workspace"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share workspace link" data-id="Bagikan tautan ruang kerja">Share workspace link</span></button>
+          <button type="button" class="menu-item" role="menuitem" id="btn-format" data-action="format-file"><svg class="i" aria-hidden="true"><use href="#i-format"/></svg><span data-en="Format file" data-id="Rapikan berkas">Format file</span></button>
+          <button type="button" class="menu-item" role="menuitem" id="btn-share" data-action="share-workspace"><svg class="i" aria-hidden="true"><use href="#i-share"/></svg><span data-en="Share workspace…" data-id="Bagikan ruang kerja…">Share workspace…</span></button>
+          <button type="button" class="menu-item" role="menuitem" id="btn-palette" data-action="palette"><svg class="i" aria-hidden="true"><use href="#i-command"/></svg><span data-en="Command palette…" data-id="Palet perintah…">Command palette…</span></button>
           <div class="menu-sep" role="separator"></div>
-          <button type="button" class="menu-item" role="menuitem" data-action="shortcuts"><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg><span data-en="Keyboard shortcuts" data-id="Pintasan papan ketik">Keyboard shortcuts</span></button>
+          <button type="button" class="menu-item" role="menuitem" id="btn-shortcuts" data-action="shortcuts"><svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg><span data-en="Keyboard shortcuts" data-id="Pintasan papan ketik">Keyboard shortcuts</span></button>
           <button type="button" class="menu-item" role="menuitem" data-action="licenses"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span data-en="Licenses" data-id="Lisensi">Licenses</span></button>
           <button type="button" class="menu-item" role="menuitem" id="menu-install-app" data-action="install-app" hidden><svg class="i" aria-hidden="true"><use href="#i-download"/></svg><span data-en="Install Playground app" data-id="Pasang aplikasi Playground">Install Playground app</span></button>
           <div class="menu-sep" role="separator"></div>
           <button type="button" class="menu-item danger" role="menuitem" data-action="reset-workspace"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg><span data-en="Reset workspace" data-id="Atur ulang ruang kerja">Reset workspace</span></button>
         </div>
       </div>
-      <button id="btn-palette" class="ibtn small pg-icon-btn" type="button" data-en-aria="Command palette" data-id-aria="Palet perintah" data-en-title="Command palette (Ctrl+Shift+P)" data-id-title="Palet perintah (Ctrl+Shift+P)">
-        <svg class="i" aria-hidden="true"><use href="#i-command"/></svg>
-      </button>
       <div class="langseg" role="group" aria-label="Language" data-en-aria="Language" data-id-aria="Bahasa">
         <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
         <button type="button" data-lang="id" aria-pressed="false" lang="id">ID</button>
@@ -174,9 +164,6 @@
         <svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         <svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
       </button>
-      <button id="btn-shortcuts" class="ibtn small pg-icon-btn" type="button" data-en-aria="Keyboard shortcuts" data-id-aria="Pintasan papan ketik" data-en-title="Keyboard shortcuts" data-id-title="Pintasan papan ketik">
-        <svg class="i" aria-hidden="true"><use href="#i-keyboard"/></svg>
-      </button>
     </div>
   </div>
 </header>
@@ -184,8 +171,8 @@
 <div class="pg-banners" id="banners">
   <div id="storage-warning" class="banner warn" role="status" hidden>
     <svg class="i" aria-hidden="true"><use href="#i-alert"/></svg>
-    <p data-en="Autosave is unavailable (storage is full or blocked). Your work stays in this tab; export it to keep a copy." data-id="Simpan otomatis tidak tersedia (penyimpanan penuh atau diblokir). Pekerjaan Anda tetap di tab ini; ekspor untuk menyimpan salinan.">Autosave is unavailable (storage is full or blocked). Your work stays in this tab; export it to keep a copy.</p>
-    <button type="button" class="btn-mini" data-action="export-json" data-en="Export project" data-id="Ekspor proyek">Export project</button>
+    <p data-en="Autosave is off (storage full or blocked). Export to save a copy." data-id="Simpan otomatis mati (penyimpanan penuh atau diblokir). Ekspor untuk menyimpan salinan.">Autosave is off (storage full or blocked). Export to save a copy.</p>
+    <button type="button" class="btn-mini" data-action="export-json" data-en="Export JSON" data-id="Ekspor JSON">Export JSON</button>
   </div>
   <div id="offline-note" class="banner info" role="status" hidden>
     <svg class="i" aria-hidden="true"><use href="#i-info"/></svg>
@@ -232,28 +219,9 @@
             <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
             <span data-en="Save .krc" data-id="Simpan .krc">Save .krc</span>
           </button>
-          <button id="btn-export-json" class="side-io-btn" type="button">
-            <svg class="i" aria-hidden="true"><use href="#i-save"/></svg>
-            <span data-en="Export project" data-id="Ekspor proyek">Export project</span>
-          </button>
-          <button id="btn-import-json" class="side-io-btn" type="button">
-            <svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>
-            <span data-en="Import project" data-id="Impor proyek">Import project</span>
-          </button>
-          <button id="btn-export-zip" class="side-io-btn" type="button">
-            <svg class="i" aria-hidden="true"><use href="#i-download"/></svg>
-            <span data-en="Export ZIP" data-id="Ekspor ZIP">Export ZIP</span>
-          </button>
-          <button id="btn-import-zip" class="side-io-btn" type="button">
-            <svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>
-            <span data-en="Import ZIP" data-id="Impor ZIP">Import ZIP</span>
-          </button>
         </div>
       </div>
       <div id="side-examples" class="side-panel" role="tabpanel" aria-labelledby="sidetab-examples" hidden>
-        <div class="side-head">
-          <h2 class="side-title" data-en="Examples" data-id="Contoh">Examples</h2>
-        </div>
         <div id="example-list" class="example-list"></div>
       </div>
     </aside>
@@ -333,22 +301,22 @@
             </div>
           </div>
           <div class="output-wrap" id="output-wrap">
-            <p id="output-empty" class="empty-state" data-en="Press Run to see program output here." data-id="Tekan Jalankan untuk melihat keluaran program di sini.">Press Run to see program output here.</p>
+            <p id="output-empty" class="empty-state" data-en="Press Run to see output." data-id="Tekan Jalankan untuk melihat keluaran.">Press Run to see output.</p>
             <pre id="output" class="output-text" tabindex="0" aria-label="Program output" data-en-aria="Program output" data-id-aria="Keluaran program"></pre>
           </div>
-          <p id="output-truncated" class="notice-line" hidden data-en="Output was shortened to 64 KB." data-id="Keluaran dipendekkan ke 64 KB.">Output was shortened to 64 KB.</p>
+          <p id="output-truncated" class="notice-line" hidden data-en="Output shortened to 64 KB." data-id="Keluaran dipendekkan ke 64 KB.">Output shortened to 64 KB.</p>
         </div>
         <div id="panel-input" class="panel-panel" role="tabpanel" aria-labelledby="ptab-input" hidden>
-          <label class="panel-label" for="stdin" data-en="Standard input (stdin)" data-id="Masukan standar (stdin)">Standard input (stdin)</label>
+          <label class="panel-label" for="stdin" data-en="Standard input" data-id="Masukan standar">Standard input</label>
           <textarea id="stdin" class="stdin-area" spellcheck="false" autocomplete="off" aria-describedby="stdin-hint" placeholder="One value per line…" data-en-placeholder="One value per line…" data-id-placeholder="Satu nilai per baris…"></textarea>
-          <p id="stdin-hint" class="hint" data-en="Read line by line by tanyo(). Tab inserts a tab character; Shift+Tab leaves the field." data-id="Dibaca baris demi baris oleh tanyo(). Tab menyisipkan karakter tab; Shift+Tab keluar dari kolom.">Read line by line by tanyo(). Tab inserts a tab character; Shift+Tab leaves the field.</p>
+          <p id="stdin-hint" class="hint" data-en="tanyo() reads lines. Tab inserts a tab; Shift+Tab leaves the field." data-id="tanyo() membaca per baris. Tab menyisipkan tab; Shift+Tab keluar kolom.">tanyo() reads lines. Tab inserts a tab; Shift+Tab leaves the field.</p>
         </div>
         <div id="panel-problems" class="panel-panel" role="tabpanel" aria-labelledby="ptab-problems" hidden>
           <p id="problems-empty" class="empty-state" data-en="No problems found." data-id="Tidak ada masalah.">No problems found.</p>
           <ul id="problems-list" class="problems-list" aria-label="Problems list" data-en-aria="Problems list" data-id-aria="Daftar masalah"></ul>
         </div>
         <div id="panel-debugger" class="panel-panel" role="tabpanel" aria-labelledby="ptab-debugger" hidden>
-          <p id="debugger-empty" class="empty-state" data-en="Press Debug to record a trace, then step through lines and watch variables change." data-id="Tekan Debug untuk merekam jejak, lalu telusuri baris dan lihat perubahan variabel.">Press Debug to record a trace, then step through lines and watch variables change.</p>
+          <p id="debugger-empty" class="empty-state" data-en="Press Debug to record a trace, then step through lines and inspect variables." data-id="Tekan Debug untuk merekam jejak, lalu telusuri baris dan periksa variabel.">Press Debug to record a trace, then step through lines and inspect variables.</p>
           <div id="debugger-content" hidden>
             <p id="debugger-status" class="panel-meta"></p>
             <p id="debugger-note" class="notice-line" hidden></p>
@@ -434,7 +402,7 @@
   <div class="dialog-form">
     <h2 id="word-title" class="dialog-title" data-en="Word info" data-id="Info kata">Word info</h2>
     <div id="word-host" class="word-host"></div>
-    <p id="word-empty" class="empty-state" data-en="No vocabulary entry at the cursor." data-id="Tidak ada entri kosakata di kursor." hidden>No vocabulary entry at the cursor.</p>
+    <p id="word-empty" class="empty-state" data-en="No vocabulary entry here." data-id="Tidak ada entri kosakata di sini." hidden>No vocabulary entry here.</p>
     <div class="dialog-actions">
       <button type="button" class="btn primary dialog-btn" id="word-close" data-en="Close" data-id="Tutup">Close</button>
     </div>
@@ -465,27 +433,27 @@
     <ul class="license-list">
       <li>
         <strong>CodeMirror 6</strong>
-        <span data-en="Editor engine, locally bundled. MIT license." data-id="Mesin editor, dibundel lokal. Lisensi MIT.">Editor engine, locally bundled. MIT license.</span>
+        <span data-en="Editor engine, bundled locally (MIT)." data-id="Mesin editor, dibundel lokal (MIT).">Editor engine, bundled locally (MIT).</span>
         <a href="vendor/LICENSES/codemirror-view.txt" target="_blank" rel="noopener">vendor/LICENSES/</a>
       </li>
       <li>
         <strong>lz-string</strong>
-        <span data-en="Share-link compression, locally bundled. MIT license." data-id="Kompresi tautan berbagi, dibundel lokal. Lisensi MIT.">Share-link compression, locally bundled. MIT license.</span>
+        <span data-en="Share-link compression, bundled locally (MIT)." data-id="Kompresi tautan berbagi, dibundel lokal (MIT).">Share-link compression, bundled locally (MIT).</span>
         <a href="vendor/LICENSES/lz-string.txt" target="_blank" rel="noopener">vendor/LICENSES/lz-string.txt</a>
       </li>
       <li>
         <strong>fflate</strong>
-        <span data-en="ZIP project codec, locally bundled. MIT license." data-id="Kodek proyek ZIP, dibundel lokal. Lisensi MIT.">ZIP project codec, locally bundled. MIT license.</span>
+        <span data-en="ZIP project codec, bundled locally (MIT)." data-id="Kodek proyek ZIP, dibundel lokal (MIT).">ZIP project codec, bundled locally (MIT).</span>
         <a href="vendor/LICENSES/fflate.txt" target="_blank" rel="noopener">vendor/LICENSES/fflate.txt</a>
       </li>
       <li>
         <strong>Pyodide 0.29.5</strong>
-        <span data-en="Python runtime loaded from the pinned jsDelivr CDN when you run code. MPL-2.0 license." data-id="Runtime Python yang dimuat dari CDN jsDelivr yang dipatok saat Anda menjalankan kode. Lisensi MPL-2.0.">Python runtime loaded from the pinned jsDelivr CDN when you run code. MPL-2.0 license.</span>
+        <span data-en="Python runtime from jsDelivr CDN, loaded when you run code (MPL-2.0)." data-id="Runtime Python dari CDN jsDelivr, dimuat saat Anda menjalankan kode (MPL-2.0).">Python runtime from jsDelivr CDN, loaded when you run code (MPL-2.0).</span>
         <a href="https://github.com/pyodide/pyodide/blob/main/LICENSE" target="_blank" rel="noopener">Pyodide</a>
       </li>
       <li>
         <strong>KerinciLang</strong>
-        <span data-en="Compiler engine and site, MIT license. Documentation is CC BY-SA 4.0; the Incung font is SIL OFL 1.1." data-id="Mesin kompiler dan situs, lisensi MIT. Dokumentasi CC BY-SA 4.0; fon Incung SIL OFL 1.1.">Compiler engine and site, MIT license. Documentation is CC BY-SA 4.0; the Incung font is SIL OFL 1.1.</span>
+        <span data-en="Compiler and site (MIT). Docs CC BY-SA 4.0; Incung font SIL OFL 1.1." data-id="Kompiler dan situs (MIT). Dokumentasi CC BY-SA 4.0; fon Incung SIL OFL 1.1.">Compiler and site (MIT). Docs CC BY-SA 4.0; Incung font SIL OFL 1.1.</span>
         <a href="../#kredit" data-en="Site credits" data-id="Kredit situs">Site credits</a>
       </li>
     </ul>
@@ -502,7 +470,7 @@
       <h2 id="share-title" class="dialog-title" data-en="Share workspace" data-id="Bagikan ruang kerja">Share workspace</h2>
       <button type="button" class="dialog-x" data-close-dialog="dialog-share" data-en-aria="Close" data-id-aria="Tutup"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
-    <p id="share-intro" class="dialog-message" data-en="Anyone with this link can open a copy of this workspace in the Playground. The link stays in the URL fragment and is never sent to a server." data-id="Siapa pun yang memiliki tautan ini dapat membuka salinan ruang kerja ini di Playground. Tautan tetap di fragmen URL dan tidak pernah dikirim ke server.">Anyone with this link can open a copy of this workspace in the Playground. The link stays in the URL fragment and is never sent to a server.</p>
+    <p id="share-intro" class="dialog-message" data-en="Anyone with this link gets a copy of this workspace in the Playground. It stays in the URL and is never sent to a server." data-id="Siapa pun yang membuka tautan ini mendapat salinan ruang kerja di Playground. Tautan tetap di URL dan tidak pernah dikirim ke server.">Anyone with this link gets a copy of this workspace in the Playground. It stays in the URL and is never sent to a server.</p>
     <label id="share-link-label" class="dialog-label" for="share-link" data-en="Share link" data-id="Tautan berbagi">Share link</label>
     <input id="share-link" class="dialog-input share-link" type="text" readonly spellcheck="false" autocomplete="off" aria-describedby="share-meta share-warn">
     <p id="share-meta" class="hint"></p>
@@ -523,7 +491,7 @@
     <label class="sr-only" for="palette-input" data-en="Search commands" data-id="Cari perintah">Search commands</label>
     <input id="palette-input" class="dialog-input" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="palette-list" placeholder="Type a command…" data-en-placeholder="Type a command…" data-id-placeholder="Ketik perintah…">
     <ul id="palette-list" class="palette-list" role="listbox" aria-labelledby="palette-title"></ul>
-    <p id="palette-empty" class="empty-state" data-en="No commands match." data-id="Tidak ada perintah yang cocok." hidden>No commands match.</p>
+    <p id="palette-empty" class="empty-state" data-en="No matching commands." data-id="Tidak ada perintah yang cocok." hidden>No matching commands.</p>
   </div>
 </dialog>
 
