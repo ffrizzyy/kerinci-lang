@@ -2,7 +2,7 @@
 
 All notable changes to KerinciLang. Versions below 1.0 may still change vocabulary after review by speakers.
 
-## Unreleased
+## 0.7.0 (2026-12-24)
 
 Siulak is now `approved`, revision 3: the 2026-11-24 speaker confirmation covers
 all 137 rows. Revision 2 had recorded `type.bool` (`boolean`), `fn.range`

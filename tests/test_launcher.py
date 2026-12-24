@@ -18,7 +18,7 @@ import zipapp
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LAUNCHER = os.path.join(ROOT, "launcher.py")
 PACKER = os.path.join(ROOT, "tools", "buat_paket_mulai.py")
-VERSION = "0.6.2"
+VERSION = "0.7.0"
 
 FAILED = []
 TEMP = tempfile.TemporaryDirectory()

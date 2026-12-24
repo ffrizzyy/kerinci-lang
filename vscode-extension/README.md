@@ -3,10 +3,10 @@
 Syntax highlighting and a per-file dialect picker for `.krc` files, generated
 from the dialect data in `dialects/`.
 
-## Install (0.6.2)
+## Install (0.7.0)
 
 Copy this whole `vscode-extension/` folder into VS Code's extensions folder
-under the name `kerincilang.kerincilang-0.6.2`:
+under the name `kerincilang.kerincilang-0.7.0`:
 
 - Windows: `%USERPROFILE%\.vscode\extensions\`
 - macOS and Linux: `~/.vscode/extensions/`

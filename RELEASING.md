@@ -1,7 +1,7 @@
 # Releasing KerinciLang
 
 This is the maintainer checklist for a release. It assumes the repository is
-`kerinci-lang` and the release is `v0.6.2`. Change the numbers, not the order.
+`kerinci-lang` and the release is `v0.7.0`. Change the numbers, not the order.
 
 ## 1. Start clean
 
@@ -16,21 +16,22 @@ dirty tree.
 
 ## 2. Agree on the version
 
-These locations must all say `0.6.2`:
+These locations must all say `0.7.0`:
 
 | Location | Field |
 |---|---|
 | `kerincilang.py` | `__version__` |
 | `pyproject.toml` | `version` |
 | `vscode-extension/package.json` | `version` |
-| `README.md` | `Version **0.6.2**`, starter pack name `kerinci-mulai-0.6.2.zip` |
+| `README.md` | `Version **0.7.0**`, starter pack name `kerinci-mulai-0.7.0.zip` |
 | `GETTING-STARTED.md` | folder and starter pack names, banner, extension folder, tag, release name |
-| `CHANGELOG.md` | top heading `## 0.6.2 (YYYY-MM-DD)` |
+| `CHANGELOG.md` | top heading `## 0.7.0 (YYYY-MM-DD)` |
 | `RELEASING.md` | the tag in step 7 |
-| `docs/07-roadmap.md` | the `v0.6.2` milestone |
+| `docs/07-roadmap.md` | the `v0.7.0` milestone |
 
 `core/ids.json` stays `"core": "0.6"`. It is a MAJOR.MINOR compatibility tuple,
-not the package version. A patch release does not change it.
+not the package version. A release keeps it unchanged unless the core contract
+changes.
 
 ## 3. Regenerate, then check for a diff
 
@@ -107,7 +108,7 @@ python3 launcher.py --versi
 python3 launcher.py --jalankan halo.krc
 ```
 
-`launcher.py --versi` must print `KerinciLang 0.6.2` and `halo.krc` must print
+`launcher.py --versi` must print `KerinciLang 0.7.0` and `halo.krc` must print
 `Halo, dunia`. On Windows, `Mulai.bat --versi` must print the same line.
 `tests/test_launcher.py` covers these checks offline.
 
@@ -131,10 +132,10 @@ dist/KerinciLang.exe --versi
 
 ```bash
 git add -A
-git commit -m "release: v0.6.2"
-git tag -a v0.6.2 -m "KerinciLang 0.6.2"
+git commit -m "release: v0.7.0"
+git tag -a v0.7.0 -m "KerinciLang 0.7.0"
 git push
-git push origin v0.6.2
+git push origin v0.7.0
 ```
 
 The tag push triggers the `standalone` workflow, which attaches
@@ -188,4 +189,8 @@ and Koto Payang (`review`); Semurup, Sungai Liuk, and Rawang were not included.
 0.6.1 promotes Koto Payang to `approved` with all 137 rows reviewed and Rizka
 Hanifa Khairany as the named reviewer. It also adds the per-dialect VS Code
 grammars and picker. 0.6.2 adds Siulak revision 2 as a `draft`; the v0.5
-vocabulary stays the headerless default and the compatibility oracle.
+vocabulary stays the headerless default and the compatibility oracle. 0.7.0
+ships six `approved` dialects (Siulak revision 3, Koto Payang, Rawang, Semurup,
+Sungai Liuk, Sungai Penuh), full English/Indonesian glossaries for every
+approved dialect, the browser Playground/Compiler, the launcher/starter pack/
+standalone apps, and the safe `krc terjemah` literal policy; `core` stays `0.6`.

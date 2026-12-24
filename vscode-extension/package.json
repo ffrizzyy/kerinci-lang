@@ -2,7 +2,7 @@
   "name": "kerincilang",
   "displayName": "KerinciLang",
   "description": "Syntax highlighting and a per-file dialect picker for KerinciLang (.krc): Siulak, Koto Payang, Rawang, Semurup, Sungai Liuk and Sungai Penuh",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "engines": {
     "vscode": "^1.70.0"
   },

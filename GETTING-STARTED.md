@@ -14,11 +14,11 @@ You have four choices. All use the same interpreter.
 
 You get a **window**: type a program in the top box, press **Jalankan** (or F5), and read the result under **Hasil**. The buttons open and save `.krc` files, load the examples, choose a dialect, and open the tutorial. No installation is needed; Python is bundled inside the app. If the window cannot open, you get the text menu instead: press `2` to type commands, press `1` to run a program.
 
-**B. Starter pack — double-click, needs Python.** On the same page download `kerinci-mulai-0.6.2.zip` and unzip it. You get one folder, `kerinci-mulai-0.6.2`, holding `krc.pyz`, the window/menu, `halo.krc`, the examples, and the 13-lesson tutorial in English and Indonesian. Open `BACA-SAYA.txt`, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS, right-click → Open the first time), or run `./mulai.sh` (Linux). If Python is missing, the launcher opens the Python download page; see step 2 for what to tick.
+**B. Starter pack — double-click, needs Python.** On the same page download `kerinci-mulai-0.7.0.zip` and unzip it. You get one folder, `kerinci-mulai-0.7.0`, holding `krc.pyz`, the window/menu, `halo.krc`, the examples, and the 13-lesson tutorial in English and Indonesian. Open `BACA-SAYA.txt`, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS, right-click → Open the first time), or run `./mulai.sh` (Linux). If Python is missing, the launcher opens the Python download page; see step 2 for what to tick.
 
 **C. Fastest, command line — one file.** On the same page download `krc.pyz`, put it in a new folder, and run it with Python (step 2).
 
-**D. Full source — for reading and changing the code.** On the same page download **Source code (zip)** (`kerinci-lang-0.6.2.zip`) and unzip it. You get one folder, `kerinci-lang-0.6.2`, with the examples, the tutorial, and the tests. In that folder the interpreter is `kerincilang.py`, and `python3 build.py` creates `dist/krc.pyz` and the starter pack (step 11).
+**D. Full source — for reading and changing the code.** On the same page download **Source code (zip)** (`kerinci-lang-0.7.0.zip`) and unzip it. You get one folder, `kerinci-lang-0.7.0`, with the examples, the tutorial, and the tests. In that folder the interpreter is `kerincilang.py`, and `python3 build.py` creates `dist/krc.pyz` and the starter pack (step 11).
 
 The commands below use `krc.pyz`. If you downloaded the source folder, type `python3 kerincilang.py` wherever this guide says `python3 krc.pyz`; it is the same program.
 
@@ -37,7 +37,7 @@ You should see something like `Python 3.12.3`.
 
 ## 3. Open a terminal inside the folder
 
-- **Windows:** open the folder that holds `krc.pyz` (or `kerinci-lang-0.6.2`) in File Explorer, click the address bar, type `cmd`, and press Enter.
+- **Windows:** open the folder that holds `krc.pyz` (or `kerinci-lang-0.7.0`) in File Explorer, click the address bar, type `cmd`, and press Enter.
 - **macOS:** right-click the folder and choose "New Terminal at Folder" (or in Terminal, type `cd ` and drag the folder into the window).
 - **Linux:** right-click inside the folder and choose "Open in Terminal", or `cd` to it.
 
@@ -47,7 +47,7 @@ Check that you are in the right place:
 python3 krc.pyz --version
 ```
 
-You should see `KerinciLang 0.6.2`. (In the source folder, use `python3 kerincilang.py --version`.)
+You should see `KerinciLang 0.7.0`. (In the source folder, use `python3 kerincilang.py --version`.)
 
 ## 4. Run a bundled example (source folder only)
 
@@ -101,7 +101,7 @@ Press `Ctrl+D` (on Windows: `Ctrl+Z`, then Enter) to leave.
    nyetak "Halo, dunia"
    ```
 
-2. Save it as `halo.krc` next to `krc.pyz` (or inside the `kerinci-lang-0.6.2` folder). Use the UTF-8 encoding (most editors do this by default; in Notepad choose it under "Save as").
+2. Save it as `halo.krc` next to `krc.pyz` (or inside the `kerinci-lang-0.7.0` folder). Use the UTF-8 encoding (most editors do this by default; in Notepad choose it under "Save as").
 3. Run it:
 
    ```bash
@@ -152,7 +152,7 @@ More programs to read and run are in the `examples/` folder of the source downlo
 
 ## 9. Optional: install the `krc` command (source folder only)
 
-From inside `kerinci-lang-0.6.2`, instead of typing `python3 kerincilang.py`, you can install a short command:
+From inside `kerinci-lang-0.7.0`, instead of typing `python3 kerincilang.py`, you can install a short command:
 
 ```bash
 pip install .
@@ -164,7 +164,7 @@ If `krc` is "not found" afterwards, your Python scripts folder is not on your PA
 
 ## 10. Optional: colours in VS Code (source folder only)
 
-The folder `vscode-extension/` adds syntax highlighting for `.krc` files. Copy that whole folder into VS Code's extensions folder under the name `kerincilang.kerincilang-0.6.2`:
+The folder `vscode-extension/` adds syntax highlighting for `.krc` files. Copy that whole folder into VS Code's extensions folder under the name `kerincilang.kerincilang-0.7.0`:
 
 - Windows: `%USERPROFILE%\.vscode\extensions\`
 - macOS and Linux: `~/.vscode/extensions/`
@@ -179,7 +179,7 @@ python3 tests/test_release.py
 ```
 
 `build.py` runs every offline suite, then rebuilds `dist/krc.pyz` and packs the
-starter pack `dist/kerinci-mulai-0.6.2.zip`. It prints `ok` for each suite; the
+starter pack `dist/kerinci-mulai-0.7.0.zip`. It prints `ok` for each suite; the
 first language suite has 271 checks and the baseline tutorial suite has 550 code
 blocks. The wheel smoke, `tests/test_release.py`, builds and installs a wheel
 and needs `pip` and the network; it runs in CI and before a release, not on
@@ -199,7 +199,7 @@ mulai.sh               launcher for Linux (starter pack)
 BACA-SAYA.txt          short Indonesian start note inside the starter pack
 KerinciLang.spec       PyInstaller recipe for the standalone apps
 dist/krc.pyz           the same interpreter after you run python3 build.py; the release publishes it as krc.pyz
-dist/kerinci-mulai-0.6.2.zip  the starter pack built by python3 build.py
+dist/kerinci-mulai-0.7.0.zip  the starter pack built by python3 build.py
 examples/              example programs
 tutorial/              the 13-lesson tutorial (English; Indonesian copy in tutorial/id/)
 docs/                  design documents; docs/02 is the Siulak vocabulary and docs/09 adds a dialect
@@ -225,21 +225,21 @@ Everything works, but a few things need your input first:
    ```bash
    git init
    git add .
-   git commit -m "KerinciLang v0.6.2"
+   git commit -m "KerinciLang v0.7.0"
    git branch -M main
    git remote add origin <the address of your new repository>
    git push -u origin main
    ```
 
    The automated tests in `.github/workflows/tests.yml` then run on Python 3.9 to 3.13 (and on Windows and macOS).
-4. **Publish a release.** Push the tag (for example `v0.6.3`). The `standalone` workflow builds `KerinciLang-windows.exe`, `KerinciLang-macos`, `KerinciLang-linux`, and `kerinci-mulai-<version>.zip`, and attaches them to a draft release. On the Releases page, attach `dist/krc.pyz` as well, paste the notes, and publish. `RELEASING.md` has the details.
+4. **Publish a release.** Push the tag (for example `v0.7.0`). The `standalone` workflow builds `KerinciLang-windows.exe`, `KerinciLang-macos`, `KerinciLang-linux`, and `kerinci-mulai-<version>.zip`, and attaches them to a draft release. On the Releases page, attach `dist/krc.pyz` as well, paste the notes, and publish. `RELEASING.md` has the details.
 
 ## Troubleshooting
 
 | Problem | What to do |
 |---|---|
 | `python3: command not found` | On Windows use `python` or `py`; otherwise install Python (step 2). |
-| `Kesalahan: Berkas tidak ditemukan: ...` | The file name or folder is wrong. Check you are inside the folder that holds `krc.pyz` (or `kerinci-lang-0.6.2`) and spelled the name correctly. |
+| `Kesalahan: Berkas tidak ditemukan: ...` | The file name or folder is wrong. Check you are inside the folder that holds `krc.pyz` (or `kerinci-lang-0.7.0`) and spelled the name correctly. |
 | `Kesalahan: Baris 1: karakter tidak dikenal ...` | Usually a missing closing quotation mark. |
 | Any other `Kesalahan: ...` message | The messages are in Indonesian; [tutorial/glossary.md](tutorial/glossary.md#error-messages) explains the common ones. |
 | Strange characters in output on Windows | Run `chcp 65001` first, or use Windows Terminal; save your programs as UTF-8. |

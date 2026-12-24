@@ -117,6 +117,5 @@ For 0.6, a new dialect is **data only**: one CSV answer sheet, one JSON file, on
 - [x] `krc terjemah` classifies mode/type literal roles safely: direct `bukak`
       modes and direct `mecem` equality/`switch` strings translate; unambiguous
       data literals are preserved; dynamic and mixed ambiguous cases are refused.
-- [ ] Released `v0.7.0` with six approved dialects, full glossaries, the browser
-      compiler, and the safe translator literal policy. **(release task in
-      progress)**
+- [x] Released `v0.7.0` with six approved dialects, full glossaries, the browser
+      compiler, and the safe translator literal policy.

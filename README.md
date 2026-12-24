@@ -53,7 +53,7 @@ New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it take
 If you do not use a terminal, download one of these from the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases) and double-click it:
 
 - **`KerinciLang-windows.exe`** (Windows): the app with Python bundled, so there is nothing else to install. Double-click it to get a window: type a program in the top box, press **Jalankan** (or F5), and read the result under **Hasil**; the buttons open and save `.krc` files, load the examples, pick a dialect, open the tutorial, and switch between light and dark (**Mode gelap**). The window shares the parchment, ink, and Incung-mark look of the sibling Incung projects. On first launch Windows may show a SmartScreen notice; choose **More info → Run anyway**.
-- **`kerinci-mulai-0.6.2.zip`** (Windows, macOS, Linux): unzip it, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS), or run `./mulai.sh` (Linux). It needs **Python 3.9 or newer** and opens the same window, with `halo.krc`, the examples, and the tutorial inside.
+- **`kerinci-mulai-0.7.0.zip`** (Windows, macOS, Linux): unzip it, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS), or run `./mulai.sh` (Linux). It needs **Python 3.9 or newer** and opens the same window, with `halo.krc`, the examples, and the tutorial inside.
 
 If the window cannot open (no tkinter or no display), or when you pass `--terminal`, you get a text menu that runs a `.krc` program, opens the interactive prompt, opens the tutorial, and shows the version.
 
@@ -124,7 +124,7 @@ Variables and constants, numbers, text (with `pisah` / `disatu` to split and joi
 
 ## Status
 
-Version **0.6.2**. The multi-dialect engine is complete and tested (271 language
+Version **0.7.0**. The multi-dialect engine is complete and tested (271 language
 checks and 550 baseline tutorial blocks), but dialect coverage is a separate,
 speaker-gated axis.
 

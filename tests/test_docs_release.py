@@ -232,31 +232,32 @@ def test_stale_strings():
 
 
 def test_versions():
-    version = "0.6.2"
+    version = "0.7.0"
     check(kerincilang.__version__ == version,
-          "kerincilang.__version__ is 0.6.2", kerincilang.__version__)
+          "kerincilang.__version__ is 0.7.0", kerincilang.__version__)
     pyproject = read(os.path.join(ROOT, "pyproject.toml"))
-    check(re.search(r'^version = "0\.6\.2"$', pyproject, re.M) is not None,
-          "pyproject version is 0.6.2")
+    check(re.search(r'^version = "0\.7\.0"$', pyproject, re.M) is not None,
+          "pyproject version is 0.7.0")
     extension = json.loads(read(os.path.join(ROOT, "vscode-extension",
                                              "package.json")))
     check(extension.get("version") == version,
-          "VS Code extension version is 0.6.2", extension.get("version"))
+          "VS Code extension version is 0.7.0", extension.get("version"))
     readme = read(os.path.join(ROOT, "README.md"))
-    check("Version **0.6.2**" in readme, "README says Version 0.6.2")
+    check("Version **0.7.0**" in readme, "README says Version 0.7.0")
     getting = read(os.path.join(ROOT, "GETTING-STARTED.md"))
-    for text in ("KerinciLang 0.6.2", "kerinci-lang-0.6.2",
-                 "kerincilang.kerincilang-0.6.2", "krc.pyz", "v0.6.2"):
+    for text in ("KerinciLang 0.7.0", "kerinci-lang-0.7.0",
+                 "kerincilang.kerincilang-0.7.0", "krc.pyz", "v0.7.0"):
         check(text in getting, "GETTING-STARTED mentions %s" % text)
     changelog = read(os.path.join(ROOT, "CHANGELOG.md"))
+    check("## 0.7.0 (2026-12-24)" in changelog, "CHANGELOG has the 0.7.0 heading")
     check("## 0.6.2 (2026-11-24)" in changelog, "CHANGELOG has the 0.6.2 heading")
     check("## 0.6.1 (2026-11-19)" in changelog, "CHANGELOG has the 0.6.1 heading")
     check("## 0.6.0 (2026-11-02)" in changelog,
           "CHANGELOG keeps the 0.6.0 heading")
-    check("v0.6.2" in read(os.path.join(ROOT, "RELEASING.md")),
-          "RELEASING names v0.6.2")
-    check("v0.6.2" in read(os.path.join(ROOT, "docs", "07-roadmap.md")),
-          "roadmap names v0.6.2")
+    check("v0.7.0" in read(os.path.join(ROOT, "RELEASING.md")),
+          "RELEASING names v0.7.0")
+    check("v0.7.0" in read(os.path.join(ROOT, "docs", "07-roadmap.md")),
+          "roadmap names v0.7.0")
 
     workflow = read(os.path.join(ROOT, ".github", "workflows", "tests.yml"))
     pins = set(re.findall(r"KerinciLang (\d+\.\d+\.\d+)", workflow))
@@ -450,7 +451,7 @@ def test_extension_metadata():
     check("union" in readme.lower(), "extension README explains the union rule")
     check("picker" in readme.lower(),
           "extension README explains the picker")
-    check("0.6.2" in readme, "extension README names the 0.6.2 install path")
+    check("0.7.0" in readme, "extension README names the 0.7.0 install path")
 
 
 def test_packaging_configuration():
@@ -474,7 +475,7 @@ def test_packaging_configuration():
 
 def test_releasing_document():
     text = read(os.path.join(ROOT, "RELEASING.md"))
-    for needle in ("0.6.2", "build.py", "cek_dialek.py --semua",
+    for needle in ("0.7.0", "build.py", "cek_dialek.py --semua",
                    "test_release.py", "pip wheel", "git tag"):
         check(needle in text, "RELEASING names %s" % needle)
     check("Semurup" in text and "Sungai Liuk" in text and "Rawang" in text,
@@ -490,12 +491,12 @@ def test_launcher_documentation():
               "non-terminal entry point exists: %s" % relative)
 
     getting = read(os.path.join(ROOT, "GETTING-STARTED.md"))
-    for text in ("KerinciLang-windows.exe", "kerinci-mulai-0.6.2.zip",
+    for text in ("KerinciLang-windows.exe", "kerinci-mulai-0.7.0.zip",
                  "Mulai.bat", "Mulai.command", "mulai.sh", "BACA-SAYA.txt"):
         check(text in getting, "GETTING-STARTED mentions %s" % text)
 
     readme = read(os.path.join(ROOT, "README.md"))
-    for text in ("KerinciLang-windows.exe", "kerinci-mulai-0.6.2.zip"):
+    for text in ("KerinciLang-windows.exe", "kerinci-mulai-0.7.0.zip"):
         check(text in readme, "README mentions %s" % text)
 
     releasing = read(os.path.join(ROOT, "RELEASING.md"))
@@ -527,7 +528,7 @@ def test_no_collateral_change():
           data.get("status"))
     check(data.get("reviewer") == "Rizka Hanifa Khairany",
           "Koto Payang names its reviewer", data.get("reviewer"))
-    check(kerincilang.__version__ == "0.6.2" and "0.5.0" not in read(
+    check(kerincilang.__version__ == "0.7.0" and "0.5.0" not in read(
         os.path.join(ROOT, "README.md")), "no 0.5.0 regression in the README")
 
 
