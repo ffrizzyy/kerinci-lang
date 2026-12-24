@@ -126,10 +126,12 @@
   engine and do not follow the selected dialect. The fix is a speaker-reviewed
   `msg.cli.*` catalogue; that grows the 137-ID contract and regenerates the
   worksheets, so it is deferred rather than guessed at.
-- **`krc terjemah` refuses some literals.** A string equal to a file-mode or
-  type word is rewritten only in the direct `bukak(path, mode)` slot. A bare
-  literal such as `"bilangan"` used as data makes the translator refuse the
-  file instead of risking a change in meaning.
+- **`krc terjemah` still refuses ambiguous dynamic literals.** Direct `bukak`
+  modes and direct `mecem` equality/`switch` strings are translated, and plain
+  data that looks like a mode or type word is preserved when the program's
+  roles are unambiguous. A dynamic `bukak` mode, a first-class `bukak`, an
+  import, or an unclassified type-looking string beside a `mecem` call still
+  makes the translator refuse the file rather than guess.
 
 ## Weekly rhythm
 

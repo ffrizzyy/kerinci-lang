@@ -215,16 +215,25 @@ python3 kerincilang.py terjemah contoh.krc --ke koto-payang \
 ```
 
 The policy is deliberately conservative. Only keywords, word operators,
-built-in names, the line-1 header, and the direct second argument of a `bukak`
-call are rewritten. User-declared names, comments, ordinary strings, numbers,
-spacing, line endings, and a missing final newline are byte-identical. The
-translator parses the file but never runs it.
+built-in names, the line-1 header, the direct second argument of a `bukak`
+call, and a direct `mecem` comparison or `switch` clause string are rewritten.
+User-declared names, comments, ordinary strings, numbers, spacing, line
+endings, and a missing final newline are byte-identical. The translator parses
+the file but never runs it.
 
 A literal that only *looks* like a mode or type word is ambiguous: `"bilangan"`
-may be an argument to `bukak`, or it may be ordinary data. The translator
-rewrites such a string only in the direct `bukak` mode slot; if it appears
-anywhere else and the target uses a different word, the whole file is refused
-rather than guessed at. That keeps `A -> B -> A` byte-identical.
+may be an argument to `mecem` or `bukak`, or it may be ordinary data. The
+translator classifies it from the parsed program:
+
+- A direct `bukak(path, mode)` mode string is rewritten.
+- A string compared directly with `mecem(x)` (`==`/`!=`) or used as a direct
+  `switch` clause of `mecem(x)` follows the target type word.
+- Any other mode-looking string is kept byte for byte when the program has no
+  dynamic `bukak` mode, first-class `bukak`, or import.
+- Any other type-looking string is kept byte for byte when the program never
+  calls `mecem` and has no import; beside a `mecem` call it is refused rather
+  than guessed at. Dynamic modes and imports are refused when ambiguity
+  remains. That keeps `A -> B -> A` byte-identical.
 
 It refuses with exit 1, and writes nothing, when the target does not own an ID
 the file uses (for example Koto Payang has no `fn.wait`, `fn.list`, `fn.map`, or

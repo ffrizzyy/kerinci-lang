@@ -2559,6 +2559,84 @@ def _terjemah_symbols(program):
     return names
 
 
+def _terjemah_node_key(value):
+    return (getattr(value, "line", 1), getattr(value, "col", 1),
+            getattr(value, "end_line", None), getattr(value, "end_col", None))
+
+
+def _terjemah_literal_policy(program, source_words):
+    """Classify ambiguous mode/type literals from their AST roles."""
+    source = _terjemah_maps(source_words)
+    open_word = source_words["fn.open"]
+    type_word = source_words["fn.type"]
+    modes = source["mode."]
+
+    def is_name(value, word):
+        return (isinstance(value, tuple) and len(value) == 2
+                and value[0] == "name" and value[1] == word)
+
+    def is_mecem_call(value):
+        return (isinstance(value, tuple) and len(value) == 3
+                and value[0] == "call" and is_name(value[1], type_word))
+
+    def is_string_lit(value):
+        return (isinstance(value, tuple) and len(value) == 2
+                and value[0] == "lit" and isinstance(value[1], str))
+
+    mode_dynamic = False
+    uses_type = False
+    has_import = False
+    semantic_type = set()
+
+    def walk(value):
+        nonlocal mode_dynamic, uses_type, has_import
+        if isinstance(value, tuple) and value:
+            tag = value[0]
+            if tag == "import":
+                has_import = True
+            if tag == "name" and len(value) == 2:
+                if value[1] == type_word:
+                    uses_type = True
+                if value[1] == open_word:
+                    mode_dynamic = True
+            if tag == "call" and len(value) == 3:
+                callee, args = value[1], value[2]
+                if is_name(callee, open_word):
+                    if len(args) >= 2:
+                        mode_arg = args[1]
+                        if not (is_string_lit(mode_arg)
+                                and mode_arg[1] in modes):
+                            mode_dynamic = True
+                    for arg in args:
+                        walk(arg)
+                    return
+            if tag == "bin" and len(value) == 4 and value[1] in ("==", "!="):
+                left, right = value[2], value[3]
+                if is_mecem_call(left) and is_string_lit(right):
+                    semantic_type.add(_terjemah_node_key(right))
+                if is_mecem_call(right) and is_string_lit(left):
+                    semantic_type.add(_terjemah_node_key(left))
+            if tag == "switch" and len(value) >= 3:
+                subject, clauses = value[1], value[2]
+                if is_mecem_call(subject) and isinstance(clauses, list):
+                    for values, _body in clauses:
+                        for item in values:
+                            if is_string_lit(item):
+                                semantic_type.add(_terjemah_node_key(item))
+            for item in value[1:]:
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(program)
+    if has_import:
+        mode_dynamic = True
+        uses_type = True
+    return {"mode_dynamic": mode_dynamic, "uses_type": uses_type,
+            "type_semantic": semantic_type}
+
+
 def _terjemah_header_parts(text):
     """(code, match) for a valid line-1 header, or (None, None)."""
     line = text.split("\n", 1)[0].rstrip("\r")
@@ -2643,7 +2721,7 @@ def dialect_declared_names(text, vocab):
     return _terjemah_symbols(program)
 
 
-def _terjemah_scan(text, source_words, target_words):
+def _terjemah_scan(text, source_words, target_words, literal_policy=None):
     """Classify every token and return edits, used IDs, and string refusals."""
     source = _terjemah_maps(source_words)
     target = _terjemah_maps(target_words)
@@ -2651,12 +2729,15 @@ def _terjemah_scan(text, source_words, target_words):
     lines = {}
     stack = []                      # {"call": bool, "open": bool, "arg": int}
     previous = None
-    line = 1
+    line, line_start = 1, 0
 
     for match in MASTER.finditer(text):
         kind, piece = match.lastgroup, match.group()
         if kind in ("SKIP", "COMMENT"):
-            line += piece.count("\n")
+            newlines = piece.count("\n")
+            if newlines:
+                line += newlines
+                line_start = match.start() + piece.rfind("\n") + 1
             continue
         if kind == "BAD":
             continue                       # tokenize() already rejected the file
@@ -2684,13 +2765,16 @@ def _terjemah_scan(text, source_words, target_words):
                 if replacement != piece:
                     edits.append((start, end, replacement))
         elif kind == "STRING":
-            # A literal that matches a mode/type word is only rewritten in the
-            # `bukak(path, mode)` slot. Anywhere else it may be ordinary data,
-            # so refuse rather than risk silently changing the program.
+            # A literal that matches a mode/type word is only rewritten when
+            # its role is known: direct `bukak` mode slot, or a direct `mecem`
+            # equality/switch comparison. Otherwise it is data, unless the
+            # program can also move a dynamic value into that role.
             value = unescape(piece[1:-1], line)
             mode_id = source["mode."].get(value)
             type_id = source["type."].get(value)
             top = stack[-1] if stack else None
+            col = start - line_start + 1
+            pos = (line, col, line, col + len(piece))
             if mode_id is not None:
                 if top is not None and top["open"] and top["arg"] == 1:
                     used.add(mode_id)
@@ -2698,13 +2782,22 @@ def _terjemah_scan(text, source_words, target_words):
                     if replacement != value:
                         edits.append((start, end, '"%s"' % replacement))
                 elif target_words[mode_id] != value:
-                    problems.append(
-                        "baris %d: string mode %r tidak bisa diterjemahkan "
-                        "di posisi ini" % (line, value))
+                    if literal_policy is None or literal_policy["mode_dynamic"]:
+                        problems.append(
+                            "baris %d: string mode %r tidak bisa diterjemahkan "
+                            "di posisi ini" % (line, value))
             elif type_id is not None and target_words[type_id] != value:
-                problems.append(
-                    "baris %d: string tipe %r tidak bisa diterjemahkan "
-                    "di posisi ini" % (line, value))
+                if (literal_policy is not None
+                        and pos in literal_policy["type_semantic"]):
+                    used.add(type_id)
+                    edits.append((start, end, '"%s"' % target_words[type_id]))
+                elif (literal_policy is not None
+                      and not literal_policy["uses_type"]):
+                    pass
+                else:
+                    problems.append(
+                        "baris %d: string tipe %r tidak bisa diterjemahkan "
+                        "di posisi ini" % (line, value))
         elif kind == "OP":
             if piece in ("(", "[", "{"):
                 is_call = (piece == "(" and previous is not None
@@ -2733,7 +2826,9 @@ def _terjemah_translate(text, program, source_vocab, target_vocab,
     if source_words == target_words:
         return _terjemah_header_text(text, header_match, target_vocab.code), []
 
-    edits, used, problems, lines = _terjemah_scan(text, source_words, target_words)
+    edits, used, problems, lines = _terjemah_scan(
+        text, source_words, target_words,
+        literal_policy=_terjemah_literal_policy(program, source_words))
     symbols = _terjemah_symbols(program)
     source = _terjemah_maps(source_words)
     target = _terjemah_maps(target_words)

@@ -364,25 +364,101 @@ def test_mode_and_type_strings():
         check('bukuak("a.txt", "tambah")' in out,
               "the mode word and the call name translate", repr(out))
 
-        for index, body in enumerate((
-                'barang m = "nambahkah"\n',
-                'baco("nambahkah")\n',
-                'nyetak "nambahkah"\n')):
-            path = write_text(os.path.join(tmp, "badmode%d.krc" % index),
+        data_cases = (
+            ('barang m = "nambahkah"\n',
+             'netakka_variabel m = "nambahkah"\n'),
+            ('baco("nambahkah")\n',
+             'bacea("nambahkah")\n'),
+            ('nyetak "nambahkah"\n',
+             'nytak "nambahkah"\n'),
+        )
+        for index, (body, expected) in enumerate(data_cases):
+            path = write_text(os.path.join(tmp, "mode-data%d.krc" % index),
                               headered(body))
             code, out, err = translate(path)
-            check(code == 1, "a non-direct mode string is refused",
+            check(code == 0, "a non-mode mode-looking literal is data",
                   (index, code, err))
-            check("string mode" in err, "the mode refusal is named",
-                  (index, err))
+            check(expected in out and '"nambahkah"' in out,
+                  "mode-looking data keeps its exact bytes", (index, repr(out)))
+
+        both = write_text(os.path.join(tmp, "mode-both.krc"),
+                          headered('bukak("a.txt", "nambahkah")\n'
+                                   'nyetak "nambahkah"\n'))
+        code, out, err = translate(both)
+        check(code == 0
+              and 'bukuak("a.txt", "tambah")' in out
+              and 'nytak "nambahkah"' in out,
+              "the direct mode slot and data are classified separately",
+              (code, repr(out), err))
+
+        dynamic = write_text(os.path.join(tmp, "mode-dynamic.krc"),
+                             headered('barang m = "nambahkah"\n'
+                                      'bukak("a.txt", m)\n'))
+        code, out, err = translate(dynamic)
+        check(code == 1 and out == "",
+              "a dynamic mode value is refused", (code, out, err))
+        check("string mode" in err and 'nambahkah' in err,
+              "the dynamic mode refusal is named", err)
+
+        indirect = write_text(os.path.join(tmp, "mode-indirect.krc"),
+                              headered('barang buka = bukak\n'
+                                       'barang m = "nambahkah"\n'
+                                       'buka("a.txt", m)\n'))
+        code, out, err = translate(indirect)
+        check(code == 1 and "string mode" in err,
+              "a first-class open keeps ambiguous modes refused", (code, err))
 
         type_case = write_text(
             os.path.join(tmp, "type.krc"),
             headered('kalu mecem(1) samo "bilangan" { nyetak 1 }\n'))
         code, out, err = translate(type_case)
-        check(code == 1, "a differing type string is refused", (code, err))
-        check("string tipe" in err and "bilangan" in err,
-              "the type refusal is named", err)
+        check(code == 0, "a direct mecem comparison translates", (code, err))
+        check('"bilangan_buluak"' in out and 'tipe(1)' in out,
+              "the type literal and mecem both translate", repr(out))
+        translated_type = os.path.join(tmp, "type.koto.krc")
+        code, out, err = translate_out(type_case, translated_type)
+        check(code == 0, "the mecem comparison writes an output",
+              (code, err))
+        source_code, source_out, source_err = capture(main, [str(type_case)])
+        target_code, target_out, target_err = capture(main, [translated_type])
+        check(source_code == 0 and target_code == 0
+              and source_err == "" and target_err == ""
+              and source_out == target_out == "1\n",
+              "the mecem comparison keeps its meaning",
+              (source_code, target_code, source_out, target_out,
+               source_err, target_err))
+
+        type_switch = write_text(
+            os.path.join(tmp, "type-switch.krc"),
+            headered('cocokkah mecem(1) { kalu "bilangan" '
+                     '{ nyetak "ya" } lain { nyetak "tidak" } }\n'))
+        code, out, err = translate(type_switch)
+        check(code == 0 and '"bilangan_buluak"' in out,
+              "a direct mecem switch clause translates", (code, out, err))
+        translated_switch = os.path.join(tmp, "type-switch.koto.krc")
+        code, out, err = translate_out(type_switch, translated_switch)
+        source_code, source_out, source_err = capture(main, [str(type_switch)])
+        target_code, target_out, target_err = capture(main, [translated_switch])
+        check(code == 0 and source_code == 0 and target_code == 0
+              and source_err == "" and target_err == ""
+              and source_out == target_out == "ya\n",
+              "the mecem switch keeps its meaning",
+              (code, source_code, target_code, source_out, target_out,
+               source_err, target_err))
+
+        data_type = write_text(os.path.join(tmp, "type-data.krc"),
+                               headered('nyetak "bilangan"\n'))
+        code, out, err = translate(data_type)
+        check(code == 0 and '"bilangan"' in out,
+              "a type-looking data literal is preserved", (code, out, err))
+
+        mixed_type = write_text(os.path.join(tmp, "type-mixed.krc"),
+                                headered('nyetak "bilangan"\n'
+                                         'nyetak mecem(1)\n'))
+        code, out, err = translate(mixed_type)
+        check(code == 1 and "string tipe" in err,
+              "an unscoped type literal beside mecem is still refused",
+              (code, err))
 
         shared = write_text(os.path.join(tmp, "shared.krc"),
                             headered('nyetak "daftar"\n'))

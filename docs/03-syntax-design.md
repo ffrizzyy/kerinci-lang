@@ -114,13 +114,20 @@ krc terjemah program.krc --ke koto-payang --out out.krc --kering
   Siulak vocabulary. `--ke` is always required and must name a valid dialect.
   A headerless v0.5 program translated `--ke siulak` is rewritten to revision 3
   and gains the header.
-- Only keywords, word operators, built-in names, the header, and the direct
-  second argument of `bukak` change. User names, comments, strings, numbers,
-  spacing, and line endings are preserved byte for byte.
+- Only keywords, word operators, built-in names, the header, the direct
+  second argument of `bukak`, and a direct `mecem` comparison or `switch`
+  clause string change. User names, comments, strings, numbers, spacing, and
+  line endings are preserved byte for byte.
+- Mode- and type-looking strings elsewhere are data and stay untouched when
+  the program cannot move a value into those roles (no dynamic `bukak` mode,
+  no first-class `bukak`, no `mecem`/import). A direct `mecem` equality or
+  `switch` literal follows its type word; other type-looking literals beside a
+  `mecem` call, dynamic `bukak` mode values, and imports make the file refused
+  rather than guessed at.
 - The command refuses rather than guesses: a used ID the target does not own,
   a user name that collides with a target keyword/operator/built-in/reserved
-  word, a user name that shadows a source built-in, or a mode/type string that
-  cannot be translated losslessly. A refusal writes nothing.
+  word, a user name that shadows a source built-in, or a mode/type string
+  whose role cannot be resolved losslessly. A refusal writes nothing.
 - Same-dialect translation is a validated copy only when the two word tables
   are identical. A headerless file gains one header; a file translated
   A -> B -> A keeps its original bytes. Legacy Siulak and revision 3 share the
