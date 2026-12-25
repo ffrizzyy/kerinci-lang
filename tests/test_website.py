@@ -42,6 +42,8 @@ LOCAL_FILES = (
     "examples.js", "playground/data.js", "fonts/Incung-Regular.ttf",
     "fonts/OFL.txt", "img/icon.png", "img/favicon.svg", "img/favicon.ico",
     "img/apple-touch-icon.png", "img/og.png", "img/launcher.png",
+    "img/logo-horizontal-color.svg", "img/logo-horizontal-dark.svg",
+    "img/logo-badge-color.svg", "img/logo-badge-dark.svg",
 )
 
 FAILED = []
@@ -158,6 +160,28 @@ def test_brand_assets():
           "CSS loads no remote resources")
     check("&#xe02d;" in (SITE / "index.html").read_text(encoding="utf-8"),
           "brand glyph U+E02D is used")
+    brand = pathlib.Path(ROOT) / "assets" / "kerincilang"
+    for src, dst in (("02-web/favicon.ico", "img/favicon.ico"),
+                     ("02-web/favicon.svg", "img/favicon.svg"),
+                     ("02-web/apple-touch-icon.png", "img/apple-touch-icon.png"),
+                     ("02-web/og-image.png", "img/og.png"),
+                     ("01-logo/horizontal/kerincilang-horizontal-color.svg",
+                      "img/logo-horizontal-color.svg"),
+                     ("01-logo/horizontal/kerincilang-horizontal-dark.svg",
+                      "img/logo-horizontal-dark.svg"),
+                     ("01-logo/badge/kerincilang-badge-color.svg",
+                      "img/logo-badge-color.svg"),
+                     ("01-logo/badge/kerincilang-badge-dark.svg",
+                      "img/logo-badge-dark.svg"),
+                     ("02-web/icon-192.png", "playground/icons/icon-192.png"),
+                     ("02-web/icon-512.png", "playground/icons/icon-512.png"),
+                     ("02-web/icon-maskable-512.png",
+                      "playground/icons/icon-maskable-512.png")):
+        check((brand / src).read_bytes() == (SITE / dst).read_bytes(),
+              "site/%s matches assets/kerincilang/%s" % (dst, src))
+    check((brand / "04-developer" / "vscode-extension-icon-128.png").read_bytes() ==
+          (pathlib.Path(ROOT) / "vscode-extension" / "icon.png").read_bytes(),
+          "vscode-extension/icon.png matches the logo pack")
 
 
 def test_version_and_assets():
@@ -525,7 +549,8 @@ def test_links():
 
 def test_css_and_js():
     css = (SITE / "styles.css").read_text(encoding="utf-8")
-    for token in ("--paper:#F7F1E1", "--ink:#211E15", "--accent:#A8492A",
+    for token in ("--paper:#F7F1E1", "--ink:#211E15", "--accent:#2F45E0",
+                  "--accent:#7686FF", "--nila:#7686FF",
                   '[data-theme="dark"]', "prefers-reduced-motion:reduce",
                   ".js .reveal", ".js .tabs", "html:not(.js)",
                   "html:not(.js) .runner", ".runner-launch[hidden]",

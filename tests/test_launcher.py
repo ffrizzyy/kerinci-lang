@@ -106,7 +106,7 @@ def test_launcher_assets():
     import launcher
 
     check(launcher.BRAND_GLYPH == "\ue02d",
-          "the brand mark is the Incung nya glyph", repr(launcher.BRAND_GLYPH))
+          "the watermark glyph is the Incung nya glyph", repr(launcher.BRAND_GLYPH))
     font = launcher._asset(launcher.FONT_RELATIVE)
     check(font.is_file() and font.stat().st_size > 10000,
           "the bundled Incung font is found", str(font))
@@ -119,6 +119,14 @@ def test_launcher_assets():
     icon = launcher._asset(launcher.ICON_RELATIVE)
     check(icon.is_file() and icon.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n",
           "the launcher icon is a bundled PNG", str(icon))
+    expected_icon = pathlib.Path(ROOT, "assets", "kerincilang", "02-web",
+                                 "icon-512.png")
+    check(icon.resolve() == expected_icon.resolve() and
+          icon.read_bytes() == expected_icon.read_bytes(),
+          "the launcher icon uses the KerinciLang app icon", str(icon))
+    check(launcher.LIGHT["accent"] == "#2F45E0" and
+          launcher.DARK["accent"] == "#7686FF",
+          "the launcher palette uses the KerinciLang blue accent")
     check(isinstance(launcher._load_incung_font(), bool),
           "_load_incung_font reports a bool")
 
@@ -190,6 +198,7 @@ def test_pack_contents(pack):
                     "mulai.sh", "BACA-SAYA.txt", "halo.krc",
                     "assets/incung/Incung-Regular.ttf", "assets/incung/OFL.txt",
                     "assets/incung/icon.png",
+                    "assets/kerincilang/02-web/icon-512.png",
                     "examples/contoh.krc", "examples/perkakas.krc",
                     "tutorial/README.md", "tutorial/01-hello-world.md",
                     "tutorial/id/README.md", "tutorial/id/01-halo-dunia.md")

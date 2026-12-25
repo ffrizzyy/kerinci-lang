@@ -1,8 +1,15 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/kerincilang/01-logo/horizontal/kerincilang-horizontal-dark-800.png">
+    <img src="assets/kerincilang/01-logo/horizontal/kerincilang-horizontal-color-800.png" alt="KerinciLang" width="420">
+  </picture>
+</p>
+
 # KerinciLang
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![tests](https://github.com/ffrizzyy/kerinci-lang/actions/workflows/tests.yml/badge.svg)](https://github.com/ffrizzyy/kerinci-lang/actions/workflows/tests.yml)
-[![website](https://img.shields.io/badge/website-ffrizzyy.github.io%2Fkerinci--lang-A8492A)](https://ffrizzyy.github.io/kerinci-lang/)
+[![website](https://img.shields.io/badge/website-ffrizzyy.github.io%2Fkerinci--lang-2F45E0)](https://ffrizzyy.github.io/kerinci-lang/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 **A programming language with words from the Kerinci language, written in several dialects, built to help preserve and promote it.**
@@ -52,7 +59,7 @@ New to KerinciLang? Follow **[GETTING-STARTED.md](GETTING-STARTED.md)**: it take
 
 If you do not use a terminal, download one of these from the [Releases page](https://github.com/ffrizzyy/kerinci-lang/releases) and double-click it:
 
-- **`KerinciLang-windows.exe`** (Windows): the app with Python bundled, so there is nothing else to install. Double-click it to get a window: type a program in the top box, press **Jalankan** (or F5), and read the result under **Hasil**; the buttons open and save `.krc` files, load the examples, pick a dialect, open the tutorial, and switch between light and dark (**Mode gelap**). The window shares the parchment, ink, and Incung-mark look of the sibling Incung projects. On first launch Windows may show a SmartScreen notice; choose **More info → Run anyway**.
+- **`KerinciLang-windows.exe`** (Windows): the app with Python bundled, so there is nothing else to install. Double-click it to get a window: type a program in the top box, press **Jalankan** (or F5), and read the result under **Hasil**; the buttons open and save `.krc` files, load the examples, pick a dialect, open the tutorial, and switch between light and dark (**Mode gelap**). The window uses the KerinciLang blue badge mark and palette on parchment with ink borders and serif headings, and keeps the Incung font for the empty-state watermark. All logo variants live in `assets/kerincilang/`. On first launch Windows may show a SmartScreen notice; choose **More info → Run anyway**.
 - **`kerinci-mulai-0.7.0.zip`** (Windows, macOS, Linux): unzip it, then double-click `Mulai.bat` (Windows) or `Mulai.command` (macOS), or run `./mulai.sh` (Linux). It needs **Python 3.9 or newer** and opens the same window, with `halo.krc`, the examples, and the tutorial inside.
 
 If the window cannot open (no tkinter or no display), or when you pass `--terminal`, you get a text menu that runs a `.krc` program, opens the interactive prompt, opens the tutorial, and shows the version.

@@ -1,6 +1,6 @@
 "use strict";
 
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL_CACHE = "krc-shell-" + VERSION;
 const RUNTIME_CACHE = "krc-runtime-pyodide-0.29.5";
 const PYODIDE_VERSION = "0.29.5";
@@ -29,7 +29,11 @@ const PRECACHE = [
   "../fonts/Incung-Regular.ttf",
   "../img/favicon.ico",
   "../img/favicon.svg",
-  "../img/apple-touch-icon.png"
+  "../img/apple-touch-icon.png",
+  "../img/logo-horizontal-color.svg",
+  "../img/logo-horizontal-dark.svg",
+  "../img/logo-badge-color.svg",
+  "../img/logo-badge-dark.svg"
 ];
 
 const ENGINE_FILES = [

@@ -72,12 +72,13 @@ the generated files. To publish it, package it with `vsce`.
 a code editor, **Jalankan** (F5), a **Hasil** output pane, open/save, an
 examples menu, a dialect picker that prepends the `# dialek:` header, a
 **Mode gelap** theme toggle, and a Tutorial button (`tutorial/id/README.md` if
-present, otherwise the GitHub URL). The window follows the sibling Incung
-projects' visual language: a parchment/paper palette with ink borders, serif
-headings, terracotta primary actions, gold and nila offset card shadows, and
-the Incung `nya` mark drawn from `assets/incung/Incung-Regular.ttf` (SIL OFL
-1.1, with `OFL.txt` and `icon.png` alongside). The font is registered privately
-for the process, with a serif fallback. `tanyo()` in the window opens an input
+present, otherwise the GitHub URL). The window keeps the parchment/paper palette with ink borders and serif
+headings, but its primary actions and mark now use the KerinciLang blue
+(`#2F45E0` light, `#7686FF` dark) with blue card shadows, and the brand
+badge drawn as vector shapes on the header canvas. The Incung `nya` mark
+from `assets/incung/Incung-Regular.ttf` (SIL OFL 1.1, with `OFL.txt` and
+`icon.png` alongside) stays as the empty-state watermark. The font is
+registered privately for the process, with a serif fallback. `tanyo()` in the window opens an input
 dialog. The interpreter runs in-process (it is imported from the checkout, from
 `krc.pyz` via zipimport, or from the PyInstaller bundle), so running a program
 does not start a second Python.

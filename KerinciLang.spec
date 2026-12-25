@@ -20,6 +20,8 @@ DATA += [(str(path), "dialects") for path in sorted(Path("dialects").glob("*.jso
 DATA += [(str(path), "dialects") for path in sorted(Path("dialects").glob("*.md"))]
 DATA += [(str(path), "assets/incung") for path in sorted(Path("assets/incung").glob("*"))
          if path.is_file()]
+DATA += [(str(path), "assets/kerincilang/02-web") for path in
+         sorted(Path("assets/kerincilang/02-web").glob("icon-512.png"))]
 
 a = Analysis(
     ["launcher.py"],

@@ -452,6 +452,11 @@ def test_extension_metadata():
     check("picker" in readme.lower(),
           "extension README explains the picker")
     check("0.7.0" in readme, "extension README names the 0.7.0 install path")
+    icon = extension.get("icon")
+    check(icon == "icon.png", "extension manifest names its icon", icon)
+    icon_path = pathlib.Path(ROOT, "vscode-extension", icon or "")
+    check(icon_path.is_file() and icon_path.read_bytes()[:8] == b"\x89PNG\r\n\x1a\n",
+          "extension icon is a committed PNG", str(icon_path))
 
 
 def test_packaging_configuration():

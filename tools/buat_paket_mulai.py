@@ -37,6 +37,7 @@ ASSET_ITEMS = (
     "assets/incung/Incung-Regular.ttf",
     "assets/incung/OFL.txt",
     "assets/incung/icon.png",
+    "assets/kerincilang/02-web/icon-512.png",
 )
 
 EXECUTABLE_ITEMS = ("Mulai.command", "mulai.sh")

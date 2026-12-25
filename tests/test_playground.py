@@ -431,7 +431,11 @@ def test_pwa():
     if not sw_path.is_file():
         return
     sw = sw_path.read_text(encoding="utf-8")
-    for token in ('VERSION = "v1"', "SHELL_CACHE", "RUNTIME_CACHE",
+    for token in ('VERSION = "v2"', "SHELL_CACHE", "RUNTIME_CACHE",
+                  "../img/logo-horizontal-color.svg",
+                  "../img/logo-horizontal-dark.svg",
+                  "../img/logo-badge-color.svg",
+                  "../img/logo-badge-dark.svg",
                   'PYODIDE_VERSION = "0.29.5"',
                   '"https://cdn.jsdelivr.net/pyodide/v" + PYODIDE_VERSION + "/full/"',
                   "cache.addAll", "self.skipWaiting()", "self.clients.claim()",

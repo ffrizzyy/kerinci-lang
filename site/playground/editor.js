@@ -1375,14 +1375,14 @@
           return value || fallback;
         }
         colors = {
-          kw: v("--tok-kw", "#A8492A"),
-          fn: v("--tok-fn", "#2F45E0"),
+          kw: v("--tok-kw", "#2F45E0"),
+          fn: v("--tok-fn", "#6E4A8E"),
           str: v("--tok-str", "#2E6443"),
           num: v("--tok-num", "#8A5600"),
           com: v("--tok-com", "#6D6553"),
           ink: v("--ink", "#211E15"),
           muted: v("--muted", "#6D6553"),
-          accent: v("--accent", "#A8492A")
+          accent: v("--accent", "#2F45E0")
         };
       }
 

@@ -46,7 +46,7 @@ at most one concise definition line in the hero.
 | Privacy | No analytics, cookies, or third-party requests; all assets local. |
 | Extra links | Only essential credits and the font-incung project site; no dead, duplicate, or generic profile links. |
 | Example viewer | Tabs + copy with feedback + source link, animated output reveal (respects reduced motion), and Siulak/Koto Payang/Rawang comparison with verified dialect samples. |
-| Social image | Brand card: gold Incung mark + `KerinciLang` wordmark + short factual line (for example `Siulak · Koto Payang · Rawang`) on parchment with ink border and offset shadow, 1200×630. No slogan. |
+| Social image | Brand card from the KerinciLang logo pack: badge mark + `kerincilang_` wordmark + short factual line (for example `Siulak · Koto Payang · Rawang`) on parchment with ink border and offset shadow, 1200×630. No slogan. |
 
 ## 3. Non-goals for the first launch
 
@@ -82,7 +82,10 @@ site/
   fonts/Incung-Regular.ttf        (or .woff2; copied from assets/incung)
   fonts/OFL.txt
   img/icon.png, favicon.ico, favicon.svg, apple-touch-icon.png,
-      og.png, launcher.png
+      og.png, launcher.png,
+      logo-horizontal-color.svg, logo-horizontal-dark.svg,
+      logo-badge-color.svg, logo-badge-dark.svg
+  (full logo pack under assets/kerincilang/)
   engine/                         (generated at deploy: engine files for Pyodide)
 .github/workflows/pages.yml       (upload-pages-artifact + deploy-pages)
 tools/buat_data_situs.py
@@ -125,9 +128,10 @@ Reuse the tokens already shared by the launcher and font-incung:
 | ink | `#211E15` | `#F2ECD8` |
 | muted | `#6D6553` | `#A69E86` |
 | line | `#DED3B8` | `#2C3220` |
-| accent (terracotta) | `#A8492A` | `#E28B5D` |
+| accent (blue) | `#2F45E0` | `#7686FF` |
+| on-accent | `#FFFFFF` | `#10142B` |
 | gold | `#F3B32B` | `#F2C14E` |
-| nila | `#2F45E0` | `#91A4FF` |
+| nila | `#2F45E0` | `#7686FF` |
 | coral | `#F0563A` | `#FF8161` |
 | moss | `#3D6B4E` | `#8FBE9C` |
 
@@ -135,14 +139,17 @@ Reuse the tokens already shared by the launcher and font-incung:
   bottom-left) plus very low-opacity floating Incung glyphs from the bundled
   font (subtle drift, disabled under `prefers-reduced-motion`).
 - Type: display serif stack (`Iowan Old Style`, `Palatino Linotype`, Palatino,
-  `Book Antiqua`, Georgia, serif) for headings and wordmark; system UI stack
-  for body; monospace stack (`Consolas`, `Menlo`, `DejaVu Sans Mono`,
-  `Liberation Mono`, monospace) for code. Loaded locally only.
+  `Book Antiqua`, Georgia, serif) for headings; the logo wordmark is the
+  pack's JetBrains Mono paths; system UI stack for body; monospace stack
+  (`Consolas`, `Menlo`, `DejaVu Sans Mono`, `Liberation Mono`, monospace)
+  for code. Loaded locally only.
 - Shape: 2px ink borders, 16px card radius, offset shadows (`4px 4px 0` in
-  gold or nila, ink for the logo box), pill badges and tags.
-- Brand mark: gold rounded square with ink offset shadow and the Incung `nya`
-  glyph `U+E02D` (`\ue02d`), same as the launcher; wordmark `KerinciLang` plus
-  a `.vtag` version pill (`v0.6.2`).
+  accent blue or nila, ink for the logo box), pill badges and tags.
+- Brand mark: the KerinciLang badge (ink rounded-square outline with offset
+  shadow, blue K chevron, inner bracket) from the logo pack, with a dark-theme
+  variant; the horizontal lockup (`kerincilang_` + badge) shows on desktop and
+  the badge alone on small screens. Wordmark alt text is `KerinciLang`, plus a
+  `.vtag` version pill (`v0.7.0`).
 - Icons: one inline SVG sprite (`<symbol>` defs) reused across sections —
   play, download, book, globe/dialect, terminal, copy, check, sun/moon,
   language, GitHub, arrow, spark; 2px strokes, rounded caps, matching
@@ -150,7 +157,7 @@ Reuse the tokens already shared by the launcher and font-incung:
   have visible text or `aria-label`.
 - Density: icon chips/cards over paragraphs; section headings short (one to
   three words), optional one-line subtitle max; no decorative marketing copy.
-- Buttons: terracotta primary, paper/card secondary with ink border, icon
+- Buttons: blue accent primary, paper/card secondary with ink border, icon
   buttons for theme/language/GitHub; visible `:focus-visible` ring in nila.
 - Code blocks: card surface, small dialect badge/header, copy icon button,
   monospace text with lightweight keyword/string/comment colouring via spans
@@ -172,7 +179,8 @@ checked for parity in tests.
 
 ### 7.1 Sticky header
 
-- Brand (logo + `KerinciLang` + version pill) linking to `#top`.
+- Brand (theme-aware horizontal logo `kerincilang_` + version pill, badge-only
+  on small screens, linking to `#top`).
 - Short links with small icons: **Compiler** (`playground/`), **Words**
   (`#kata`), **Dialects** (`#dialek`), **Get app** (`#mulai`), **Learn**
   (`#belajar`).
@@ -305,7 +313,7 @@ Three cards, apps and starter pack emphasized first, CLI third:
    Python bundled; link to
    `https://github.com/ffrizzyy/kerinci-lang/releases/latest`. Small Windows
    SmartScreen note (README wording).
-2. **Starter pack** (`kerinci-mulai-0.6.2.zip`): unzip, double-click
+2. **Starter pack** (`kerinci-mulai-0.7.0.zip`): unzip, double-click
    `Mulai.bat` / `Mulai.command` or `./mulai.sh`; needs Python 3.9+; includes
    `halo.krc`, examples, tutorial; icon strip for the three OS paths. Mention
    the redesigned window with `Mode gelap`.
@@ -372,11 +380,12 @@ Icon link grid, one short label per item, no long descriptions:
 - Meta description from the README sentence (~150 chars), canonical
   `https://ffrizzyy.github.io/kerinci-lang/`, `og:title`, `og:description`,
   `og:image` / `twitter:card` pointing at the absolute URL of
-  `site/img/og.png` (1200×630, brand card: gold Incung mark + wordmark +
+  `site/img/og.png` (1200×630, brand card from the logo pack: badge mark +
+  `kerincilang_` wordmark +
   factual dialect line on parchment with ink border and offset shadow; no
   slogan).
-- Theme-color metas for light/dark; favicon.ico (from `assets/incung/icon.png`),
-  favicon.svg, apple-touch-icon.png.
+- Theme-color metas for light/dark; favicon.ico, favicon.svg,
+  apple-touch-icon.png from `assets/kerincilang/02-web/`.
 - `robots.txt` optional; no sitemap needed for one page.
 
 ## 10. Performance budget
@@ -413,8 +422,10 @@ Icon link grid, one short label per item, no long descriptions:
   `data-en-alt`/`data-id-alt`, and `data-en-href`/`data-id-href` pair has both
   non-empty English and Indonesian values; English is present in static markup
   for no-JS readability.
-- Brand glyph `\ue02d`, copied font bytes, `OFL.txt`, icon/favicons match
-  `assets/incung/`; CSS defines the shared light/dark palette tokens; reduced
+- Incung font bytes, `OFL.txt`, and `icon.png` match `assets/incung/`; web
+  favicons, logo SVGs, Playground icons, and OG image match
+  `assets/kerincilang/`; the Incung `\ue02d` watermark glyph is still used;
+  CSS defines the shared light/dark palette tokens; reduced
   motion CSS is present; `localStorage` keys are `kerincilang-theme` and
   `kerincilang-lang`.
 - JS syntax check when Node is available; runner UI/worker constants, the

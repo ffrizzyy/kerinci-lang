@@ -228,9 +228,9 @@ def _mono_font():
     return ("DejaVu Sans Mono", 12)
 
 
-BRAND_GLYPH = "\ue02d"          # Incung syllable "nya", the Aksara Incung mark
+BRAND_GLYPH = "\ue02d"          # Incung syllable "nya", used as a watermark motif
 FONT_RELATIVE = "assets/incung/Incung-Regular.ttf"
-ICON_RELATIVE = "assets/incung/icon.png"
+ICON_RELATIVE = "assets/kerincilang/02-web/icon-512.png"
 
 LIGHT = {
     "name": "light",
@@ -240,24 +240,24 @@ LIGHT = {
     "ink": "#211E15",
     "muted": "#6D6553",
     "line": "#DED3B8",
-    "accent": "#A8492A",
-    "accent_fg": "#FFF7EC",
-    "accent_hover": "#8C3A20",
+    "accent": "#2F45E0",
+    "accent_fg": "#FFFFFF",
+    "accent_hover": "#2336C4",
     "gold": "#F3B32B",
     "coral": "#F0563A",
     "nila": "#2F45E0",
     "moss": "#3D6B4E",
     "err": "#B3261E",
-    "shadow_editor": "#F3B32B",
+    "shadow_editor": "#2F45E0",
     "shadow_output": "#C9CFF3",
     "watermark": "#E7DDC4",
-    "sel_bg": "#F3B32B",
-    "sel_fg": "#211E15",
+    "sel_bg": "#2F45E0",
+    "sel_fg": "#FFFFFF",
     "btn_hover": "#F3EAD5",
     "btn_press": "#E9DEC4",
     "pill_bg": "#EFE6D0",
     "menu_bg": "#FFFDF4",
-    "menu_active": "#F3B32B",
+    "menu_active": "#2F45E0",
     "status_ok_bg": "#E3EFE2",
     "status_ok_fg": "#2E5A3C",
     "status_run_bg": "#FBEDCB",
@@ -276,24 +276,24 @@ DARK = {
     "ink": "#F2ECD8",
     "muted": "#A69E86",
     "line": "#2C3220",
-    "accent": "#E28B5D",
-    "accent_fg": "#1B140D",
-    "accent_hover": "#F0A077",
+    "accent": "#7686FF",
+    "accent_fg": "#10142B",
+    "accent_hover": "#91A0FF",
     "gold": "#F2C14E",
     "coral": "#FF8161",
-    "nila": "#91A4FF",
+    "nila": "#7686FF",
     "moss": "#8FBE9C",
     "err": "#FF8F76",
-    "shadow_editor": "#7A5D1A",
+    "shadow_editor": "#2A327A",
     "shadow_output": "#333C74",
     "watermark": "#2F3522",
-    "sel_bg": "#F2C14E",
-    "sel_fg": "#1B140D",
+    "sel_bg": "#7686FF",
+    "sel_fg": "#10142B",
     "btn_hover": "#232819",
     "btn_press": "#2C3220",
     "pill_bg": "#232819",
     "menu_bg": "#191D11",
-    "menu_active": "#F2C14E",
+    "menu_active": "#7686FF",
     "status_ok_bg": "#1F3324",
     "status_ok_fg": "#9CC9A8",
     "status_run_bg": "#3A3013",
@@ -670,7 +670,7 @@ class _InputDialog:
         self.top.resizable(False, False)
         self.top.transient(parent)
         wrap = app.px(20)
-        shadow = tk.Frame(self.top, bg=p["gold"])
+        shadow = tk.Frame(self.top, bg=p["accent"])
         shadow.pack(padx=wrap, pady=wrap)
         card = tk.Frame(shadow, bg=p["card"], highlightbackground=p["ink"],
                         highlightthickness=2)
@@ -746,7 +746,8 @@ class _PopupMenu:
                            fg=p["accent"] if current else p["ink"],
                            anchor="w", padx=px(12), pady=px(6), cursor="hand2")
             row.pack(fill="x")
-            row.bind("<Enter>", lambda e, r=row: r.configure(bg=app.p["gold"], fg="#211E15"))
+            row.bind("<Enter>", lambda e, r=row: r.configure(
+                bg=app.p["menu_active"], fg=app.p["accent_fg"]))
             row.bind("<Leave>", lambda e, r=row, c=current: r.configure(
                 bg=app.p["menu_bg"], fg=app.p["accent"] if c else app.p["ink"]))
             row.bind("<ButtonRelease-1>", lambda e, cmd=command: self._choose(cmd))
@@ -1113,17 +1114,36 @@ class _Window:
         c = self.brand
         c.configure(bg=p["paper"])
         c.delete("all")
-        size = self.px(46)
-        shadow = self.px(4)
-        radius = self.px(11)
+        size = float(self.px(46))
+        shadow = size * 0.08
         box = size - shadow
+        radius = box * 0.29
+        stroke = max(1.0, box * 0.053)
         c.create_polygon(_rounded_points(shadow, shadow, size, size, radius),
-                         fill=p["ink"], outline=p["ink"])
-        c.create_polygon(_rounded_points(0, 0, box, box, radius),
-                         fill=p["gold"], outline=p["ink"], width=2)
-        glyph = BRAND_GLYPH if self.incung_family else "K"
-        c.create_text(box / 2.0, box / 2.0, text=glyph, font=self.font_glyph,
-                      fill="#211E15", anchor="center")
+                         fill=p["ink"], outline=p["ink"], width=1)
+        c.create_polygon(_rounded_points(stroke / 2.0, stroke / 2.0,
+                                         box - stroke / 2.0, box - stroke / 2.0,
+                                         radius - stroke / 2.0),
+                         fill=p["paper"], outline=p["ink"], width=stroke)
+
+        scale = box / 100.0
+
+        def point(x, y):
+            return ((17.0 + x * 0.68) * scale, (16.0 + y * 0.68) * scale)
+
+        def inner(points):
+            return [coord for x, y in points for coord in point(x, y)]
+
+        c.create_rectangle(*point(22, 16), *point(86, 84),
+                           fill=_mix(p["paper"], p["accent"], 0.25), outline="")
+        c.create_polygon(inner([(31, 50), (67, 16), (86, 16),
+                                (50, 50), (86, 84), (67, 84)]),
+                         fill=p["accent"], outline=p["accent"])
+        c.create_polygon(inner([(11, 8), (19, 8), (22, 12), (25, 8), (33, 8),
+                                (33, 16), (27, 16), (27, 84), (33, 84), (33, 92),
+                                (25, 92), (22, 88), (19, 92), (11, 92), (11, 84),
+                                (17, 84), (17, 16), (11, 16)]),
+                         fill=p["ink"], outline=p["ink"], width=1)
 
     def _apply_theme(self):
         p = self.p
