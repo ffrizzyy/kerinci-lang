@@ -564,8 +564,13 @@ def test_css_and_js():
                   ".block>.head", ".to-top .i", ".examples[open]",
                   ".examples .code", "max-height:22rem",
                   ".credit-copy", ".credit-row a", "min-height:2.75rem",
-                  ".ibtn{width:2.75rem;height:2.75rem", "theme-switching"):
+                  ".ibtn{width:2.75rem;height:2.75rem", "theme-switching",
+                  ".lg-underscore"):
         check(token in css, "CSS defines " + token)
+    index = INDEX.read_text(encoding="utf-8")
+    check('class="lg-underscore"' in index and "logo-horizontal-color.svg" not in
+          index.split('id="hero-title"', 1)[1].split("</h1>", 1)[0],
+          "hero logo is inline and exposes the blinking underscore")
     check("scroll-behavior:smooth" in css, "CSS enables smooth anchor scrolling")
     js = (SITE / "app.js").read_text(encoding="utf-8")
     for token in ('STORAGE_LANG = "kerincilang-lang"',

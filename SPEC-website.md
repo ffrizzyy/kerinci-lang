@@ -190,7 +190,7 @@ checked for parity in tests.
 
 ### 7.2 Hero
 
-- `h1`: the horizontal KerinciLang logo lockup (badge + `kerincilang_` wordmark), switching between its light and dark variants with the theme.
+- `h1`: the horizontal KerinciLang logo lockup (badge + `kerincilang_` wordmark) as one inline SVG whose ink and accent follow the light/dark theme; the trailing `_` blinks like a terminal cursor while the hand-drawn underline draws once and stays still.
 - One concise definition line (EN/ID, from the README sentence, no separate
   tagline/eyebrow): "A programming language with words from the Kerinci
   language, built to help preserve and promote it."
