@@ -462,6 +462,8 @@ def test_pwa():
                   "renderOfflineNote", "promptInstall", "reloadForUpdate",
                   "pwa.readyPromise"):
         check(token in script, "playground controller wires PWA token " + token)
+    check("theme-switching" in script,
+          "playground theme switch suppresses component transitions")
 
 
 def test_accessibility_and_network():

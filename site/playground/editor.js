@@ -1558,7 +1558,14 @@
       return {
         schedule: schedule,
         resize: resize,
-        redraw: function () { colors = null; schedule(); },
+        redraw: function () {
+          colors = null;
+          if (frame !== null) {
+            window.cancelAnimationFrame(frame);
+            frame = null;
+          }
+          draw();
+        },
         destroy: function () {
           if (ro) ro.disconnect();
           window.removeEventListener("resize", onResize);

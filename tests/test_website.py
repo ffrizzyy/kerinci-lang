@@ -564,7 +564,7 @@ def test_css_and_js():
                   ".block>.head", ".to-top .i", ".examples[open]",
                   ".examples .code", "max-height:22rem",
                   ".credit-copy", ".credit-row a", "min-height:2.75rem",
-                  ".ibtn{width:2.75rem;height:2.75rem"):
+                  ".ibtn{width:2.75rem;height:2.75rem", "theme-switching"):
         check(token in css, "CSS defines " + token)
     check("scroll-behavior:smooth" in css, "CSS enables smooth anchor scrolling")
     js = (SITE / "app.js").read_text(encoding="utf-8")
@@ -574,7 +574,7 @@ def test_css_and_js():
                   "IntersectionObserver", "navigator.clipboard",
                   "data-dialect", "data-en-placeholder", "updateCurrentSection",
                   'setAttribute("aria-current", "location")', "labelScrollables",
-                  "markExternalLinks"):
+                  "markExternalLinks", "theme-switching"):
         check(token in js, "app.js contains " + token)
     node = shutil.which("node")
     if not node:

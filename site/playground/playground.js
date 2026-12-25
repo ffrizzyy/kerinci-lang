@@ -992,9 +992,24 @@
     D.btnTheme.setAttribute("aria-pressed", dark ? "true" : "false");
   }
 
+  var themeSwitchFrame = null;
+
+  function setThemeNow(value) {
+    var root = document.documentElement;
+    root.classList.add("theme-switching");
+    root.setAttribute("data-theme", value);
+    if (themeSwitchFrame !== null) window.cancelAnimationFrame(themeSwitchFrame);
+    themeSwitchFrame = window.requestAnimationFrame(function () {
+      themeSwitchFrame = window.requestAnimationFrame(function () {
+        themeSwitchFrame = null;
+        root.classList.remove("theme-switching");
+      });
+    });
+  }
+
   function applyTheme(next, persist) {
     theme = next === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", theme);
+    setThemeNow(theme);
     if (D.themeMeta) D.themeMeta.setAttribute("content", theme === "dark" ? "#0F1209" : "#F7F1E1");
     if (editor && editor.setTheme) editor.setTheme(theme === "dark");
     updateThemeButton();

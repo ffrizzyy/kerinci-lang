@@ -149,9 +149,24 @@
     });
   }
 
+  var themeSwitchFrame = null;
+
+  function setThemeNow(value) {
+    var root = document.documentElement;
+    root.classList.add("theme-switching");
+    root.setAttribute("data-theme", value);
+    if (themeSwitchFrame !== null) window.cancelAnimationFrame(themeSwitchFrame);
+    themeSwitchFrame = window.requestAnimationFrame(function () {
+      themeSwitchFrame = window.requestAnimationFrame(function () {
+        themeSwitchFrame = null;
+        root.classList.remove("theme-switching");
+      });
+    });
+  }
+
   function applyTheme(next, persist) {
     theme = next === "dark" ? "dark" : "light";
-    html.setAttribute("data-theme", theme);
+    setThemeNow(theme);
     if (themeMeta) themeMeta.setAttribute("content", theme === "dark" ? "#0F1209" : "#F7F1E1");
     updateThemeButton();
     if (persist) writeStore(STORAGE_THEME, theme);
