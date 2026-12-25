@@ -44,6 +44,7 @@ LOCAL_FILES = (
     "img/apple-touch-icon.png", "img/og.png", "img/launcher.png",
     "img/logo-horizontal-color.svg", "img/logo-horizontal-dark.svg",
     "img/logo-badge-color.svg", "img/logo-badge-dark.svg",
+    "img/logo-wordmark-color.svg", "img/logo-wordmark-dark.svg",
 )
 
 FAILED = []
@@ -173,6 +174,10 @@ def test_brand_assets():
                       "img/logo-badge-color.svg"),
                      ("01-logo/badge/kerincilang-badge-dark.svg",
                       "img/logo-badge-dark.svg"),
+                     ("01-logo/wordmark/kerincilang-wordmark-color.svg",
+                      "img/logo-wordmark-color.svg"),
+                     ("01-logo/wordmark/kerincilang-wordmark-dark.svg",
+                      "img/logo-wordmark-dark.svg"),
                      ("02-web/icon-192.png", "playground/icons/icon-192.png"),
                      ("02-web/icon-512.png", "playground/icons/icon-512.png"),
                      ("02-web/icon-maskable-512.png",
