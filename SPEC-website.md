@@ -78,6 +78,10 @@ site/
   runner.js                       (lazy live runner UI)
   runner-worker.js                (Pyodide worker, loaded only on demand)
   playground/                     (full IDE workspace; see SPEC-playground.md)
+  volunteer/                      (dialect volunteer interest form and steps)
+    index.html
+    volunteer.css
+    volunteer.js
   examples.js                     (generated code/output translations)
   fonts/Incung-Regular.ttf        (or .woff2; copied from assets/incung)
   fonts/OFL.txt
@@ -183,7 +187,8 @@ checked for parity in tests.
   on small screens, linking to `#top`).
 - Short links with small icons: **Compiler** (`playground/`), **Words**
   (`#kata`), **Dialects** (`#dialek`), **Get app** (`#mulai`), **Learn**
-  (`#belajar`).
+  (`#belajar`), **Volunteer** (`volunteer/`; localized `Volunteer` /
+  `Relawan`, marked `aria-current="page"` on the volunteer page).
 - Right-side icon controls: language toggle (`EN/ID`), theme toggle, GitHub
   repository link.
 - Translucent paper background, ink bottom border, backdrop blur.
@@ -352,10 +357,47 @@ Icon link grid, one short label per item, no long descriptions:
 ### 7.9 Footer
 
 - Brand mark + minimal one-line description (localized) and version.
-- Icon links: Coba, Dialek, Mulai, Belajar, GitHub, releases, issues,
-  changelog, siblings.
+- Icon links: Coba, Dialek, Mulai, Belajar, Volunteer (`volunteer/`),
+  GitHub, releases, issues, changelog, siblings.
 - Licence line; language/theme controls remain reachable; no back-to-top
   bloat beyond a small icon if needed.
+
+### 7.10 Volunteer page (`site/volunteer/`)
+
+A standalone page for Kerinci-region speakers who want to propose a new dialect
+or correct one of the six approved dialects. It shares `styles.css`, `app.js`,
+the header/footer, and the same theme/language storage keys; page-specific
+layout and behaviour live in `volunteer.css` and `volunteer.js`.
+
+- Interest form only: the contributor does not fill the worksheet here. The
+  page explains the next steps — submit the GitHub issue, the maintainer replies
+  or contacts them, the maintainer sends the blank vocabulary worksheet, and the
+  maintainer checks and imports it. No worksheet download, contributor guide,
+  or dialect reference list is linked from the page.
+- About you (all required): name, Instagram handle, public email. A privacy note
+  states that GitHub issues are public and these fields are visible publicly.
+- Dialect & region: contribution radio (`new` / `existing`); a new dialect asks
+  for a dialect name, an existing edit offers a picker of the six approved
+  dialects; village/town is always required; regency selector offers
+  `Kabupaten Kerinci`, `Kota Sungai Penuh`, and `Other`, where `Other` reveals
+  a required regency/city text field.
+- Connection: at least one checkbox (`speak`, `teach`, `learn`, `descendant`).
+- Optional notes textarea (max 2000 chars) and a required consent checkbox
+  covering public GitHub issue visibility, contact, credit, and the project
+  licences (MIT for code, CC BY-SA 4.0 for dialect data and docs).
+- Validation is custom and accessible (`novalidate`, inline error paragraphs
+  hidden when empty, `aria-invalid`, `role="status"` live region, focus moved
+  to the first invalid field). Conditional fields are hidden and made
+  `required` only when their choice is selected.
+- Submit builds a prefilled GitHub issue URL client-side (`title`, `body`,
+  `labels=volunteer`) and opens it in a new tab with `noopener`. The title is
+  `[Dialect volunteer] <dialect name>`. The issue body Markdown follows the
+  active site language (English or Indonesian). Nothing is sent from the static
+  site; the maintainer receives it only when the contributor presses Create
+  issue on GitHub. A second action copies the issue title and body to the
+  clipboard; the noscript path links to a new labelled GitHub issue.
+- No network requests from the page; no dialect words are guessed or stored on
+  the page.
 
 ## 8. Accessibility, motion, and responsive behaviour
 
@@ -377,6 +419,10 @@ Icon link grid, one short label per item, no long descriptions:
 - Static HTML defaults to English (`<html lang="en">`) with title
   `KerinciLang — a programming language in Kerinci words`; JS updates `lang`,
   `document.title`, and meta description when Indonesian is selected.
+- Non-index pages (the volunteer page) carry their own static title, meta
+  description, canonical, and OG/Twitter tags. `app.js` swaps per-page titles
+  and descriptions through `data-page-title-en` / `data-page-title-id` and
+  `data-page-desc-en` / `data-page-desc-id` on `<body>`.
 - Meta description from the README sentence (~150 chars), canonical
   `https://ffrizzyy.github.io/kerinci-lang/`, `og:title`, `og:description`,
   `og:image` / `twitter:card` pointing at the absolute URL of
@@ -419,9 +465,18 @@ Icon link grid, one short label per item, no long descriptions:
   output; every dialect-comparison sample has a valid `# dialek:` header and
   its displayed output matches its own verified run.
 - Bilingual parity: every `data-en`/`data-id`, `data-en-aria`/`data-id-aria`,
-  `data-en-alt`/`data-id-alt`, and `data-en-href`/`data-id-href` pair has both
-  non-empty English and Indonesian values; English is present in static markup
-  for no-JS readability.
+  `data-en-alt`/`data-id-alt`, `data-en-href`/`data-id-href`,
+  `data-en-title`/`data-id-title`, and
+  `data-en-placeholder`/`data-id-placeholder` pair has both non-empty English
+  and Indonesian values; English is present in static markup for no-JS
+  readability. This applies to both the index and volunteer pages.
+- Volunteer page: metadata and canonical URL are present, the header/footer
+  mark Volunteer current, required and conditional fields, dialect/regency
+  options, role checkboxes, consent/licence wording, four-step explanation,
+  relative link resolution against `site/volunteer/`, allowed GitHub issue
+  links, no worksheet/guide links, `volunteer.js` issue-building tokens,
+  `volunteer.css` layout/state tokens, `node --check`, and the index
+  Volunteer/Relawan links are all checked.
 - Incung font bytes, `OFL.txt`, and `icon.png` match `assets/incung/`; web
   favicons, logo SVGs, Playground icons, and OG image match
   `assets/kerincilang/`; the Incung `\ue02d` watermark glyph is still used;

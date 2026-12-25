@@ -29,6 +29,7 @@ import siapkan_engine  # noqa: E402
 
 SITE = pathlib.Path(ROOT) / "site"
 INDEX = SITE / "index.html"
+VOLUNTEER = SITE / "volunteer" / "index.html"
 EXAMPLES_JS = SITE / "examples.js"
 GENERATOR = pathlib.Path(ROOT) / "tools" / "buat_data_situs.py"
 DIALECTS = ("siulak", "koto-payang", "rawang", "semurup", "sungai-liuk",
@@ -45,6 +46,7 @@ LOCAL_FILES = (
     "img/logo-horizontal-color.svg", "img/logo-horizontal-dark.svg",
     "img/logo-badge-color.svg", "img/logo-badge-dark.svg",
     "img/logo-wordmark-color.svg", "img/logo-wordmark-dark.svg",
+    "volunteer/index.html", "volunteer/volunteer.css", "volunteer/volunteer.js",
 )
 
 FAILED = []
@@ -299,23 +301,24 @@ def test_structure_and_accessibility():
           "credits keep only essential links")
 
 
-def test_bilingual_parity():
-    text = INDEX.read_text(encoding="utf-8")
-    check("data-i18n" not in text, "old data-i18n keys are gone")
+def check_bilingual(text, label):
+    check("data-i18n" not in text, "%s old data-i18n keys are gone" % label)
     for en_attr, id_attr in (("data-en", "data-id"),
                              ("data-en-aria", "data-id-aria"),
                              ("data-en-alt", "data-id-alt"),
                              ("data-en-href", "data-id-href"),
+                             ("data-en-title", "data-id-title"),
                              ("data-en-placeholder", "data-id-placeholder")):
         ens = re.findall(en_attr + r'="([^"]*)"', text)
         ias = re.findall(id_attr + r'="([^"]*)"', text)
-        check(len(ens) > 0 and len(ens) == len(ias),
-              "%s and %s have the same count" % (en_attr, id_attr),
+        check(len(ens) == len(ias) and
+              (len(ens) > 0 or en_attr in ("data-en-alt", "data-en-href")),
+              "%s %s and %s have the same count" % (label, en_attr, id_attr),
               (len(ens), len(ias)))
         check(all(value.strip() for value in ens),
-              "%s values are non-empty" % en_attr)
+              "%s %s values are non-empty" % (label, en_attr))
         check(all(value.strip() for value in ias),
-              "%s values are non-empty" % id_attr)
+              "%s %s values are non-empty" % (label, id_attr))
     mismatches = []
     for match in re.finditer(
             r'<(\w+)([^>]*\bdata-en="([^"]*)"[^>]*)>(.*?)</\1>', text, re.S):
@@ -323,8 +326,232 @@ def test_bilingual_parity():
         shown = html.unescape(re.sub(r"<[^>]+>", "", body)).strip()
         if shown != html.unescape(en).strip():
             mismatches.append((en, shown))
-    check(not mismatches, "static text matches its English data-en",
+    check(not mismatches, "%s static text matches its English data-en" % label,
           mismatches[:5])
+
+
+def test_bilingual_parity():
+    check_bilingual(INDEX.read_text(encoding="utf-8"), "index")
+    check_bilingual(VOLUNTEER.read_text(encoding="utf-8"), "volunteer")
+
+
+def test_volunteer(data):
+    text = VOLUNTEER.read_text(encoding="utf-8")
+    check(text.lstrip().lower().startswith("<!doctype html>"),
+          "volunteer page starts with a doctype")
+    check('<html lang="en" data-theme="light">' in text,
+          "volunteer html defaults to English and light")
+    check('name="viewport" content="width=device-width, initial-scale=1"' in text,
+          "volunteer viewport is responsive")
+    check("http://" not in text, "volunteer page has no insecure http:// URLs")
+    check(len(re.findall(r"<h1\b", text)) == 1, "volunteer page has one h1")
+    check('<main id="main" tabindex="-1">' in text,
+          "volunteer main is the skip-link target")
+    check('class="skip"' in text and 'href="#main"' in text,
+          "volunteer skip link points at main")
+    check(not re.search(r"\son[a-z]+\s*=", text),
+          "volunteer page has no inline event handlers")
+    check("<title>Dialect volunteer — KerinciLang</title>" in text,
+          "volunteer page has a static title")
+    check('data-page-title-en="Dialect volunteer — KerinciLang"' in text and
+          'data-page-title-id="Relawan dialek — KerinciLang"' in text,
+          "volunteer page defines bilingual titles")
+    check('data-page-desc-en="' in text and 'data-page-desc-id="' in text,
+          "volunteer page defines bilingual meta descriptions")
+    check('<meta id="meta-desc" name="description" content="' in text,
+          "volunteer page has a meta description")
+    check('<link rel="canonical" href="https://ffrizzyy.github.io/kerinci-lang/volunteer/">' in text,
+          "volunteer canonical URL is present")
+    check('<meta property="og:url" content="https://ffrizzyy.github.io/kerinci-lang/volunteer/">' in text and
+          '<meta property="og:image" content="https://ffrizzyy.github.io/kerinci-lang/img/og.png">' in text,
+          "volunteer social metadata is absolute")
+    ids = re.findall(r'\sid="([^"]+)"', text)
+    duplicates = sorted({item for item in ids if ids.count(item) > 1})
+    check(not duplicates, "volunteer element ids are unique", duplicates)
+    for img in re.findall(r"<img\b[^>]*>", text):
+        attrs = attributes(img)
+        check(attrs.get("alt", "").strip() != "", "volunteer img has alt text",
+              img[:80])
+    for tag in re.findall(r"<a\b[^>]*target=\"_blank\"[^>]*>", text):
+        check("noopener" in attributes(tag).get("rel", ""),
+              "volunteer target=_blank link is rel=noopener", tag[:100])
+
+    nav = re.search(r'<nav class="nav".*?</nav>', text, re.S)
+    check(nav is not None and
+          '<a href="./" aria-current="page">' in nav.group(0) and
+          'data-en="Volunteer" data-id="Relawan"' in nav.group(0) and
+          'href="../#compiler"' in nav.group(0) and
+          'href="../#belajar"' in nav.group(0),
+          "volunteer nav marks itself current and returns to index sections")
+    check('class="btn small header-play" href="../playground/"' in text,
+          "volunteer header links to the Playground")
+    check('class="foot-link" href="./" aria-current="page"' in text,
+          "volunteer footer marks itself current")
+
+    form = re.search(r'<form class="vol-form[^>]*>.*?</form>', text, re.S)
+    check(form is not None and 'id="vol-form"' in form.group(0) and
+          "novalidate" in form.group(0),
+          "volunteer form exists and uses custom validation")
+    if not form:
+        return
+    body = form.group(0)
+    for field_id, name in (("vol-name", "name"), ("vol-instagram", "instagram"),
+                           ("vol-email", "email"), ("vol-dialect", "dialect"),
+                           ("vol-existing", "existing"),
+                           ("vol-village", "village"), ("vol-regency", "regency"),
+                           ("vol-regency-other", "regencyOther"),
+                           ("vol-notes", "notes"), ("vol-consent", "consent")):
+        tag = re.search(r'<[^>]*\bid="%s"[^>]*>' % field_id, body)
+        check(tag is not None and ('name="%s"' % name) in tag.group(0),
+              "volunteer field #%s is named %s" % (field_id, name), tag)
+    for required_id in ("vol-name", "vol-instagram", "vol-email", "vol-village",
+                        "vol-regency", "vol-consent"):
+        tag = re.search(r'<[^>]*\bid="%s"[^>]*>' % required_id, body)
+        check(tag is not None and re.search(r"\brequired\b", tag.group(0)) is not None,
+              "volunteer #%s is required" % required_id)
+    for conditional_id in ("vol-dialect", "vol-existing", "vol-regency-other"):
+        tag = re.search(r'<[^>]*\bid="%s"[^>]*>' % conditional_id, body)
+        check(tag is not None and re.search(r"\brequired\b", tag.group(0)) is None,
+              "volunteer #%s starts optional" % conditional_id)
+    check('id="wrap-dialect" hidden' in body and
+          'id="wrap-existing" hidden' in body and
+          'id="wrap-other" hidden' in body,
+          "volunteer conditional wrappers start hidden")
+    check('id="vol-email" name="email" type="email" required' in body,
+          "volunteer email field uses type=email")
+    for radio in ("new", "existing"):
+        check(re.search(r'type="radio"\s+name="contribution"\s+value="%s"' % radio, body)
+              is not None,
+              "volunteer contribution radio offers " + radio)
+    check(len(re.findall(r'type="radio"\s+name="contribution"', body)) == 2,
+          "volunteer has two contribution choices")
+    existing = re.search(r'<select id="vol-existing".*?</select>', body, re.S)
+    check(existing is not None, "volunteer existing dialect select exists")
+    if existing:
+        values = re.findall(r'<option value="([^"]+)"', existing.group(0))
+        check(tuple(values) == DIALECTS,
+              "volunteer existing dialect options match accepted dialects", values)
+    regency = re.search(r'<select id="vol-regency".*?</select>', body, re.S)
+    check(regency is not None, "volunteer regency select exists")
+    if regency:
+        values = re.findall(r'<option value="([^"]+)"', regency.group(0))
+        check(values == ["kerinci", "sungai-penuh", "other"],
+              "volunteer regency options are Kerinci, Sungai Penuh, Other", values)
+    roles = re.findall(r'type="checkbox"\s+name="role"\s+value="([^"]+)"', body)
+    check(roles == ["speak", "teach", "learn", "descendant"],
+          "volunteer offers four connection roles", roles)
+    check(len(re.findall(r'name="role"', body)) == 4,
+          "volunteer roles are checkboxes")
+    check('name="consent" type="checkbox" required' in body,
+          "volunteer consent checkbox is required")
+    for token in ("name, Instagram handle, and email",
+                  "MIT for code", "CC BY-SA 4.0",
+                  "GitHub issues are public",
+                  "The maintainer may contact me",
+                  "credited to me"):
+        check(token in body, "volunteer consent/privacy copy mentions " + token)
+    for token in ("nama, akun Instagram, dan email",
+                  "MIT untuk kode", "CC BY-SA 4.0",
+                  "Issue GitHub bersifat publik"):
+        check(token in body, "volunteer Indonesian copy mentions " + token)
+    check('id="vol-copy"' in body and 'id="vol-status" role="status"' in body and
+          'aria-live="polite"' in body,
+          "volunteer has copy action and live status")
+    check('href="https://github.com/ffrizzyy/kerinci-lang/issues/new?labels=volunteer"' in body,
+          "volunteer noscript path opens a labelled issue")
+    check("blank vocabulary worksheet" in text and
+          "lembar kerja kosakata kosong" in text,
+          "volunteer steps explain the blank worksheet")
+    steps = re.search(r'<ol class="vol-step-list">.*?</ol>', text, re.S)
+    check(steps is not None and len(re.findall(r"<li\b", steps.group(0))) == 4 and
+          "<a " not in steps.group(0),
+          "volunteer steps are four plain list items")
+    check(not re.search(r'href="[^"]*(?:\.csv|09-adding-a-dialect|glossary|docs/)',
+                        text, re.I),
+          "volunteer page does not link worksheets, guides, or dialect references")
+
+    repo = "https://github.com/ffrizzyy/kerinci-lang"
+    allowed_other = (
+        "https://github.com/ffrizzyy/kerinci-lang/issues",
+        "https://github.com/ffrizzyy/kerinci-lang/releases/latest",
+        "https://ffrizzyy.github.io/kerinci-lang/volunteer",
+    )
+    for url in re.findall(r'\s(?:href|src)="([^"]+)"', text):
+        if url.startswith("#") or url.startswith("mailto:"):
+            continue
+        parsed = urllib.parse.urlparse(url)
+        if not parsed.scheme:
+            target = (SITE / "volunteer" / urllib.parse.unquote(parsed.path)).resolve()
+            check(target.exists(), "volunteer relative link resolves: " + url)
+            continue
+        check(parsed.scheme in ("https",), "volunteer external link uses HTTPS: " + url)
+        clean = urllib.parse.unquote(url.rstrip("/"))
+        if clean in allowed_other or clean == repo:
+            continue
+        if parsed.path.rstrip("/") == "/ffrizzyy/kerinci-lang/issues/new":
+            continue
+        check(clean.startswith(repo + "/blob/main/"),
+              "volunteer external link is allowed: " + url)
+        if clean.startswith(repo + "/blob/main/"):
+            rel = clean[len(repo + "/blob/main/"):]
+            check((pathlib.Path(ROOT) / rel).is_file(),
+                  "volunteer GitHub file link exists: " + rel)
+    for tag in re.findall(r'<(?:script|link)\b[^>]*>', text):
+        attrs = attributes(tag)
+        if attrs.get("rel") in ("canonical", "alternate", "me", "author"):
+            continue
+        url = attrs.get("src") or attrs.get("href") or ""
+        if url:
+            check(not url.startswith("http"),
+                  "volunteer first load uses no remote script/style: " + url)
+
+    js = (SITE / "volunteer" / "volunteer.js").read_text(encoding="utf-8")
+    for token in ('REPO = "https://github.com/ffrizzyy/kerinci-lang"',
+                  'PAGE_URL = "https://ffrizzyy.github.io/kerinci-lang/volunteer/"',
+                  "URLSearchParams", 'params.set("labels", "volunteer")',
+                  '"[Dialect volunteer] " + currentDialectLabel()',
+                  "kerincilang:language", "window.open(issueUrl(issue), \"_blank\", \"noopener\")",
+                  "aria-invalid", "validateAll", "updateConditionals",
+                  "regencyOther", "selectedRoles", "copyText",
+                  "MIT / CC BY-SA 4.0", "replace(/^@+/", "navigator.clipboard",
+                  "execCommand(\"copy\")"):
+        check(token in js, "volunteer.js contains " + token)
+    for code in DIALECTS:
+        check('"%s":' % code in js, "volunteer.js knows dialect " + code)
+    check('"kerinci": "Kabupaten Kerinci"' in js and
+          '"sungai-penuh": "Kota Sungai Penuh"' in js,
+          "volunteer.js maps the regency labels")
+    check("fetch(" not in js and "XMLHttpRequest" not in js,
+          "volunteer.js makes no network requests")
+    for lang in ("en", "id"):
+        block = re.search(r"\n    %s: \{.*?\n    \}" % lang, js, re.S)
+        check(block is not None, "volunteer.js defines %s copy" % lang)
+
+    css = (SITE / "volunteer" / "volunteer.css").read_text(encoding="utf-8")
+    for token in (".vol-grid", ".vol-form", ".vol-steps", ".vol-field[hidden]",
+                  ".vol-choice:has(input:checked)", ".vol-error[hidden]",
+                  "html:not(.js) .vol-form", "@media(min-width:68rem)",
+                  "@media(max-width:40rem)"):
+        check(token in css, "volunteer.css defines " + token)
+    check("@import" not in css and "url(http" not in css,
+          "volunteer.css loads no remote resources")
+
+    app = (SITE / "app.js").read_text(encoding="utf-8")
+    check("function pageMeta(" in app and 'data-page-" + kind + "-" + lang' in app,
+          "app.js supports per-page titles and descriptions")
+    index = INDEX.read_text(encoding="utf-8")
+    check('href="volunteer/"' in index and
+          'data-en="Volunteer" data-id="Relawan"' in index,
+          "index links to the volunteer page in both languages")
+    check('class="foot-link" href="volunteer/"' in index,
+          "index footer links to the volunteer page")
+
+    node = shutil.which("node")
+    if node:
+        result = subprocess.run([node, "--check", str(SITE / "volunteer" / "volunteer.js")],
+                                capture_output=True, text=True)
+        check(result.returncode == 0, "node --check site/volunteer/volunteer.js",
+              result.stderr[:300])
 
 
 def test_dialect_cards(data):
@@ -560,7 +787,7 @@ def test_css_and_js():
                   ".js .reveal", ".js .tabs", "html:not(.js)",
                   "html:not(.js) .runner", ".runner-launch[hidden]",
                   ".runner-grid", ".runner-out", ".hero-top", ".compiler-head",
-                  '.nav a[aria-current="location"]', "@media(max-width:60rem)",
+                  '.nav a[aria-current="location"]', "@media(max-width:72rem)",
                   ".block>.head", ".to-top .i", ".examples[open]",
                   ".examples .code", "max-height:22rem",
                   ".credit-copy", ".credit-row a", "min-height:2.75rem",
@@ -615,6 +842,8 @@ def main():
     print("== bilingual parity ==")
     test_bilingual_parity()
     data = load_site_data()
+    print("== volunteer page ==")
+    test_volunteer(data)
     print("== dialect cards ==")
     test_dialect_cards(data)
     print("== examples ==")

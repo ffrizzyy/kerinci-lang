@@ -172,12 +172,17 @@
     if (persist) writeStore(STORAGE_THEME, theme);
   }
 
+  function pageMeta(kind, fallback) {
+    var value = document.body && document.body.getAttribute("data-page-" + kind + "-" + lang);
+    return value || fallback;
+  }
+
   function applyLanguage(next, persist) {
     lang = next === "id" ? "id" : "en";
     html.setAttribute("lang", lang);
-    document.title = META[lang].title;
+    document.title = pageMeta("title", META[lang].title);
     var desc = document.getElementById("meta-desc");
-    if (desc) desc.setAttribute("content", META[lang].desc);
+    if (desc) desc.setAttribute("content", pageMeta("desc", META[lang].desc));
 
     Array.prototype.forEach.call(document.querySelectorAll("[data-en][data-id]"), function (el) {
       var value = el.getAttribute("data-" + lang);
